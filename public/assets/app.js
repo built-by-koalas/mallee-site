@@ -121,7 +121,7 @@ const dlg = $("dialog.find"), fin = $("input", dlg), list = $("ul", dlg);
 const COMMANDS = () => [
   ...turns.map(t => [t.dataset.answer, "", () => answer(t)]),
   ["Docs", "F1", () => (location.href = "/docs/")],
-  ["Changelog", "/changelog", () => (location.href = "/changelog/")],
+  ["Timeline", "/changelog", () => (location.href = "/changelog/")],
   ["Releases", "/releases", () => (location.href = ROUTES["/releases"])],
   ["GitHub", "/github", () => (location.href = ROUTES["/github"])],
   ["Hide or show the sidebar", "^Q B", () => document.documentElement.classList.toggle("side-off")],

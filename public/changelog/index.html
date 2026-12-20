@@ -3,36 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Changelog — mallee</title>
+<title>Timeline — mallee</title>
 <link rel="icon" href="/assets/mallee-mark.svg">
 <link rel="stylesheet" href="/assets/app.css">
 </head>
 <body class="page">
-<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/mallee-mark.svg" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Changelog</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
-<main class="doc">
-<div class="loghead"><h1 class="big">Changelog</h1><p class="lede">What changed in each mallee, newest first.</p></div>
-<article class="log">
-  <div class="when">Dec 19, 2026<b>v0.1.0</b></div>
-  <div>
-    <h2><a href="/changelog/v0.1.0/">The first mallee</a></h2>
-    <p>Your coding agents, Git worktrees and review in one place. Start with a project you know and an agent you already use: Claude Code, Codex, opencode, pi, agy or grok.</p>
-    <h3>koala's home</h3>
-    <p>mallee opens on koala: who needs you first, then what is working, then your projects. <kbd>↑</kbd> <kbd>↓</kbd> walk it, Enter opens, <kbd>/koala</kbd> comes back.</p>
-    <h3>Tabs that are tmux windows</h3>
-    <p>Agents, terminals and your own tools each get a tab along the top, and keep running when mallee closes. <kbd>+ new</kbd> opens one at the worktree you are in.</p>
-    <h3>A worktree per task, and stacks</h3>
-    <p>Every task gets its own checkout, named after a place. <kbd>⌃Z</kbd> <kbd>N</kbd> for a worktree, <kbd>⌃Z</kbd> <kbd>S</kbd> for a branch stack.</p>
-    <h3>Review beside the conversation</h3>
-    <p>Read the diff, file findings and hand them back to the agent that wrote the change. <kbd>⌃R</kbd></p>
-    <h3>Threads and machines</h3>
-    <p>Every agent's conversations are kept and searchable. Carry a thread and its working files to another machine over SSH with <code>mallee context pull</code>.</p>
-    <h3>Things to know</h3>
-    <ul>
-      <li>On first launch mallee adds hooks to supported agents. Preview with <code>mallee hooks on --dry-run</code>, or opt out with <code>mallee hooks off</code>.</li>
-      <li>The macOS builds are not notarized yet.</li>
-    </ul>
-  </div>
-</article>
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/mallee-mark.svg" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<main class="doc tl-page">
+<div class="loghead"><h1 class="big">Timeline</h1><p class="lede">Where mallee is going, and every release so far.</p>
+<p class="tl-key"><span><i class="k plan"></i>planned</span><span><i class="k now"></i>released</span></p></div>
+<ol class="tl">
+  <li class="tl-era">Next</li>
+  <li class="tl-item plan">
+    <div class="tl-when">planned</div>
+    <div class="tl-card"><h2>Work together over a relay</h2>
+    <p>Share a thread with a teammate, live: invitations, approvals, and each person's agent running on their own machine with the shared conversation as context. Until then, reach a teammate's machine over SSH.</p></div>
+  </li>
+  <li class="tl-item plan">
+    <div class="tl-when">planned</div>
+    <div class="tl-card"><h2>Shared threads in the sidebar</h2>
+    <p>Conversations you joined, listed beside your own.</p></div>
+  </li>
+  <li class="tl-item plan">
+    <div class="tl-when">planned</div>
+    <div class="tl-card"><h2>Desktop and phone apps</h2>
+    <p>A native window around the same core. And a phone app to read threads and answer an agent's questions away from the desk.</p></div>
+  </li>
+  <li class="tl-item plan">
+    <div class="tl-when">not yet</div>
+    <div class="tl-card"><h2>Gaps we know about</h2>
+    <ul><li>Windows. mallee runs on macOS and Linux.</li><li>macOS builds signed by Apple. The install line works without it; a file downloaded in a browser needs <code>xattr -d com.apple.quarantine</code>.</li></ul></div>
+  </li>
+  <li class="tl-today"><span>today</span></li>
+  <li class="tl-era">Released</li>
+  <li class="tl-item now latest">
+    <div class="tl-when">Dec 19, 2026<b>v0.1.0</b><span class="tag">latest</span></div>
+    <div class="tl-card">
+      <h2><a href="/changelog/v0.1.0/">The first mallee</a></h2>
+      <p>Your coding agents, Git worktrees and review in one place. You talk to koala, and it runs Claude Code, Codex, opencode, pi, agy or grok for you.</p>
+      <dl class="tl-list">
+        <dt>koala's home</dt><dd>Who needs you first, then what is working, then your projects.</dd>
+        <dt>Tabs that are tmux windows</dt><dd>Agents, terminals and your tools keep running when mallee closes.</dd>
+        <dt>A worktree per task</dt><dd><kbd>⌃Z</kbd> <kbd>N</kbd> for a worktree, <kbd>⌃Z</kbd> <kbd>S</kbd> for a branch stack.</dd>
+        <dt>Review beside the conversation</dt><dd><kbd>⌃R</kbd>, then hand the findings back with <code>/fix</code>.</dd>
+        <dt>Threads and machines</dt><dd>Every agent's conversations, searchable; carried to another machine over SSH.</dd>
+      </dl>
+      <p class="tl-more"><a href="/changelog/v0.1.0/">Full notes</a> · <a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.1.0">Download</a></p>
+    </div>
+  </li>
+</ol>
+<p class="fine">Have an idea for what comes next? <a href="https://github.com/built-by-koalas/mallee/issues">Open an issue</a>.</p>
 </main>
 <footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
 </body>

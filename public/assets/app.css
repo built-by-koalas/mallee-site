@@ -221,3 +221,50 @@ body.docs { display: block; }
 }
 .docs-body blockquote { margin: 10px 0 16px; padding: 8px 14px; background: var(--chip); border-left: 2px solid var(--blue); }
 .docs-body blockquote p { margin: 0; }
+
+/* The timeline: plans above "today", releases below, on one rail */
+.tl-key { display: flex; gap: 18px; margin: 14px 0 0; color: var(--dim); font-size: 12px; }
+.tl-key span { display: flex; align-items: center; gap: 7px; }
+.k { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.k.now { background: var(--acc); }
+.k.plan { border: 1.5px dashed var(--dim); }
+.tl { list-style: none; margin: 8px 0 32px; padding: 0; position: relative; }
+.tl-item, .tl-era, .tl-today { display: grid; grid-template-columns: 150px 1fr; column-gap: 40px; position: relative; }
+/* the rail: a line down the gutter between the date and the card; dashed while it is still a plan */
+.tl-item::before { content: ""; position: absolute; left: 170px; top: 0; bottom: 0; border-left: 1px solid var(--line); }
+.tl-item.plan::before { border-left-style: dashed; border-color: var(--faint); }
+.tl-item::after { content: ""; position: absolute; left: 165px; top: 26px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); box-sizing: border-box; }
+.tl-item.plan::after { border: 1.5px dashed var(--dim); }
+.tl-item.now::after { background: var(--acc); box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--acc); }
+.tl-era { color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; padding: 26px 0 4px; }
+.tl-era::before { content: ""; } /* keeps the label in the card column */
+.tl-today { padding: 18px 0; }
+.tl-today span { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; color: var(--warn); font-size: 12px; }
+.tl-today span::before, .tl-today span::after { content: ""; flex: 1; border-top: 1px solid var(--warn); opacity: .45; }
+.tl-today span::before { flex: 0 0 150px; }
+.tl-when { padding-top: 20px; text-align: right; color: var(--faint); font-size: 12px; }
+.tl-when b { display: block; color: var(--fg); font-size: 20px; margin-top: 2px; }
+.tag { display: inline-block; margin-top: 6px; padding: 0 6px; font-size: 11px; color: var(--bg); background: var(--acc); }
+.tl-card { padding: 16px 0 18px 4px; }
+.tl-item.plan .tl-card { color: var(--dim); }
+.tl-item.plan .tl-card h2 { color: var(--fg); }
+.tl-card h2 { font-size: 16px; font-weight: 600; margin: 0 0 6px; }
+.tl-card h2 a { color: var(--fg); text-decoration: none; }
+.tl-card h2 a:hover { color: var(--acc); }
+.tl-card p, .tl-card li { margin: 0 0 8px; }
+.tl-card ul { padding-left: 18px; margin: 0; }
+.tl-card code { color: var(--warn); }
+.tl-item.latest .tl-card { background: var(--panel); border-left: 2px solid var(--acc); padding: 18px 22px; margin: 8px 0 12px; }
+.tl-list { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 14px 0; }
+.tl-list dt { color: var(--acc); }
+.tl-list dd { margin: 0; }
+.tl-more { margin-top: 14px; font-size: 13px; }
+@media (max-width: 680px) {
+  .tl-item, .tl-era, .tl-today { grid-template-columns: 1fr; padding-left: 26px; }
+  .tl-item::before { left: 5px; } .tl-item::after { left: 0; top: 22px; }
+  .tl-when { text-align: left; padding-top: 18px; } .tl-when b { display: inline; margin-left: 8px; font-size: 16px; }
+  .tag { margin: 0 0 0 8px; }
+  .tl-today span::before { flex: 1; }
+  .tl-item.latest .tl-card { padding: 14px 16px; }
+  .tl-list { grid-template-columns: 1fr; } .tl-list dd { margin-bottom: 6px; }
+}
