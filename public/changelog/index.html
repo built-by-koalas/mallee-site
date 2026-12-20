@@ -13,26 +13,47 @@
 <div class="loghead"><h1 class="big">Timeline</h1><p class="lede">Where mallee is going, and every release so far.</p>
 <p class="tl-key"><span><i class="k plan"></i>planned</span><span><i class="k now"></i>released</span></p></div>
 <ol class="tl">
-  <li class="tl-era">Next</li>
+  <li class="tl-era">Next, in order</li>
+  <li class="tl-item plan">
+    <div class="tl-when">next</div>
+    <div class="tl-card"><h2>Every machine in one place</h2>
+    <p>One stream per machine, <code>mallee connect</code>, and a home that lists the agents on all your machines together, each marked with where it runs. A question from any of them shows up here.</p></div>
+  </li>
+  <li class="tl-item plan">
+    <div class="tl-when">then</div>
+    <div class="tl-card"><h2>Phone app</h2>
+    <p>Talk to your agents, start work and open projects from your phone. It connects straight to your machines, over SSH or Tailscale.</p></div>
+  </li>
+  <li class="tl-item plan">
+    <div class="tl-when">then</div>
+    <div class="tl-card"><h2>Teams, on your own relay</h2>
+    <p>Work on the same threads with teammates through a relay you run yourself, the same <code>mallee</code> binary, joined with SSH keys.</p></div>
+  </li>
+  <li class="tl-item plan">
+    <div class="tl-when">later</div>
+    <div class="tl-card"><h2>A hosted relay</h2>
+    <p>For teams that would rather not run one.</p></div>
+  </li>
+  <li class="tl-era">Alongside</li>
   <li class="tl-item plan">
     <div class="tl-when">planned</div>
-    <div class="tl-card"><h2>Work together over a relay</h2>
-    <p>Share a thread with a teammate, live: invitations, approvals, and each person's agent running on their own machine with the shared conversation as context. Until then, reach a teammate's machine over SSH.</p></div>
+    <div class="tl-card"><h2>Review that reads in order</h2>
+    <p>Each change laid out in the order to read it, with a line on why each stop comes where it does. Then syntax highlighting and side-by-side diffs, then an agent's first pass before you look.</p></div>
   </li>
   <li class="tl-item plan">
     <div class="tl-when">planned</div>
-    <div class="tl-card"><h2>Shared threads in the sidebar</h2>
-    <p>Conversations you joined, listed beside your own.</p></div>
+    <div class="tl-card"><h2>mallee design</h2>
+    <p>A canvas page, like notes, where you and several agents work on one design. Designs are plain HTML and CSS in a light <code>.mled</code> file, with comments pinned to the element they are about.</p></div>
   </li>
   <li class="tl-item plan">
     <div class="tl-when">planned</div>
-    <div class="tl-card"><h2>Desktop and phone apps</h2>
-    <p>A native window around the same core. And a phone app to read threads and answer an agent's questions away from the desk.</p></div>
+    <div class="tl-card"><h2>Notes, further</h2>
+    <p>More from the notes that shipped in 0.1.0, in the same quiet design as the rest.</p></div>
   </li>
   <li class="tl-item plan">
-    <div class="tl-when">not yet</div>
-    <div class="tl-card"><h2>Gaps we know about</h2>
-    <ul><li>Windows. mallee runs on macOS and Linux.</li><li>macOS builds signed by Apple. The install line works without it; a file downloaded in a browser needs <code>xattr -d com.apple.quarantine</code>.</li></ul></div>
+    <div class="tl-when">planned</div>
+    <div class="tl-card"><h2>Desktop app</h2>
+    <p>A native window around the same core.</p></div>
   </li>
   <li class="tl-today"><span>today</span></li>
   <li class="tl-era">Released</li>
@@ -40,7 +61,7 @@
     <div class="tl-when">Dec 19, 2026<b>v0.1.0</b><span class="tag">latest</span></div>
     <div class="tl-card">
       <h2><a href="/changelog/v0.1.0/">The first mallee</a></h2>
-      <p>Your coding agents, Git worktrees and review in one place. You talk to koala, and it runs Claude Code, Codex, opencode, pi, agy or grok for you.</p>
+      <p>Many coding agents side by side, each in its own worktree and tab, with review beside the conversation: Claude Code, Codex, opencode, pi, agy or grok.</p>
       <dl class="tl-list">
         <dt>koala's home</dt><dd>Who needs you first, then what is working, then your projects.</dd>
         <dt>Tabs that are tmux windows</dt><dd>Agents, terminals and your tools keep running when mallee closes.</dd>

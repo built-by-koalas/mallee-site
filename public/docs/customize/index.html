@@ -23,7 +23,7 @@
 <p><img alt="Layout settings" src="/assets/screens/layout.png" /></p>
 <p>You can also ask an agent: <em>"Put the sidebar on the right and keep Chat quiet."</em> It uses the same command you can run yourself:</p>
 <pre><code class="language-sh">mallee layout set sidebar right toolbar bottom
-mallee layout set background solid          # or transparent, the default
+mallee layout set background solid          # black (the default), transparent or solid
 mallee layout set chat.thoughts hidden chat.output-lines 6
 mallee layout show                          # the current settings and the file's path
 mallee layout undo
@@ -35,7 +35,7 @@ sidebar-open = true
 sidebar-width = 32           # 24–80, or 0 for automatic
 tabs = &quot;top&quot;                 # top, bottom, hidden
 toolbar = &quot;bottom&quot;           # top, bottom, hidden
-background = &quot;transparent&quot;   # transparent or solid
+background = &quot;black&quot;   # black, transparent (your terminal's own) or solid (dark grey)
 width = 100                  # conversation width; 0 for full width
 centered = true
 accent = &quot;#68b3ae&quot;
