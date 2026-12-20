@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Review a pull request — mallee docs</title>
-<link rel="icon" href="/assets/mallee-mark.svg">
-<link rel="stylesheet" href="/assets/app.css">
+<link rel="icon" href="/assets/mallee-mark.svg?v=343b36c3">
+<link rel="stylesheet" href="/assets/app.css?v=4a4cc959">
 </head>
 <body class="page docs">
-<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/mallee-mark.svg" alt="" class="av-k"> mallee</a><span class="gap"></span><a class="acc" aria-current="page" href="/docs/">Docs</a><a href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/mallee-mark.svg?v=343b36c3" alt="" class="av-k"> mallee</a><span class="gap"></span><a class="acc" aria-current="page" href="/docs/">Docs</a><a href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
 <div class="docs-grid">
 <aside class="docs-nav" aria-label="Docs">
 <input class="docs-search" type="search" placeholder="Search docs  /" aria-label="Search docs">
@@ -60,7 +60,7 @@ mallee review open -r main..HEAD    # the commits on this branch
 </table>
 <h2 id="get-an-agents-eye-on-it">Get an agent's eye on it</h2>
 <p>Ask an agent in the conversation beside the review: <em>"review this change for bugs; file each as a finding"</em>. It files findings on their lines with <code>mallee review add</code>, each with a type (issue, suggestion, question, note) and a severity.</p>
-<p><img alt="A finding on a line" src="/assets/screens/finding.png" /></p>
+<p><img alt="A finding on a line" src="/assets/screens/finding.png?v=6db6fc2c" /></p>
 <p>Findings are suggestions: you resolve them or reopen them. The agent can reply to a finding or mark it addressed, but resolving and the verdict are yours:</p>
 <pre><code class="language-sh">mallee review resolve &lt;id&gt;
 mallee review verdict approve        # or: changes, comment
@@ -72,6 +72,6 @@ mallee review verdict approve        # or: changes, comment
 </main>
 <aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#open-it">Open it</a></li><li><a href="#read-it">Read it</a></li><li><a href="#get-an-agents-eye-on-it">Get an agent's eye on it</a></li><li><a href="#send-it-back-to-github">Send it back to GitHub</a></li></ul></aside>
 </div>
-<script src="/assets/docs.js" defer></script>
+<script src="/assets/docs.js?v=1a0bf182" defer></script>
 </body>
 </html>

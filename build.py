@@ -22,6 +22,7 @@ NAV = [
 PAGES = [(slug, title) for _, items in NAV for slug, title in items]
 MALLEE = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "../mallee")
 SRC, OUT, ASSETS = MALLEE / "docs", pathlib.Path("public/docs"), pathlib.Path("public/assets")
+PUBLIC = pathlib.Path("public")
 EDIT = "https://github.com/built-by-koalas/mallee/blob/main/docs/"
 
 def url(slug): return "/docs/" if slug == "index" else f"/docs/{slug}/"
@@ -70,6 +71,20 @@ def page(i, slug, title, body, toc):
 </html>
 """
 
+def stamp():
+    """Every page links each asset with a fingerprint of its bytes (?v=…): browsers keep assets for hours
+    (the domain's cache setting wins over _headers), so a changed file must have a new address."""
+    import hashlib, re
+    def v(m):
+        f = PUBLIC / m.group(1).lstrip("/")
+        return f'{m.group(1)}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:8]}' if f.is_file() else m.group(0)
+    for page in PUBLIC.rglob("*.html"):
+        text = page.read_text()
+        new = re.sub(r'(/assets/[^"?#\s)]+)(\?v=[0-9a-f]+)?', v, text)
+        if new != text:
+            page.write_text(new)
+
+
 def main():
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.rmtree(ASSETS / "screens", ignore_errors=True)
@@ -92,6 +107,7 @@ def main():
             index.append({"page": title, "title": html.unescape(re.sub(r"<[^>]+>", "", m[2])) if m else title,
                           "url": url(slug) + (f"#{m[1]}" if m else ""), "text": html.unescape(" ".join(text.split()))[:600]})
     (OUT / "search.json").write_text(json.dumps(index))
+    stamp()
     print(f"{len(PAGES)} pages, {len(index)} search entries")
 
 if __name__ == "__main__":
