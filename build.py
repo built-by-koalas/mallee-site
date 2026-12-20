@@ -74,8 +74,8 @@ def main():
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.rmtree(ASSETS / "screens", ignore_errors=True)
     shutil.copytree(SRC / "screens", ASSETS / "screens")
-    for svg in ("mallee-mark.svg", "mallee-word.svg"):
-        shutil.copy(MALLEE / "design" / svg, ASSETS / svg)
+    for asset in ("mallee-mark.svg", "mallee-word.svg", "mallee-mark.mjs"):
+        shutil.copy(MALLEE / "design" / asset, ASSETS / asset)
     index = []
     for i, (slug, title) in enumerate(PAGES):
         md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "def_list", "attr_list"],

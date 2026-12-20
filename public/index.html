@@ -13,8 +13,10 @@
 
 <main class="home">
   <section class="hero">
-    <div class="tree"><img src="/assets/mallee-mark.svg" alt="A pixel mallee tree, many stems from one root, with a koala on the trunk"></div>
-    <h1 style="margin: 0"><img class="wordmark" src="/assets/mallee-word.svg" alt="mallee"></h1>
+    <div class="tree">
+      <button type="button" hidden aria-label="Pause logo animation"><canvas width="1280" height="864"></canvas></button>
+      <h1><img src="/assets/mallee-mark.svg" alt=""><img src="/assets/mallee-word.svg" alt="Mallee"></h1>
+    </div>
     <p class="say"><span class="ipa">/ˈmæl.i/</span> <i>noun</i> · Australian English</p>
     <ol class="senses">
       <li><span>A eucalyptus that grows many stems from one root.</span></li>
@@ -55,6 +57,7 @@
 </main>
 
 <footer class="site-foot"><span>mallee is MIT licensed, built by koalas.</span><span class="gap"></span><a href="/docs/">Docs</a><a href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></footer>
+<script type="module" src="/assets/logo.js"></script>
 <script>
 document.querySelector("[data-copy]").addEventListener("click", e => {
   navigator.clipboard.writeText(document.getElementById("cmd").textContent).then(() => { e.target.textContent = "Copied"; setTimeout(() => (e.target.textContent = "Copy"), 1500); });

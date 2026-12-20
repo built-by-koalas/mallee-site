@@ -31,12 +31,13 @@ kbd { font-size: 12px; color: var(--fg); background: var(--chip); padding: 1px 6
 /* home */
 .home { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 .hero { text-align: center; padding: 64px 0 40px; display: flex; flex-direction: column; align-items: center; }
-.tree { position: relative; width: min(280px, 64vw); aspect-ratio: 1; margin-bottom: 18px; }
-.tree::before { content: ""; position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle, rgba(116,192,174,.42), rgba(116,192,174,0) 70%); animation: glow 7s ease-in-out infinite; }
-.tree img { position: relative; display: block; width: 100%; height: 100%; image-rendering: pixelated; transform-origin: 50% 92%; animation: sway 7s ease-in-out infinite; }
-@keyframes sway { 0%, 100% { transform: rotate(-1.1deg); } 50% { transform: rotate(1.1deg); } }
-@keyframes glow { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
-.wordmark { width: min(280px, 64vw); image-rendering: pixelated; margin: 6px 0 14px; }
+.tree { position: relative; width: min(520px, 100%); aspect-ratio: 40 / 27; margin-bottom: 22px; }
+.tree h1 { position: absolute; inset: 0; margin: 0; display: grid; justify-items: center; align-content: space-evenly; pointer-events: none; }
+.tree img { width: 48%; image-rendering: pixelated; }
+.tree button, .tree canvas { width: 100%; height: 100%; }
+.tree canvas { display: block; }
+.tree button:not([hidden]) + h1 { opacity: 0; }
+.tree button:focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; }
 .say { color: var(--dim); margin: 0 0 18px; }
 .say .ipa, .say i, .origin i, .words dt i { font-family: var(--serif); }
 .say .ipa { color: var(--fg); font-size: 17px; }
@@ -71,7 +72,6 @@ kbd { font-size: 12px; color: var(--fg); background: var(--chip); padding: 1px 6
 .site-foot a { color: var(--faint); text-decoration: none; }
 .site-foot a:hover { color: var(--fg); }
 @media (max-width: 680px) { .words { grid-template-columns: 1fr; } .words dd { margin-bottom: 10px; } .hero { padding-top: 40px; } }
-@media (prefers-reduced-motion: reduce) { .tree img, .tree::before { animation: none; } }
 
 /* guide and changelog: the same top line and type, as a plain document */
 .menu .brand { color: var(--fg); }
