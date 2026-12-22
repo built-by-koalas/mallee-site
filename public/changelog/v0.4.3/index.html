@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mallee 0.4.3 — timeline</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=a80958ce" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=bcc06598">
+<meta property="og:title" content="mallee 0.4.3">
+<meta property="og:description" content="A small update for the terminal app.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=4f49023b">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=9130a134">
+</head>
+<body class="page">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=9e2e2e20" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<main class="doc">
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
+<article class="log">
+  <div class="when">Dec 22, 2026<b>v0.4.3</b></div>
+  <h1>A small update for the terminal app</h1>
+  <p>You can answer a sub's question in its parent's thread with the keyboard, and a second Enter no longer sends the message you were writing.</p>
+<h3>Install or update</h3>
+<pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/built-by-koalas/mallee/main/install.sh | sh
+</code></pre>
+<p>If you already have mallee, <code>mallee update</code> works too. On Debian, Ubuntu or Fedora, install the new <code>mallee</code> and <code>mallee-desktop</code> packages together. Then restart mallee.</p>
+<h3>New in the terminal app</h3>
+<h4>Answer a sub's question with keys</h4>
+<p>When a sub asks something in its parent's thread, press <strong>Tab</strong> to go to its question. Choose with the arrows or a number, and press <strong>Enter</strong> to send your choice. <strong>Esc</strong> takes you back to the message box. A click on a choice works as before, and then the keys are on the question too.</p>
+<p>Until you choose, Enter sends nothing. If another question takes the place of the one you were reading, the first key does nothing and mallee tells you.</p>
+<p><strong>After you have answered,</strong> Enter does nothing until you press <strong>Esc</strong>, click or type a letter. So a second Enter can't send a message that still waits in the message box.</p>
+<h4>A new logo</h4>
+<p>Mallee's logo is now a koala.</p>
+<h3>Fixed</h3>
+<ul>
+<li><strong>"Nothing was sent" though your answer was.</strong> If a sub asked its next question while your answer to the first was on its way, its card could say this by mistake.</li>
+<li><strong><code>mallee agy</code> could start a second agy.</strong> After you closed the terminal of a running agy thread, the next <code>mallee agy</code> could start another agent instead of going back to it. This could happen when mallee hadn't found your last message in agy's conversation word for word.</li>
+<li><strong>If an agent ends as soon as you send its first message, mallee now says so.</strong> Before, it could go on showing that it was waking the agent.</li>
+<li><strong>Mallee's messages to you no longer vanish early.</strong> When mallee told an agent about its sub, it also cleared what it had just told you, such as why nothing was sent.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li><strong>One case remains, as in 0.4.2:</strong> if the thread's own agent asks something and its question ends by itself, your next Enter goes to the message box again. If a message waits there, it is sent.</li>
+<li><strong>Next:</strong> closing agents and resuming them later.</li>
+<li>What <a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.4.2">0.4.2</a> says under "Good to know" still holds.</li>
+<li><a href="/docs/">Docs</a> · <a href="/docs/troubleshooting/">Troubleshooting</a> · <a href="https://github.com/built-by-koalas/mallee/blob/main/LICENSE">MIT license</a></li>
+</ul>
+  <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.4.3">Download v0.4.3</a></p>
+</article>
+</main>
+<footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
+</body>
+</html>

@@ -105,7 +105,9 @@ def releases(docs):
     """Every release up to the tag, newest first: its page from its notes, and its place on the timeline."""
     out = []
     for tag in [t for t in reversed(TAGS) if number(t) <= number(TAG)]:
-        text = re.sub(r"<!--.*?-->", "", (docs / "releases" / f"{tag}.md").read_text(), flags=re.S)
+        # notes/ keeps the text of a release whose notes on GitHub were changed after its tag
+        own = pathlib.Path("notes") / f"{tag}.md"
+        text = re.sub(r"<!--.*?-->", "", (own if own.exists() else docs / "releases" / f"{tag}.md").read_text(), flags=re.S)
         title, intro, rest = re.match(r"# (.+?)\n+(.+?)\n\n(.*)", text, re.S).groups()
         # notes start a list right under its line, which GitHub allows and this Markdown doesn't
         rest = re.sub(r"(?m)^(?![-\s])(.+)\n(?=- )", r"\1\n\n", rest)
