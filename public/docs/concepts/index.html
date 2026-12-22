@@ -4,11 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How mallee works — mallee docs</title>
-<link rel="icon" href="/assets/mallee-mark.svg?v=343b36c3">
-<link rel="stylesheet" href="/assets/app.css?v=4a4cc959">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=5d942866" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=1f17675a">
+<meta property="og:title" content="How mallee works — mallee docs">
+<meta property="og:description" content="Run many coding agents, and see which one needs you.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=cd69ba8a">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=beed94f9">
 </head>
 <body class="page docs">
-<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/mallee-mark.svg?v=343b36c3" alt="" class="av-k"> mallee</a><span class="gap"></span><a class="acc" aria-current="page" href="/docs/">Docs</a><a href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=8dd5268e" alt="" class="av-k"> mallee</a><span class="gap"></span><a class="acc" aria-current="page" href="/docs/">Docs</a><a href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
 <div class="docs-grid">
 <aside class="docs-nav" aria-label="Docs">
 <input class="docs-search" type="search" placeholder="Search docs  /" aria-label="Search docs">
@@ -21,7 +28,7 @@
 <h2 id="koala-and-agents">koala and agents</h2>
 <p>An <strong>agent</strong> is a coding tool you already use: Claude Code, Codex, agy, grok, opencode or pi. Mallee doesn't replace them; it runs them, with your account and your settings.</p>
 <p><strong>koala</strong> is the main orchestrator. Run <code>mallee</code> and you talk to koala. It can start other agents as its <strong>subs</strong> (subagents), give each a task, answer their questions when your request settles them, and bring their results back. Its own working folder is <code>~/.config/mallee/agent</code>, so it works <em>across</em> your projects.</p>
-<p><img alt="koala splitting one request between two agents" src="/assets/screens/koala.png?v=5c1e1a4f" /></p>
+<p><img alt="koala splitting one request between two agents" src="/assets/screens/koala.png?v=b7785b58" /></p>
 <p>To talk to one agent in this checkout instead, run <code>mallee --here</code>, <code>mallee claude</code> or <code>mallee codex</code>, or pick it from <strong>New conversation</strong>.</p>
 <h2 id="projects-and-worktrees">Projects and worktrees</h2>
 <p>A <strong>project</strong> is a Git repository you've opened mallee in. A <strong>worktree</strong> is one more checkout of it, in its own folder and on its own branch, made with <code>git worktree</code>. Mallee gives each task a worktree so two agents never edit the same files.</p>

@@ -1,51 +1,23 @@
-import {logo} from './mallee-mark.mjs';
-
-const button = document.querySelector('.tree button');
-const canvas = button.querySelector('canvas');
-const ctx = canvas.getContext('2d');
+// The koala blinks, and every fourth time a wave runs over its tiles (app.css has the motion). It rests out of
+// sight, when paused, and when less motion is asked for.
+const koala = document.querySelector('.koala'), button = koala.querySelector('button');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let visible = false, paused = false, blinks = 0;
 
-if (ctx) {
-  const cols = canvas.width / 10;
-  const frame = logo(cols, canvas.height / 16, 10 / 16);
-  ctx.font = 'bold 16px Menlo, Consolas, monospace';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  let visible = false, paused = false, elapsed = 0, last = 0, request;
-
-  function draw(now) {
-    if (!last || now - last >= 1000 / 25) {
-      if (last) elapsed += now - last;
-      last = now;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      frame(elapsed).forEach((cell, i) => {
-        if (!cell) return;
-        ctx.fillStyle = cell.css;
-        ctx.fillText(cell.glyph, (i % cols) * 10 + 5, Math.floor(i / cols) * 16 + 8);
-      });
-      button.hidden = false;
-    }
-    request = requestAnimationFrame(draw);
-  }
-
-  function refresh() {
-    cancelAnimationFrame(request);
-    last = 0;
-    if (reduced.matches) button.hidden = true;
-    else if (paused) button.hidden = false;
-    else if (visible && !document.hidden) request = requestAnimationFrame(draw);
-  }
-
-  button.onclick = () => {
-    paused = !paused;
-    button.ariaLabel = button.title = paused ? 'Play logo animation' : 'Pause logo animation';
-    refresh();
-  };
-  button.title = button.ariaLabel;
-  reduced.addEventListener('change', refresh);
-  document.addEventListener('visibilitychange', refresh);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    refresh();
-  }).observe(button.parentElement);
+function refresh() {
+  button.hidden = reduced.matches;
+  koala.classList.add('on');
+  koala.classList.toggle('rest', paused || !visible);
 }
+// the end of a blink's loop is the koala at rest: a wave starts and is over within the next one
+koala.addEventListener('animationiteration', e => {
+  if (e.animationName === 'k-lid' && e.target.matches('.lid:last-child')) koala.classList.toggle('wave', ++blinks % 4 === 1);
+});
+button.onclick = () => {
+  paused = !paused;
+  button.ariaLabel = button.title = paused ? 'Play logo animation' : 'Pause logo animation';
+  refresh();
+};
+button.title = button.ariaLabel;
+reduced.addEventListener('change', refresh);
+new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; refresh(); }).observe(koala);

@@ -4,11 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your first change — mallee docs</title>
-<link rel="icon" href="/assets/mallee-mark.svg?v=343b36c3">
-<link rel="stylesheet" href="/assets/app.css?v=4a4cc959">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=5d942866" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=1f17675a">
+<meta property="og:title" content="Your first change — mallee docs">
+<meta property="og:description" content="Run many coding agents, and see which one needs you.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=cd69ba8a">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=beed94f9">
 </head>
 <body class="page docs">
-<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/mallee-mark.svg?v=343b36c3" alt="" class="av-k"> mallee</a><span class="gap"></span><a class="acc" aria-current="page" href="/docs/">Docs</a><a href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=8dd5268e" alt="" class="av-k"> mallee</a><span class="gap"></span><a class="acc" aria-current="page" href="/docs/">Docs</a><a href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
 <div class="docs-grid">
 <aside class="docs-nav" aria-label="Docs">
 <input class="docs-search" type="search" placeholder="Search docs  /" aria-label="Search docs">
@@ -23,7 +30,7 @@
 mallee
 </code></pre>
 <p>Mallee opens on <strong>koala's home</strong>: the actions you'll use most, with their keys.</p>
-<p><img alt="koala's home" src="/assets/screens/home.png?v=e82d3be8" /></p>
+<p><img alt="koala's home" src="/assets/screens/home.png?v=7ffb59e1" /></p>
 <table>
 <thead>
 <tr>
@@ -62,23 +69,23 @@ mallee
 </table>
 <h2 id="2-start-a-conversation">2. Start a conversation</h2>
 <p>Type what you want done and press <strong>Enter</strong>. To talk to one agent directly, open <strong>New conversation</strong>: pick the agent along the top with <strong>←</strong> <strong>→</strong> and type the task.</p>
-<p><img alt="New conversation, with claude selected" src="/assets/screens/new-conversation.png?v=edab7371" /></p>
+<p><img alt="New conversation, with claude selected" src="/assets/screens/new-conversation.png?v=728793c5" /></p>
 <p>While it works, <strong>Enter</strong> sends more and steers it, <strong>Esc</strong> stops its current turn, and <strong>Shift+Enter</strong> (or <strong>Ctrl+J</strong>) adds a new line. <strong>Tab</strong> on an empty prompt picks another agent or model.</p>
 <h2 id="3-give-the-task-a-worktree">3. Give the task a worktree</h2>
 <p>So agents never edit over each other, give each task its own checkout. Press <strong>Ctrl+Z</strong> then <strong>W</strong> for <strong>Worktrees</strong>, then <strong>n</strong>. Type a branch name and press <strong>Enter</strong>; <strong>Enter</strong> again opens it.</p>
-<p><img alt="The Worktrees list after creating feature-search" src="/assets/screens/worktrees.png?v=ba5557b9" /></p>
+<p><img alt="The Worktrees list after creating feature-search" src="/assets/screens/worktrees.png?v=b3d31d21" /></p>
 <p>For more control, <strong>Ctrl+Z</strong> then <strong>N</strong> opens the full form: the <strong>Branch</strong>, which branch it starts <strong>From</strong>, which machine it's <strong>On</strong>, and what it opens <strong>With</strong> (mallee, an agent or a shell).</p>
-<p><img alt="The New worktree form" src="/assets/screens/new-worktree.png?v=81721734" /></p>
+<p><img alt="The New worktree form" src="/assets/screens/new-worktree.png?v=4aa61bed" /></p>
 <h2 id="4-watch-it-work">4. Watch it work</h2>
 <p><strong>Ctrl+Q</strong> then <strong>V</strong> shows the agent's own terminal: the same session, live. Type there for anything mallee doesn't show. <strong>F12</strong> or <strong>Ctrl+\</strong> comes back.</p>
-<p><img alt="Claude Code's own screen" src="/assets/screens/agent-terminal.png?v=541ea338" /></p>
+<p><img alt="Claude Code's own screen" src="/assets/screens/agent-terminal.png?v=e6261aad" /></p>
 <p>When it needs you, the question appears in the conversation. Pick an answer with the arrows and <strong>Enter</strong>. <strong>Ctrl+L</strong> lists everything waiting on you, across worktrees.</p>
 <h2 id="5-review-what-changed">5. Review what changed</h2>
 <p>Press <strong>Ctrl+R</strong>. Files on one side, the diff on the other; move with the arrows or vim's keys. Type <code>/fix</code> to send what the review found back to the agent.</p>
-<p><img alt="Review beside the conversation" src="/assets/screens/review.png?v=5bf031a3" /></p>
+<p><img alt="Review beside the conversation" src="/assets/screens/review.png?v=7c0c2ef0" /></p>
 <h2 id="6-leave-and-come-back">6. Leave, and come back</h2>
 <p>Press <strong>Ctrl+C</strong> twice or type <code>/quit</code>. Your agents keep running in tmux. Run <code>mallee</code> again and you're back where you were.</p>
-<p><img alt="A finished conversation" src="/assets/screens/conversation.png?v=11f86f41" /></p>
+<p><img alt="A finished conversation" src="/assets/screens/conversation.png?v=f15ce00e" /></p>
 <h2 id="next-steps">Next steps</h2>
 <ul>
 <li><a href="/docs/concepts/">How mallee works</a>: koala, agents, worktrees and sessions.</li>

@@ -4,11 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conversations — mallee docs</title>
-<link rel="icon" href="/assets/mallee-mark.svg?v=343b36c3">
-<link rel="stylesheet" href="/assets/app.css?v=4a4cc959">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=5d942866" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=1f17675a">
+<meta property="og:title" content="Conversations — mallee docs">
+<meta property="og:description" content="Run many coding agents, and see which one needs you.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=cd69ba8a">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=beed94f9">
 </head>
 <body class="page docs">
-<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/mallee-mark.svg?v=343b36c3" alt="" class="av-k"> mallee</a><span class="gap"></span><a class="acc" aria-current="page" href="/docs/">Docs</a><a href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=8dd5268e" alt="" class="av-k"> mallee</a><span class="gap"></span><a class="acc" aria-current="page" href="/docs/">Docs</a><a href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
 <div class="docs-grid">
 <aside class="docs-nav" aria-label="Docs">
 <input class="docs-search" type="search" placeholder="Search docs  /" aria-label="Search docs">
@@ -22,7 +29,7 @@
 <li><strong>Talk to koala:</strong> run <code>mallee</code> and type. koala runs other agents for you, across projects.</li>
 <li><strong>One agent, here:</strong> run <code>mallee --here</code>, <code>mallee claude</code> or <code>mallee codex</code>, or open <strong>New conversation</strong> and pick the agent with <strong>←</strong> <strong>→</strong>. <code>mallee claude --new</code> always starts a fresh Claude session.</li>
 </ul>
-<p><img alt="New conversation: pick the agent, then say what it should do" src="/assets/screens/new-conversation.png?v=edab7371" /></p>
+<p><img alt="New conversation: pick the agent, then say what it should do" src="/assets/screens/new-conversation.png?v=728793c5" /></p>
 <p>With an empty prompt, <strong>Tab</strong> opens the agent and model picker. <strong>Tab</strong> and <strong>Shift+Tab</strong> switch agents, <strong>↑</strong> <strong>↓</strong> pick a model, <strong>←</strong> <strong>→</strong> change effort where the model offers it, and typing searches across agents. <strong>Enter</strong> applies it; <strong>Esc</strong> goes back to your draft.</p>
 <h2 id="write-and-send">Write and send</h2>
 <table>
@@ -72,11 +79,11 @@
 </tbody>
 </table>
 <p><strong>Ctrl+N</strong> switches between two layouts without touching your draft: <strong>Canvas</strong> reads like a page, with your next line under the last reply; <strong>Chat</strong> labels each message with who said it and keeps the composer at the bottom.</p>
-<p><img alt="The same conversation in Chat" src="/assets/screens/chat.png?v=357cf704" /></p>
+<p><img alt="The same conversation in Chat" src="/assets/screens/chat.png?v=b2208ee2" /></p>
 <h2 id="answer-questions">Answer questions</h2>
 <p>When an agent asks something, the question appears in the conversation with its choices.</p>
 <ul>
-<li><strong>↑</strong> <strong>↓</strong> and <strong>Enter</strong> pick a choice; a number picks it directly.</li>
+<li><strong>↑</strong> <strong>↓</strong> and <strong>Enter</strong> pick a choice; a number picks it directly. Where you can also type your own answer, the number marks the choice and <strong>Enter</strong> sends it; type on ("10 minutes") and it is your answer.</li>
 <li>On a checklist, <strong>Space</strong> ticks options and <strong>Enter</strong> continues. <strong>Backspace</strong> resets them.</li>
 <li>To write your own answer, pick the write-in field and type.</li>
 <li>Codex questions that offer <strong>Add note</strong>: highlight a choice, press <strong>Tab</strong>, type the note, <strong>Enter</strong>.</li>
@@ -84,13 +91,13 @@
 <p><strong>Ctrl+L</strong> opens the <strong>Inbox</strong>: every question waiting on you, across your projects and machines. Answer from there, or <strong>Enter</strong> to open that agent.</p>
 <h2 id="read-the-agents-own-screen">Read the agent's own screen</h2>
 <p><strong>Ctrl+Q</strong> then <strong>V</strong> (or <strong>Ctrl+\</strong>) shows the agent's own terminal, live; type there for anything mallee doesn't show. <strong>F12</strong>, <strong>Ctrl+\</strong> or a click on <strong>Back to Mallee</strong> returns. The agent keeps running either way.</p>
-<p><img alt="Claude Code's own screen" src="/assets/screens/agent-terminal.png?v=541ea338" /></p>
+<p><img alt="Claude Code's own screen" src="/assets/screens/agent-terminal.png?v=e6261aad" /></p>
 <p><strong>Ctrl+O</strong> shows or hides tool calls and <strong>Ctrl+T</strong> the agent's thinking. <strong>Ctrl+G</strong> reads the conversation: <strong>v</strong> to select, <strong>y</strong> to copy, <strong>c</strong> to comment, <strong>m</strong> to remember.</p>
 <h2 id="find-an-old-conversation">Find an old conversation</h2>
 <ul>
 <li><strong>Ctrl+Z</strong> then <strong>L</strong> lists this project's conversations, across worktrees and agents.</li>
 </ul>
-<p><img alt="This project's conversations" src="/assets/screens/conversations.png?v=297c0c20" /></p>
+<p><img alt="This project's conversations" src="/assets/screens/conversations.png?v=dd452e9e" /></p>
 <ul>
 <li><strong>Ctrl+K</strong> on an empty prompt searches commands and conversations together.</li>
 <li><strong>↑</strong> on an empty home prompt walks back through recent ones.</li>
@@ -104,7 +111,8 @@
 <h2 id="recover">Recover</h2>
 <ul>
 <li><strong>Ctrl+Z</strong> then <strong>R</strong> reconnects to an agent that exited.</li>
-<li><strong>Ctrl+Z</strong> then <strong>D</strong> brings back a draft, for example after a crash. It never sends anything. Drafts are kept in a private file under <code>~/.config/mallee/terminal-drafts</code> until they're sent or cleared.</li>
+<li>What you typed and didn't send is in the prompt again when you open the thread. Queued messages wait there too. If the agent has ended, your next message starts it again in the same conversation.</li>
+<li><strong>Ctrl+Z</strong> then <strong>D</strong> brings back a draft, for example after a crash. It never sends anything. A queued message that may have gone out just as mallee ended is there too, for you to check and send. Drafts are kept in a private file under <code>~/.config/mallee/terminal-drafts</code> until they're sent or cleared.</li>
 <li><strong>Delivery unconfirmed</strong> means mallee couldn't tell whether a message arrived. Check the agent's own screen before sending again.</li>
 </ul>
 <nav class="pager" aria-label="Pages"><a class="prev" href="/docs/work-on-a-server/"><small>Previous</small>Work on a server</a><a class="next" href="/docs/worktrees/"><small>Next</small>Worktrees and stacks</a></nav>

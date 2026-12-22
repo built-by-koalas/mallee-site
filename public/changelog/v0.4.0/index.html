@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mallee 0.4.0 — timeline</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=5d942866" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=1f17675a">
+<meta property="og:title" content="mallee 0.4.0">
+<meta property="og:description" content="The desktop app comes to the Mac, and now has the Inbox, notes, designs, machines and factory runs.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=cd69ba8a">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=beed94f9">
+</head>
+<body class="page">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=8dd5268e" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<main class="doc">
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
+<article class="log">
+  <div class="when">Dec 22, 2026<b>v0.4.0</b></div>
+  <h1>The desktop app comes to the Mac, and now has the Inbox, notes, designs, machines and factory runs</h1>
+  <p>Mallee is also much stricter about two things: your words don't get lost, and you only approve what you have seen.</p>
+<h3>Install or update</h3>
+<pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/built-by-koalas/mallee/main/install.sh | sh
+</code></pre>
+<p>If you already have mallee, <code>mallee update</code> works too. <strong>Then restart mallee</strong>, and update it on your other machines as well: they need the same version.</p>
+<p><strong>On a Mac</strong>, the desktop app is <code>mallee-desktop-macos-aarch64.zip</code> (Apple Silicon) or <code>mallee-desktop-macos-x86_64.zip</code> (Intel). It uses the <code>mallee</code> command, so install that first. Unzip it and drag <strong>Mallee</strong> to Applications. Apple hasn't signed it, so macOS stops it the first time: open it once and click <strong>Done</strong>, then go to <strong>System Settings → Privacy &amp; Security</strong>, scroll down to <strong>Security</strong>, click <strong>Open Anyway</strong> next to Mallee, and confirm. The button stays for about an hour. After that it opens like any other app. It needs macOS 12 or newer.</p>
+<p><strong>On Debian, Ubuntu or Fedora</strong>, install the new <code>mallee</code> and <code>mallee-desktop</code> packages together.</p>
+<h3>New in the desktop app</h3>
+<ul>
+<li><strong>Inbox.</strong> Every question that waits for you in one list, from this computer and your other machines, and you answer most of them there. For the rest, such as a question in several parts, the Inbox opens the thread or gives you the command to run in a terminal.</li>
+<li><strong>Notes and designs.</strong> Read, edit and comment on notes, with their earlier versions. Look at a design's frames and comment on them. Drawing frames needs Chrome or Chromium.</li>
+<li><strong>Factory.</strong> Set up a workflow for a project and see what it would do. Start it from New thread, then follow it and answer its questions on its own page.</li>
+<li><strong>Machines.</strong> See your machines and their worktrees, add or remove a machine, and start an agent in a new worktree on any of them. Stacked branches can be managed for the worktrees on this computer.</li>
+<li><strong>Worktrees.</strong> Narrow a project to one worktree, on any machine. Start a thread in any worktree on this computer, or in a new one.</li>
+<li><strong>Preview.</strong> Open what a job serves: in a tab on the Mac, in its own window on Linux. Without WebKitGTK, Linux opens it in your browser.</li>
+<li><strong>Team threads.</strong> Sign in to a relay, start a team thread, give people or a group access, and quote a post for your agent. Your own threads aren't shared.</li>
+<li><strong>Sidebar.</strong> Pins, sections of your own, hide a thread until it replies, and an archive.</li>
+<li><strong>Settings and notifications.</strong> Theme, reading size, default agent and memory. You're told when an agent asks, finishes or fails, but only while no Mallee window is in front. You can turn that off, or mute a thread.</li>
+</ul>
+<h3>New in the terminal app</h3>
+<ul>
+<li><strong>A new sidebar.</strong> Threads sit under their project, subs under the thread that started them. Pin a thread, sort it into your own sections, mute it, or hide it until it replies. The width stays as you set it.</li>
+<li><strong>One worktree at a time, if you like.</strong> Pick a worktree and the sidebar shows only its threads.</li>
+<li><strong>Tabs.</strong> Files, diffs, terminals and jobs open beside the thread. A terminal can stand next to it, and jobs show their ports.</li>
+<li><strong>Right sidebar.</strong> Files, Changes, Review and Notes of the thread's checkout. Changes shows uncommitted edits apart from the branch's commits.</li>
+<li><strong>Plans from every agent.</strong> Read a plan beside the thread, comment on a line, then start it.</li>
+<li><strong>Subs in the thread.</strong> Each sub has a card with its state, and you answer its question right there.</li>
+<li><strong>Stop menu (Ctrl-X).</strong> Stop the turn, the agent or the thread, and see which subs stop with it.</li>
+<li><strong>Come back where you were.</strong> Your open tabs return. A thread open in another terminal can be taken over, and nothing you are typing jumps to it.</li>
+<li><strong>A machine that's offline</strong> no longer empties the list: its threads stay, marked as not reachable.</li>
+<li><strong>Works with tmux 3.8.</strong></li>
+</ul>
+<h3>The iPhone app (build it yourself)</h3>
+<p>See your threads on every machine, answer questions, start work, and read plans and changes from an iPhone with iOS 26. <strong>There is no App Store or TestFlight version:</strong> you build the app yourself with Xcode 27, and <a href="https://github.com/built-by-koalas/mallee/blob/main/ios/README.md"><code>ios/README.md</code></a> shows how. To connect, the app makes its own key; you paste one line into Terminal on your Mac or Linux machine and compare a fingerprint. The phone must be able to reach that machine over SSH, for example through Tailscale. An older <code>mallee</code> there shows the phone only its koalas, so update it too.</p>
+<h3>What you write stays</h3>
+<ul>
+<li>Drafts and queued messages are still there after a restart or a crash. The desktop app and the terminal app each keep their own. The desktop app also keeps New thread pages and unsaved note edits, and opens where you were, with your tabs; shell tabs end with the app.</li>
+<li>Not kept when the desktop app closes: a quoted team post, and what you were typing in a review reply, a design comment or a team thread.</li>
+<li>A message counts as sent only once the agent has it. If nobody can know, Mallee says so and leaves it to you to send it again.</li>
+<li>Write to a thread whose agent has ended, and Mallee starts the agent again in the same conversation.</li>
+<li>Only one desktop app opens at a time, so two can't send the same message.</li>
+</ul>
+<h3>You approve what you see</h3>
+<ul>
+<li>An approval shows the whole command, line by line, and hidden characters are spelled out.</li>
+<li><strong>Yes</strong> works only once you could read all of it. If Mallee can't show a command whole, it sends you to the agent's own terminal.</li>
+<li>If the question changes before your answer arrives, the answer is refused.</li>
+</ul>
+<h3>Also fixed</h3>
+<ul>
+<li><strong>A message could reach the wrong conversation</strong> in opencode 2 after <code>/new</code>. Mallee now knows which conversation each opencode shows. <strong>Restart any opencode that was already running.</strong></li>
+<li><strong>"Stop" said an agent on another machine had stopped</strong> when that machine couldn't be reached.</li>
+<li><strong>A review comment you hadn't resolved could disappear</strong> when its line changed. It now stays open, marked "Outdated".</li>
+<li><strong>Bold text on Linux</strong> is bold: the desktop app brings its own font.</li>
+</ul>
+<h3>Not there yet</h3>
+<ul>
+<li><strong>The terminal app doesn't have the desktop's new pages:</strong> the new Inbox, factory, notes, designs, settings with a first-run guide, machines, and the new review and command list. They come in 0.4.1. Until then its present screens stay, notes and designs open in your browser, and factory runs work through <code>mallee factory</code>; the sidebar shows a run's agents as ordinary threads.</li>
+<li><strong>Team threads in the terminal app</strong> come in 0.4.1 too. Until then there is <code>mallee relay</code>, still experimental.</li>
+<li><strong>A thread on another machine isn't shown whole.</strong> You see and answer what its agent asks. If the connection to a claude sub there is lost, your next message starts it again in the same conversation. Other agents' subs there can't be taken up again yet.</li>
+<li><strong>An edit that contains "…"</strong> has to be approved in the agent's own terminal.</li>
+<li><strong>Some approvals are answered in the agent's own terminal,</strong> because mallee can't tell whether all of the request is shown: opencode's edits, tool calls and long commands. The desktop app says how to get there.</li>
+<li><strong>In the terminal app,</strong> an answer half-written in a question's own field is lost if mallee crashes.</li>
+<li><strong>On the iPhone,</strong> notifications come only for a short time after you leave the app, because mallee has no push server. A sub on another machine keeps its conversation there, and the phone tells you where to open it. Codex's approvals and agy's commands have to be answered on the computer.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li><strong>Approvals from Codex, and opencode's requests that offer "Always allow", are answered in the agent's own terminal for now.</strong> Mallee shows them and says so. In the terminal app, Ctrl-\ opens that terminal; the desktop app gives the steps. Codex's questions about its task you can still answer in Mallee.</li>
+<li><strong>With <code>MALLEE_MUX=ghostty</code>, Mallee can't run agents,</strong> and now says why: Ghostty doesn't show it the screen, so it couldn't see whether an agent was asking something. Without that setting, Mallee works in a Ghostty window as always, with its agents in tmux.</li>
+<li><strong>Factory has been tried from start to finish with pi only.</strong> </li>
+<li><strong>On Linux, the desktop app needs glibc 2.39 or newer:</strong> Debian 13+, Ubuntu 24.04+ or Fedora 40+. The <code>mallee</code> command itself has no such limit.</li>
+<li><strong>The macOS builds aren't signed by Apple.</strong> The install line above isn't affected. A <code>mallee</code> file downloaded in a browser needs <code>xattr -d com.apple.quarantine mallee-macos-*</code> before it will run.</li>
+<li><a href="/docs/">Docs</a> · <a href="/docs/troubleshooting/">Troubleshooting</a> · <a href="https://github.com/built-by-koalas/mallee/blob/main/LICENSE">MIT license</a></li>
+</ul>
+  <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.4.0">Download v0.4.0</a></p>
+</article>
+</main>
+<footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
+</body>
+</html>

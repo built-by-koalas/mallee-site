@@ -4,11 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keys — mallee docs</title>
-<link rel="icon" href="/assets/mallee-mark.svg?v=343b36c3">
-<link rel="stylesheet" href="/assets/app.css?v=4a4cc959">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=5d942866" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=1f17675a">
+<meta property="og:title" content="Keys — mallee docs">
+<meta property="og:description" content="Run many coding agents, and see which one needs you.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=cd69ba8a">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=beed94f9">
 </head>
 <body class="page docs">
-<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/mallee-mark.svg?v=343b36c3" alt="" class="av-k"> mallee</a><span class="gap"></span><a class="acc" aria-current="page" href="/docs/">Docs</a><a href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=8dd5268e" alt="" class="av-k"> mallee</a><span class="gap"></span><a class="acc" aria-current="page" href="/docs/">Docs</a><a href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
 <div class="docs-grid">
 <aside class="docs-nav" aria-label="Docs">
 <input class="docs-search" type="search" placeholder="Search docs  /" aria-label="Search docs">
@@ -18,7 +25,7 @@
 <main class="docs-body">
 <h1 id="keys">Keys</h1>
 <p>The defaults. <strong>F1</strong> searches them in mallee, and <code>mallee keys show</code> prints yours. To change them, see <a href="/docs/customize/#keys">Customize</a>.</p>
-<p><img alt="F1: every shortcut, searchable" src="/assets/screens/shortcuts.png?v=3a5de603" /></p>
+<p><img alt="F1: every shortcut, searchable" src="/assets/screens/shortcuts.png?v=eaf4f5f0" /></p>
 <h2 id="everywhere">Everywhere</h2>
 <table>
 <thead>
@@ -30,7 +37,7 @@
 <tbody>
 <tr>
 <td><strong>Ctrl+K</strong></td>
-<td>On an empty prompt: every command and conversation</td>
+<td>On an empty prompt: every command and conversation. From a file or a diff too</td>
 </tr>
 <tr>
 <td><strong>F1</strong></td>
@@ -58,7 +65,7 @@
 </tr>
 <tr>
 <td><strong>Ctrl+C</strong></td>
-<td>Clear, stop, or twice to leave</td>
+<td>Clear (<strong>Ctrl+Z</strong> then <strong>D</strong> brings it back), stop, or twice to leave</td>
 </tr>
 <tr>
 <td><strong>PgUp</strong> <strong>PgDn</strong></td>
@@ -88,11 +95,15 @@
 <td>Take queued messages back</td>
 </tr>
 <tr>
+<td><strong>Enter</strong></td>
+<td>On an empty prompt, the agent at rest: send the first queued message</td>
+</tr>
+<tr>
 <td><strong>Shift+Enter</strong> or <strong>Ctrl+J</strong></td>
 <td>New line</td>
 </tr>
 <tr>
-<td><strong>↑</strong></td>
+<td><strong>↑</strong> <strong>↓</strong></td>
 <td>On an empty prompt: back through the conversation (on the home: this project's conversations)</td>
 </tr>
 <tr>
@@ -135,6 +146,10 @@
 <td>Stop its current turn</td>
 </tr>
 <tr>
+<td><strong>Ctrl+X</strong></td>
+<td>Stop menu: its turn, the agent and its subs, or the thread, whose queue waits with it; checkouts always stay</td>
+</tr>
+<tr>
 <td><strong>Ctrl+G</strong></td>
 <td>Read the conversation: <strong>v</strong> select, <strong>y</strong> copy, <strong>c</strong> comment, <strong>m</strong> remember</td>
 </tr>
@@ -168,6 +183,7 @@
 </tr>
 </tbody>
 </table>
+<p>With <strong>Vim keys</strong> on (<strong>Ctrl+Z</strong> then <strong>,</strong>, or <code>mallee layout set vim-keys true</code>), <strong>Esc</strong> at rest reads the conversation, or edits your message in vim's normal mode. The message box says which mode you are in.</p>
 <h2 id="ctrlz-then">Ctrl+Z, then</h2>
 <table>
 <thead>
@@ -269,8 +285,28 @@
 <td>New tab</td>
 </tr>
 <tr>
-<td><strong>P</strong> <strong>N</strong> <strong>L</strong></td>
-<td>Previous, next, last tab</td>
+<td><strong>P</strong> <strong>N</strong></td>
+<td>Previous, next tab of the thread (a file, diff or design); with none open, previous or next tab</td>
+</tr>
+<tr>
+<td><strong>L</strong></td>
+<td>Last tab</td>
+</tr>
+<tr>
+<td><strong>Enter</strong></td>
+<td>Every tab of the thread: Enter goes to one, X closes it</td>
+</tr>
+<tr>
+<td><strong>G</strong></td>
+<td>Browse files</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>A shell beside the thread, with the keys in it; <strong>F12</strong> or a click goes back</td>
+</tr>
+<tr>
+<td><strong>Shift+X</strong></td>
+<td>Close the thread's tab</td>
 </tr>
 <tr>
 <td><strong>0</strong>–<strong>9</strong></td>

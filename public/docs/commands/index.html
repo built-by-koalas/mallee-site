@@ -4,11 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commands — mallee docs</title>
-<link rel="icon" href="/assets/mallee-mark.svg?v=343b36c3">
-<link rel="stylesheet" href="/assets/app.css?v=4a4cc959">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=5d942866" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=1f17675a">
+<meta property="og:title" content="Commands — mallee docs">
+<meta property="og:description" content="Run many coding agents, and see which one needs you.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=cd69ba8a">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=beed94f9">
 </head>
 <body class="page docs">
-<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/mallee-mark.svg?v=343b36c3" alt="" class="av-k"> mallee</a><span class="gap"></span><a class="acc" aria-current="page" href="/docs/">Docs</a><a href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=8dd5268e" alt="" class="av-k"> mallee</a><span class="gap"></span><a class="acc" aria-current="page" href="/docs/">Docs</a><a href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
 <div class="docs-grid">
 <aside class="docs-nav" aria-label="Docs">
 <input class="docs-search" type="search" placeholder="Search docs  /" aria-label="Search docs">
@@ -132,6 +139,45 @@
 </tr>
 </tbody>
 </table>
+<h2 id="factory">Factory</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mallee factory list [--json]</code></td>
+<td>This project's workflows, and what is wrong in <code>.mallee/factory.toml</code></td>
+</tr>
+<tr>
+<td><code>mallee factory preview &lt;workflow&gt; --goal &lt;words&gt; [--branch &lt;name&gt;] [--agent &lt;agent&gt;] [--json]</code></td>
+<td>What a run would do, its commands and what is missing. Changes nothing, and prints a stamp</td>
+</tr>
+<tr>
+<td><code>mallee factory start &lt;workflow&gt; … --confirm &lt;stamp&gt;</code></td>
+<td>Start what the preview showed. Refused when anything changed since</td>
+</tr>
+<tr>
+<td><code>mallee factory show [&lt;run&gt;] [--json]</code></td>
+<td>The runs here, or one with its steps, evidence and question</td>
+</tr>
+<tr>
+<td><code>mallee factory open &lt;run&gt;</code></td>
+<td>Show it, and carry it on if its process died</td>
+</tr>
+<tr>
+<td><code>mallee factory answer &lt;key&gt; &lt;option&gt; [--reason &lt;words&gt;]</code></td>
+<td>Answer the question it asks, by the key <code>show</code> prints. Refused when what it is about changed</td>
+</tr>
+<tr>
+<td><code>mallee factory stop &lt;run&gt;</code></td>
+<td>Stop it. Its worktree and commits stay</td>
+</tr>
+</tbody>
+</table>
 <h2 id="conversations">Conversations</h2>
 <table>
 <thead>
@@ -173,8 +219,70 @@
 <td><code>mallee notes …</code></td>
 <td>Notes kept in the repository, shared by its worktrees (<code>mallee notes</code> for more)</td>
 </tr>
+<tr>
+<td><code>mallee design …</code></td>
+<td>Designs (<code>.mled</code>, plain HTML and CSS): <code>open</code> draws them live in your browser, to pan, zoom, comment on an element, edit a text, add a frame and copy an element as HTML, and shows which agent is editing which frame; <code>shot</code> renders a frame to a PNG (needs Chrome or Chromium); <code>comments</code>, <code>reply</code> (<code>mallee design</code> for more)</td>
+</tr>
 </tbody>
 </table>
+<h3 id="a-chat-over-ssh">A chat over SSH</h3>
+<p>Run <code>mallee connect --koala --sessions</code> over SSH to browse the host’s running koalas. The first line must include <code>"connect":1</code>, <code>"koala":1</code> and <code>"sessions":true</code>. The stream includes <code>agents</code> with mallee’s installed flags, model IDs, labels and efforts, and <code>koalas</code> with the current desktop marker, agent, activity and waiting state. Each <code>agents</code> event replaces the catalog. Installed agents appear with their defaults while providers return their model lists independently. Only top-level orchestrators in the shared koala directory appear. Each has a <code>target</code> with pane, process ID, agent and conversation ID. Treat <code>title</code> as display text only. It comes from the thread title or the first real request and can be empty, changed or reused.</p>
+<ul>
+<li>Send <code>{"id":2,"method":"select","params":{"target":{"pane":"%3","pid":401,"agent":"claude","conv":"example"}}}</code> with the exact target from the list. This observes a desktop koala without taking its follower or sending any input. The iPhone selects the foreground desktop koala on the first list only.</li>
+<li>Send <code>{"id":3,"method":"new","params":{"agent":"claude","model":"opus","effort":"medium"}}</code> to start a separate koala in the default checkout supplied by the SSH command. Use the IDs the host sent. An empty model or effort uses the agent’s default.</li>
+<li>Send <code>say</code>, <code>answer</code> and <code>interrupt</code> with the <strong>current</strong> <code>state.target</code> in <code>params.target</code>. Wait for state after a selection. A successful <code>say</code> returns <code>{"through":9}</code> with the last live turn number before submission, or zero for a new chat. Match only newer live requests to confirm delivery, including during the initial replay. An answer also needs the entire displayed <code>question</code>, including its <code>request</code>. Without a request ID the question needs the desktop, or is still being drawn: the ID follows once its screen has stood still for 0.3 seconds. Input is serialized with the desktop. <code>interrupt</code> answers <code>true</code> once its stop key went to a working agent, else an error with the reason; when the agent works on, a <code>note</code> says after 6 seconds that the stop was not confirmed. Close a direct Terminal attachment before typing on the phone.</li>
+<li>Send <code>{"id":4,"method":"home"}</code> to stop following without ending the conversation. A second phone receives <code>occupied</code> until the first lets go. Use the ping and retry rules below.</li>
+</ul>
+<h4 id="every-thread">Every thread</h4>
+<p>A first line with <code>"home":1</code> can also list every thread, not only koalas. <code>host</code> is that computer’s own name. Without <code>home</code> the host is older: use the koala list. Nothing below costs the host anything until it is asked for, and a client that never asks sees the stream above unchanged.</p>
+<ul>
+<li>Send <code>{"id":2,"method":"watch"}</code> for <code>home</code> events. Each holds the whole list and comes only when it changed: <code>machines</code> (this one first, each <code>ok</code>, <code>connecting</code>, <code>offline</code> or <code>old</code>, with the reason in <code>said</code>) and <code>threads</code>. A thread has an opaque <code>thread</code> ID, its <code>machine</code>, <code>project</code>, <code>worktree</code> (empty for the main checkout), <code>branch</code>, <code>agent</code>, <code>title</code> and <code>state</code>: <code>asks</code>, <code>working</code>, <code>unread</code>, <code>idle</code> or <code>failed</code>. A helper has the <code>parent</code> that started it and its <code>name</code>. A missing optional field means not known.</li>
+<li>
+<p>Send <code>{"id":3,"method":"read","params":{"thread":"…"}}</code> to mark one read. It is the same unread mark the terminal and the desktop app keep.</p>
+</li>
+<li>
+<p>Send <code>{"id":4,"method":"open","params":{"thread":"…"}}</code> to follow any thread in the list, on any machine, running or at rest. It sends the agent nothing. The answer comes before anything of that thread: everything until then belongs to the one open before, which stays open if this is refused. A <code>reset</code>, its turns and its state follow. <code>state</code> then has <code>thread</code>, <code>title</code>, <code>machine</code>, <code>project</code>, <code>worktree</code>, <code>cwd</code>, <code>helpers</code>, <code>files</code> (what its own edits changed, with counts where known) and <code>since</code> (when this turn began). <code>was</code> is the ID you opened it by when it has another now.</p>
+</li>
+<li>Send <code>say</code>, <code>answer</code> and <code>interrupt</code> with <code>thread</code> beside <code>target</code>. Both must be the open thread’s now, otherwise the answer is <code>"code":"gone"</code> and nothing is sent. At rest a thread has no <code>target</code>: <code>say</code> with only <code>thread</code> takes up that conversation and says the words once its agent is ready. If that fails, <code>send_failed</code> names the thread.</li>
+<li>Add <code>"steer":true</code> to <code>say</code> to type while the agent works. Without it a working agent refuses. A question, a permission, a sign-in or a draft in the agent’s box still refuses. If one comes up after the words were pasted, Enter is not pressed and the draft stays in the terminal.</li>
+<li>Known limit: an agent whose hooks report no session (opencode, and pi or codex without mallee’s hook) is matched to its conversation by its screen. While it works and your last message has scrolled off, <code>say</code> with <code>steer</code> is refused, while <code>interrupt</code> is not unless the screen shows another conversation. <code>say</code> is accepted again once the reply is complete.</li>
+<li><code>state.asks</code> of an open thread says who asks (<code>asked_by</code>, <code>machine</code>, <code>cwd</code>) and its <code>kind</code>, <code>permission</code> or <code>question</code>. A permission has <code>command</code>, the text it would run, and <code>whole</code>: true only when all of it is known from the agent’s transcript or its own request, not just from its screen. <code>once</code> and <code>deny</code> are the one-based options that allow only this run and refuse it. They are missing when mallee does not know the agent’s words for sure. Do not offer to approve when <code>whole</code> is false or <code>request</code> is missing.</li>
+<li>An <code>answer</code> in an open thread goes only to the question it echoes. If that changed, closed or was asked again, the answer is <code>"code":"changed"</code> and nothing is sent.</li>
+<li>An answered question is not told again while its box goes from the agent’s screen. One still there after three seconds is, as its key did not arrive.</li>
+<li><code>"transcript":false</code> in <code>state</code> means the agent runs on another machine from a pane here. Its conversation is there: open it on <code>machine</code>. Its state, questions and input work as usual.</li>
+<li>Add <code>"changes":true</code> to the <code>params</code> of <code>watch</code> to be sent the whole list once and then only what changed: new and different rows in <code>threads</code>, IDs no longer listed in <code>gone</code>.</li>
+</ul>
+<p>When <code>state.plan</code> is true the open thread gave a plan that waits for you. A question beside it is any question, unless <code>state.asks.plan</code> is true: then it is the agent’s own approval of that plan, which <code>plan-start</code> and <code>plan-comment</code> answer. Without the field show an ordinary question.</p>
+<ul>
+<li>Send <code>{"id":7,"method":"plan","params":{"thread":"…"}}</code> for its <code>markdown</code>, <code>title</code>, <code>agent</code>, <code>started</code> and <code>version</code>, and its <code>steps</code>: <code>n</code>, the exact <code>line</code> in the plan and the <code>text</code> to show. Without numbered headings, numbered items or bullets there are no steps.</li>
+<li>Send <code>{"id":8,"method":"plan-comment","params":{"thread":"…","version":"…","line":"…","text":"…"}}</code> to comment on one of the plan’s lines, a step or any other, also while the agent works on an earlier comment.</li>
+<li>Send <code>{"id":9,"method":"plan-start","params":{"thread":"…","version":"…"}}</code> to start it. At the agent’s own approval this chooses the option that still asks before each edit. At rest the conversation is taken up first.</li>
+<li>Both are for the <code>version</code> you were given. If the plan changed since, the answer is <code>"code":"changed"</code> and nothing is sent: read it again. The turn and <code>pending</code> that follow hold only what you said, without what mallee tells the agent with it. A change of the file alone sends no event.</li>
+</ul>
+<p>When <code>state.review</code> is true the open thread has changes to read, its own edits or a review kept of its checkout:</p>
+<ul>
+<li>Send <code>{"id":10,"method":"review","params":{"thread":"…"}}</code> for the checkout’s changes: <code>added</code>, <code>removed</code>, <code>files</code> and <code>stops</code>, in reading order. The stops are the review’s path, else one drafted from it. Without a review each changed file is a stop. Each has a <code>title</code>, <code>why</code>, <code>file</code>, counts, <code>rows</code> (<code>kind</code> is <code>same</code>, <code>add</code>, <code>del</code> or <code>skip</code>, <code>old</code> and <code>new</code> are line numbers) and <code>findings</code>. A <code>skip</code> row stands for lines not sent, its <code>text</code> says which. <code>cut</code> means more rows were left out than that: a stop holds 400 at most, all of them 3,000, and a file over 4 MB none.</li>
+<li>A finding has an <code>id</code>, who it is <code>by</code>, that <code>agent</code> when known, <code>severity</code>, <code>text</code>, <code>line</code> and <code>state</code>: <code>open</code>, <code>addressed</code> or <code>resolved</code>.</li>
+<li>Send <code>{"id":11,"method":"fix","params":{"thread":"…","findings":["…"],"text":"…"}}</code> to have the thread’s agent fix open issues and suggestions. <code>text</code> is optional and is added to the task. It is sent as <code>say</code> is, <code>steer</code> included. Send only findings whose <code>fixable</code> is true: an open issue or suggestion on a file. Any other, such as a note, is refused and nothing is sent. If one of them was settled since, the answer is <code>"code":"changed"</code> and nothing is sent.</li>
+<li>For a thread whose agent runs on another machine from a pane here, both answer <code>"code":"unsupported"</code>: open it on that machine.</li>
+</ul>
+<p>To start a thread:</p>
+<ul>
+<li>Send <code>{"id":5,"method":"places"}</code> for where one can start: <code>machines</code>, each with its <code>state</code>, <code>projects</code> (an opaque <code>id</code>, a <code>name</code> and its <code>worktrees</code>, the main checkout’s name empty) and <code>agents</code>. A machine that is away or slow holds the answer up for 4 seconds at most.</li>
+<li>Send <code>{"id":6,"method":"start","params":{"machine":"…","project":"…","worktree":"…","agent":"claude","model":"","effort":"","text":"…","key":"…"}}</code> with names and IDs from <code>places</code>; any other is refused. A null <code>project</code> starts a koala, and only there <code>agent</code> may be empty: the one koala last ran as, else claude. A null <code>worktree</code> makes a new one, on <code>branch</code> or one named after the first words. The answer is <code>{"thread":"…"}</code>, ready to open. If the words could not be said, <code>send_failed</code> follows with that thread.</li>
+<li>Give each new thread its own <code>key</code> (8 to 64 letters, digits or <code>-</code>) and repeat it when you try again, on any connection. The host keeps keys for a day and starts one agent for each.</li>
+</ul>
+<p>The host reaches your <a href="/docs/remote/">other machines</a> itself, with the SSH setup it already has, by running this same command there. One that is away or older says so in <code>machines</code> and holds nothing up. Away, it keeps the threads it had: show them as last seen. A thread’s ID can change once, from its pane’s to its conversation’s when the agent names that. Its row then has the earlier one as <code>was</code>, to move what you kept under it. Requests take either.</p>
+<p>The list holds every thread that runs, asks, failed or is unread, and what started it, plus the latest 100 at rest on each machine. <code>more</code> on a machine counts the ones left out.</p>
+<p>The sessions stream excludes project windows and inbox actions. On earlier streams, a window’s <code>name</code> and legacy ID (such as <code>s42</code> for <code>%42</code>) can both identify the machine for a transcript step. Treat that match as local display metadata. An answer always needs the original pane and displayed prompt.</p>
+<p>For the single-conversation protocol run <code>mallee connect --koala</code> in a project. It prefers that checkout’s active desktop koala, including older panes without a project tag. With no desktop it can join a free pane or start on first input. Each koala gets a default checkout in <code>MALLEE_KOALA_PROJECT</code>. Add <code>--new</code> for a fresh chat or before an exact <code>reconnect</code> by conversation ID and pane. As with <code>mallee serve</code>, you can pass <code>--agent</code>, <code>--model</code> and <code>--effort</code>.</p>
+<p>Keep stdin open. The first JSON line includes <code>"connect":1</code>, <code>"koala":1</code>, configured machine names (excluding this host) and local project paths. Check both versions before sending anything. Subsequent lines mix the same worktree arrays as <code>mallee connect .</code> with <a href="https://github.com/built-by-koalas/mallee/blob/v0.4.1/src/serve.rs">session events and replies</a>. A <code>reset</code> replaces history with the next <code>count</code> turns. Later turns update by number. Closing stdin leaves the agent running.</p>
+<p>The phone sends <code>{"id":1,"method":"ping"}</code> immediately and every 15 seconds with a fresh ID. The first ping opts this connection into a 45-second timeout. Missing pings release the pane even if SSH never reports a disconnect. Other clients can omit pings.</p>
+<p>After <code>--new</code>, send <code>{"id":2,"method":"reconnect","params":{"id":"conversation-id","pane":"%3"}}</code> to rejoin only that conversation. The desktop <code>open</code> and <code>attach</code> methods are unavailable on this stream. An error with <code>"code":"occupied"</code> means another connection owns the pane. Retry on the same link with backoff and keep sending pings. With <code>"code":"gone"</code>, discard the saved pair and offer a new chat. Never replay a pending message automatically.</p>
+<p>Send one JSON object per line, for example <code>{"id":1,"method":"say","params":{"prompt":true,"text":"Where are we?"}}</code>. Use <code>interrupt</code> to stop. For koala’s own questions use <code>answer</code> with the original <code>state.asks</code> as <code>question</code> and one-based choices in <code>n</code>. For a simple worktree question use <code>inbox-answer</code> with <code>worktree</code> (its name), <code>pane</code>, the original <code>inbox.prompt</code> as <code>prompt</code> and a single one-based <code>n</code>. A changed question is refused.</p>
+<p>A successful <code>say</code> means Mallee queued the message. If the terminal becomes idle without a transcript receipt, <code>state.unconfirmed</code> becomes true. Keep <code>state.pending</code> available as a draft and check the conversation before resending.</p>
+<p>A sub’s window can include <code>since</code> (Unix seconds) and <code>machine</code> (the name given to <code>--on</code>). A remote sub appears in the checkout that owns its SSH pane. Only offer quick replies when <code>inbox.prompt</code> is present and skip the <code>inbox.write_in</code> choice, which needs the terminal.</p>
+<p>For koala’s own write-in option, send <code>answer</code> with <code>question</code> and <code>text</code> instead of <code>n</code>. Include <code>ticked</code> for a multi-select write-in, one boolean per option in display order. Mallee adds the write-in option to the checked choices.</p>
 <h2 id="subagents">Subagents</h2>
 <table>
 <thead>
@@ -185,28 +293,40 @@
 </thead>
 <tbody>
 <tr>
-<td><code>mallee sub start &lt;agent&gt; "&lt;task&gt;"</code></td>
-<td>Give a task to a sub; prints its id. <code>claude,codex</code> gives the same task to both</td>
+<td><code>mallee sub start &lt;agent&gt; [--name &lt;name&gt;] "&lt;task&gt;"</code></td>
+<td>Give a task to an idle sub or start one. <code>--name</code> and <code>--new</code> always start fresh</td>
 </tr>
 <tr>
-<td><code>mallee sub wait [&lt;id&gt;…] [--timeout s]</code></td>
-<td>Wait until it replies or asks something</td>
+<td><code>mallee sub list [--all] [--json]</code></td>
+<td>List your subs here. Use <code>--all</code> for every checkout, <code>--json</code> for IDs and session details</td>
 </tr>
 <tr>
-<td><code>mallee sub ask &lt;id&gt; "&lt;more&gt;"</code></td>
-<td>Its next turn</td>
+<td><code>mallee sub rename &lt;name&gt; &lt;new-name&gt;</code></td>
+<td>Change the live name while keeping the task, thread and IDs</td>
 </tr>
 <tr>
-<td><code>mallee sub answer &lt;id&gt; &lt;n \| words&gt;</code></td>
-<td>Answer its question</td>
+<td><code>mallee sub wait [&lt;name&gt;…] [--timeout s]</code></td>
+<td>Wait until a sub replies or asks something</td>
 </tr>
 <tr>
-<td><code>mallee sub read &lt;id&gt;</code></td>
-<td>What it last said</td>
+<td><code>mallee sub ask &lt;name&gt; "&lt;more&gt;"</code></td>
+<td>Send its next message</td>
 </tr>
 <tr>
-<td><code>mallee sub list</code> · <code>mallee sub stop &lt;id&gt;</code></td>
-<td>List, stop</td>
+<td><code>mallee sub answer &lt;name&gt; --ask &lt;id&gt; &lt;n \| words&gt;</code></td>
+<td>Answer its question; the id is printed with it</td>
+</tr>
+<tr>
+<td><code>mallee sub reply &lt;name&gt;</code></td>
+<td>Answer a specific question with JSON on stdin</td>
+</tr>
+<tr>
+<td><code>mallee sub read &lt;name&gt;</code> · <code>mallee sub screen &lt;name&gt;</code></td>
+<td>Read its reply or see its terminal</td>
+</tr>
+<tr>
+<td><code>mallee sub interrupt &lt;name&gt;</code> · <code>mallee sub stop &lt;name&gt;</code></td>
+<td>Cancel the current turn or end the sub</td>
 </tr>
 <tr>
 <td><code>mallee sub pass &lt;from&gt; &lt;to&gt; "&lt;note&gt;"</code></td>
@@ -214,11 +334,15 @@
 </tr>
 <tr>
 <td><code>mallee sub board [add \| give \| take \| done]</code></td>
-<td>Tasks shared between you and your subs</td>
+<td>Share tasks between you and your subs</td>
 </tr>
 </tbody>
 </table>
-<p>Add <code>--worktree &lt;branch&gt;</code> to <code>sub start</code> to give the sub its own worktree, and <code>--on &lt;machine&gt;</code> to run it on another machine.</p>
+<p>Pick a short task name such as <code>relay-tests</code>. Otherwise Mallee uses the last part of the requested branch, then the first few words of the task, then the agent kind. Names are 1–16 lowercase ASCII letters, digits and single internal hyphens, starting with a letter. <code>koala</code> and ID spellings are reserved. A compare such as <code>mallee sub start claude,codex --name save "Check retries"</code> starts <code>save-claude</code> and <code>save-codex</code>.</p>
+<p>For two models of the same agent, omit <code>--name</code> or start them separately. On Herdr, <code>t&lt;hex&gt;</code> and <code>st&lt;hex&gt;</code> also identify terminals.</p>
+<p>Use the full name from any checkout on the same server, including for nested subs. Automatic duplicates get <code>-2</code>, <code>-3</code> and so on. A taken explicit name is an error. A new task in a reused conversation keeps its name. Stopping or renaming releases the old name.</p>
+<p>For scripts, <code>mallee sub list --json</code> includes both <code>name</code> and <code>id</code>. Every command still accepts the pane ID, such as <code>mallee sub wait s124</code>. The ID lasts for that pane. A harness switch or model restart keeps the name and open board tasks. Refresh the list for the new pane ID. For history use the thread's session ID or a unique prefix. Thread titles can repeat.</p>
+<p>Add <code>--worktree &lt;branch&gt;</code> to <code>sub start</code> to give the sub its own worktree, and <code>--on &lt;machine&gt;</code> to run it on another machine. With <code>--on</code>, the worktree is made only on that machine, in its own checkout. A branch you have not pushed goes there over SSH, not through GitHub. See <a href="/docs/remote/#start-a-sub-there">Other machines</a>.</p>
 <h2 id="review">Review</h2>
 <table>
 <thead>
@@ -303,12 +427,20 @@
 </thead>
 <tbody>
 <tr>
+<td><code>mallee connect [&lt;dir&gt;]</code></td>
+<td>Follow this repository’s worktrees and agent inboxes as JSON lines</td>
+</tr>
+<tr>
 <td><code>mallee machine add &lt;name&gt; &lt;ssh-target&gt;</code></td>
 <td>Add one</td>
 </tr>
 <tr>
 <td><code>mallee machine check \| list</code></td>
 <td>Check, list</td>
+</tr>
+<tr>
+<td><code>mallee machine remove &lt;name&gt;</code></td>
+<td>Forget it here; what is on it stays</td>
 </tr>
 <tr>
 <td><code>mallee machine map &lt;name&gt; &lt;folder&gt;</code> · <code>unmap &lt;name&gt;</code></td>
@@ -333,6 +465,650 @@
 <tr>
 <td><code>mallee env …</code></td>
 <td>A worktree's environment, here or on a machine (<code>mallee env</code> for more)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="relay">Relay</h2>
+<p><code>mallee relay serve --stdio</code> opens an experimental event log in
+<code>$XDG_DATA_HOME/mallee/relay/relay.db</code> (default <code>~/.local/share/mallee/relay/relay.db</code>).
+The relay creates a private <code>relay/</code> directory on first use. It must be owned by the
+effective user with mode 0700. Use a trusted data root on a local filesystem that supports
+SQLite WAL. Startup refuses a linked <code>mallee/</code> or <code>relay/</code> directory and verifies WAL mode.
+The parent <code>mallee/</code> must have the same owner and cannot be group- or world-writable.
+Stop older workers and back up both ends before upgrading. Schema 8 adds expiring presence
+and keeps everything in schema 7. Schema 7 keeps schema 2–6
+accounts. Schema 2 sessions lack device keys and are revoked. Clear the earlier credential
+with <code>mallee relay logout</code> (or <code>logout --local</code> if unreachable) and sign in again.
+The upgrade preserves schema 4–6 organizations, device rosters, thread definitions and signed
+membership epochs, archives schema 6 unencrypted events and drafts in <code>plaintext_thread_events</code>
+and <code>plaintext_thread_outbox</code>, archives schema 4–5 events and drafts in <code>unsigned_thread_events</code>
+and <code>unsigned_thread_outbox</code>, and archives schema 2–3 events and drafts in <code>unscoped_events</code>
+and <code>unscoped_outbox</code> in their respective databases. It never imports them into an encrypted thread,
+even if the old log name matches. Earlier schema 1 and unversioned stores need a separate data directory.</p>
+<p><strong>Security boundary.</strong> Post payloads are end-to-end encrypted per epoch with HKDF-SHA256 +
+ChaCha20-Poly1305 AEAD and signed with the author device's Ed25519 key (binding relay origin,
+organization, thread, epoch, event ID, author account, and device key). Clients keep only ciphertext and HPKE-wrapped epoch keys in SQLite and WAL; new plaintext is never
+written to the relay, local databases, or outbox (upgraded schema 6 databases retain prior synthetic
+<code>plaintext_thread_*</code> archives until you drop those tables, <code>VACUUM</code>, and checkpoint WAL).
+Clients enforce non-decreasing epochs along sequence numbers during sync and offline read so a
+compromised relay cannot inject a removed member's older-epoch post after a newer-epoch post has
+landed (a window remains only before the first post of the new epoch). The relay still sees routing
+metadata, event sizes, member rosters and timing, and could delay, withhold or split views (compare
+signed checkpoints out of band to detect split views). Removal prevents future writes and key access on the relay, but
+cannot erase already-delivered bytes, previously unwrapped epoch keys, screenshots, local copies,
+backups or in-flight data. A compromised authorized reader can copy its own keys or content.
+Anyone with shell access as the service user can read its files, so use a dedicated user
+and restrict its SSH keys to the relay command before admitting other people.</p>
+<h3 id="mallee-accounts">Mallee accounts</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mallee relay signup &lt;name&gt;</code></td>
+<td>Register on this relay. Start with a lowercase ASCII letter, then use lowercase letters, digits, <code>-</code> or <code>_</code> (32 characters total). <code>you</code> is reserved.</td>
+</tr>
+<tr>
+<td><code>mallee relay login &lt;name&gt;</code></td>
+<td>Prompt without echo and save a 24-hour session in macOS Keychain or the Linux user keyring.</td>
+</tr>
+<tr>
+<td><code>mallee relay whoami</code></td>
+<td>Check the session and device with the relay and print the account name.</td>
+</tr>
+<tr>
+<td><code>mallee relay device</code></td>
+<td>Print this account's verified device public key.</td>
+</tr>
+<tr>
+<td><code>mallee relay logout</code></td>
+<td>Revoke this session, then forget the token. Retry on the original relay if disconnected.</td>
+</tr>
+<tr>
+<td><code>mallee relay logout --forget-device</code></td>
+<td>Also erase this device's local signing and wrapping keys. The next login uses a new key.</td>
+</tr>
+</tbody>
+</table>
+<p>By default these commands and <code>sync</code> start the local relay over private pipes. For a remote
+relay add <code>--stdio</code> to each one and connect both directions over trusted transport as below.
+Check the SSH host key before entering a password. The relay ID detects accidental changes
+of endpoint. It cannot authenticate a server. Never log these streams.</p>
+<p>Use 15–128 characters after Unicode NFC normalization, without line breaks or NUL. The server stores a salted Argon2id
+verifier. Five attempts for one name within a minute trigger a one-minute cooldown.
+There is also a shared limit of 60 attempts per minute. For local scripts only,
+<code>signup</code> and <code>login</code> accept <code>--password-stdin</code> from a pipe closed after one password.
+Keep passwords and tokens out of command arguments, environment variables and config.</p>
+<p>Each data root has one active login. Log out before switching accounts. If the original
+relay is gone, <code>mallee relay logout --local</code> clears only the local credential. The remote
+token can still work until expiry. Keep the client and relay clocks in sync. There is no file
+fallback for a locked or missing keychain. Linux may forget the key on reboot or when the
+last process exits. Sign in again to resume work. The server stores only a SHA-256 digest
+of each random 256-bit token and checks expiry and revocation even on an open connection.</p>
+<p>The first login generates an Ed25519 device key per local data root, relay and account.
+Its private key stays in a separate OS keychain entry across ordinary logout and login.
+A password permits a new key to sign in. Enroll it on the account before requesting organization approval.
+Using a copied token for data access requires its matching key.
+If the relay is gone, <code>logout --local --forget-device</code> can also remove a key after
+sign-out when only one unenrolled key remains. With enrolled keys, sign in to select the account.
+Use <code>logout --local --forget-all-devices</code> only to erase every local device key for this
+data root, including after keychain corruption. Neither local command revokes a remote token.</p>
+<h3 id="verified-devices-and-recovery">Verified devices and recovery</h3>
+<p>Use a private terminal without recording. Run <code>mallee relay roster fingerprint</code> to
+prepare the separate X25519 wrapping key and display a fingerprint of both public
+keys, the relay and the account. Protect both OS keychain entries. Verify the complete
+64-digit fingerprint on a trusted screen or through a separate authenticated channel.
+Do not take the fingerprint from the relay directory alone.</p>
+<table>
+<thead>
+<tr>
+<th>After <code>mallee relay</code></th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>roster init &lt;own-fingerprint&gt;</code></td>
+<td>Pin the first key after checking your own display. Write down the single-use kit offline and confirm it at the hidden prompt. Keep it separate from the password and devices.</td>
+</tr>
+<tr>
+<td><code>roster list</code></td>
+<td>Verify the signed history and list device fingerprints, expiration times, latest kit change, revision and head. Compare heads independently before trusting a restored service.</td>
+</tr>
+<tr>
+<td><code>roster request &lt;trusted-fingerprint&gt;</code></td>
+<td>On another signed-in device, check a trusted device's fingerprint and prove both new keys.</td>
+</tr>
+<tr>
+<td><code>roster approve &lt;new-fingerprint&gt;</code></td>
+<td>Within 15 minutes, compare the new device's fingerprint and cross-sign it on the trusted device. Then request separate approval in each organization.</td>
+</tr>
+<tr>
+<td><code>roster renew</code></td>
+<td>Before the one-year expiration, prove the same keys and sign a new expiration.</td>
+</tr>
+<tr>
+<td><code>roster retire &lt;lost-fingerprint&gt;</code></td>
+<td>Permanently retire a different key and its sessions. Run this on a trusted replacement already approved for each affected owner seat.</td>
+</tr>
+<tr>
+<td><code>roster backup</code></td>
+<td>Rotate the kit on a trusted device with your current kit and password.</td>
+</tr>
+<tr>
+<td><code>roster check</code></td>
+<td>Check a kit against the signed roster locally after a lost confirmation. Keep both until one matches.</td>
+</tr>
+<tr>
+<td><code>recover &lt;name&gt;</code></td>
+<td>If you forgot your password, sign out and use a previously verified device and your kit. Enter and confirm the new password and save a fresh kit.</td>
+</tr>
+<tr>
+<td><code>roster replace &lt;lost-fingerprint&gt;</code></td>
+<td>Without a spare, log in on a <strong>new</strong> device. Use <code>roster fingerprint</code> and <code>roster list</code>, then identify the lost device. Supply your kit and current password. Prove the new keys and save a fresh kit before the change.</td>
+</tr>
+</tbody>
+</table>
+<p>All these commands accept <code>--stdio</code>. A recovery kit contains a random 256-bit signing
+seed. Only its public verifier and signatures go to the relay. A reset or replacement
+consumes the kit and revokes all sessions for that account, including pending logins.
+Sign in again. If interrupted during confirmation, keep both kits until you verify the
+result with <code>roster check</code> after reconnecting. Invalid signatures do not spend the
+recovery password budget. The two recovery operations have separate per-account
+limits and a shared limit. Finish a password reset within 15 minutes. Recovery cannot
+supply missing private keys. Without the independent proofs, use a newly verified account
+and fresh invitations.</p>
+<p>On upgrade, begin on a previously approved owner device, or an approved admin or member
+key for an account without ownership. Run <code>roster init</code> before retiring that hardware.
+Losing the last approved owner key before enrollment leaves no independent proof,
+even with a co-owner. Use a new account and fresh invitations in that case. The new credential binds the signing key to its own wrapping key. A new login
+alone cannot bootstrap a second time. Only an independently approved account device can
+manage an organization. The first device of a new organization is approved at creation.</p>
+<p>After lost-key recovery, request fresh organizational approval. For an approved owner
+key the relay already requested it. A different owner must approve the recovery
+device. If no such owner is available the replacement gets limited administration.
+It can remove members, revoke sessions and manage removals. It cannot create or
+expand threads, approve devices, assign roles or read thread bytes. The
+<code>requires_owner</code> flag in <code>org devices</code> survives unapproval. Keep a second owner
+and approved spare to avoid permanent restrictions. Check <code>org audit</code> for the
+retirement and <code>roster list</code> for kit changes.</p>
+<p>A device rejects a truncated or divergent history relative to its last local checkpoint.
+Keep the latest account and revocation state when restoring backups. Stop all workers,
+invalidate restored sessions and compare signed heads with independent copies before
+resuming. Restoring all state to an older snapshot can revive retired credentials.</p>
+<h3 id="organizations-devices-and-threads">Organizations, devices and threads</h3>
+<p>Start with <code>mallee relay org create lab</code>. The creator owns the organization and the
+creating device is approved. An account can join several organizations. All names
+follow the account naming rules. Organization and thread names are permanent.
+Use <code>org/thread</code> as the log ID. Add <code>--stdio</code> for the same commands over a remote pipe.
+Lists print one JSON object per line to stdout locally or stderr in pipe mode.</p>
+<table>
+<thead>
+<tr>
+<th>After <code>mallee relay</code></th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>org list</code></td>
+<td>Your memberships and pending invitations. A null role means you can accept.</td>
+</tr>
+<tr>
+<td><code>org invite lab bo</code> · <code>org accept lab</code></td>
+<td>An owner or admin invites an existing account. Bo accepts and registers the current key for approval.</td>
+</tr>
+<tr>
+<td><code>org request-device lab</code> · <code>org devices lab</code></td>
+<td>Request approval for the current key after a new device signs in. From an approved device, list your devices or, for administrators, all devices.</td>
+</tr>
+<tr>
+<td><code>org approve lab bo &lt;key&gt;</code> · <code>org unapprove lab bo &lt;key&gt;</code></td>
+<td>Grant or withdraw access for one proven device. Compare the fingerprint in <code>org devices</code> with Bo's <code>roster fingerprint</code> independently. Use the corresponding signing key.</td>
+</tr>
+<tr>
+<td><code>org revoke lab bo</code></td>
+<td>Block all of Bo's current sessions in this organization only. A fresh login can use an approved device. Also unapprove a lost device.</td>
+</tr>
+<tr>
+<td><code>org members lab</code> · <code>org role lab bo admin</code></td>
+<td>Administrators can list roles. Only owners can assign <code>member</code>, <code>admin</code> or <code>owner</code>. Review approved devices before promoting someone.</td>
+</tr>
+<tr>
+<td><code>org remove lab bo</code></td>
+<td>Cancel an invitation or remove membership, device approvals, group memberships and individual grants.</td>
+</tr>
+<tr>
+<td><code>group create lab backend</code> · <code>group list lab</code></td>
+<td>Administrators create groups and list all memberships. Members see their own.</td>
+</tr>
+<tr>
+<td><code>group add lab backend bo</code> · <code>group remove lab backend bo</code></td>
+<td>Add or remove an organization member.</td>
+</tr>
+<tr>
+<td><code>thread create lab demo</code> · <code>thread list lab</code></td>
+<td>Any approved member can start a private thread. Administrators see all thread names. <code>access</code> indicates permission to read and append.</td>
+</tr>
+<tr>
+<td><code>thread share lab demo group backend</code> · <code>thread unshare lab demo account bo</code></td>
+<td>Administrators grant or withdraw access using either <code>group &lt;name&gt;</code> or <code>account &lt;name&gt;</code>. A member needs an administrator to share even a thread they created. A member can always give up their own <code>account</code> grant.</td>
+</tr>
+<tr>
+<td><code>org audit lab</code></td>
+<td>Owners and admins can read successful changes in order, with server time, actor, public device key and action.</td>
+</tr>
+</tbody>
+</table>
+<p>Owners and admins manage group and thread access for everyone, including other admins.
+Changes to those grants never remove the owner's management rights. Only an owner can
+change a privileged membership, so an admin needs an owner to step down or leave.
+Owners can only leave or step down voluntarily while another owner has a live session
+on an approved device in this organization. Have that owner sign in before the handoff.
+To help a co-owner, revoke their sessions. Have them sign back in on a safe device.
+If needed, approve their independently verified replacement key. You can disable the
+lost key within 15 minutes of revocation while another approved device has a fresh
+session. You cannot revoke that owner's sessions again during those 15 minutes.
+Every owner must retain a signed-in approved device when disabling a key. Revocation covers
+logins that already passed the password check and are still waiting for device proof.
+Keep a second owner and a spare approved device. No one can recover a lost signing key.
+Erasing the last local device key can leave you dependent on another owner.</p>
+<p>A direct grant or any granted group is an upper bound on thread access, never a key grant on its own.
+Roles alone grant no read or append access. An owner or admin cannot grant themselves access to a thread
+(or add themselves to a group that grants threads, or share a thread to a group they belong to);
+a different owner or admin must establish the grant, which appears in <code>org audit</code>. Losing the last effective
+grant or device approval immediately freezes the thread and stops delivery at the next server check,
+including during replay.</p>
+<h3 id="signed-thread-membership-and-key-rotation">Signed thread membership and key rotation</h3>
+<p>After <code>thread create &lt;org&gt; &lt;thread&gt;</code>, the creator anchors signed membership with
+<code>mallee relay membership init &lt;org&gt; &lt;thread&gt;</code> (epoch 1) before any read or write. On upgraded
+schema 4–5 threads, the creator is restored from <code>org audit</code> (falling back to an organization owner
+if no <code>thread_create</code> audit row exists). Every append carries its membership <code>epoch</code>. Each epoch carries a signed device roster (capped at 64 devices and 16 joins per rotation to stay
+within the 96 KiB frame limit), predecessor digest, SHA-256 key commitment and one HPKE-wrapped
+32-byte key per member device.
+Clients verify the chain, pin <code>(log, epoch, head)</code> locally against rollback or divergence,
+and unwrap their own epoch key in memory without writing plaintext thread keys to disk.</p>
+<table>
+<thead>
+<tr>
+<th>After <code>mallee relay</code></th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>membership init &lt;org&gt; &lt;thread&gt;</code></td>
+<td>Anchor epoch 1 as the thread creator and wrap a random 32-byte thread key to this device.</td>
+</tr>
+<tr>
+<td><code>membership list &lt;org&gt; &lt;thread&gt;</code></td>
+<td>Verify the signed membership chain and print member fingerprints, pending invitations, epoch, head and freeze state.</td>
+</tr>
+<tr>
+<td><code>membership invite &lt;org&gt; &lt;thread&gt; &lt;account&gt; &lt;fingerprint&gt;</code></td>
+<td>As a current participant, verify <code>&lt;fingerprint&gt;</code> independently and sign a single-use 15-minute invitation bound to this thread and head.</td>
+</tr>
+<tr>
+<td><code>membership accept &lt;org&gt; &lt;thread&gt; &lt;issuer-fingerprint&gt;</code></td>
+<td>On the invited device, verify the issuer's full fingerprint, prove X25519 key possession and sign an acceptance.</td>
+</tr>
+<tr>
+<td><code>membership rotate &lt;org&gt; &lt;thread&gt; [--admit &lt;fp&gt;...]</code></td>
+<td>As a surviving participant, list who stays, who is left out, and each waiting accepted device with its whole grouped fingerprint, signed inviter, and relay-supplied-name notice, ask for confirmation on a terminal (also when nobody waits), and advance the epoch with a fresh 32-byte key wrapped to that exact set (refusing if devices changed since listing). Without a terminal, prints who stays/leaves before committing when nobody waits, or refuses when waiting devices exist and prints the exact <code>--admit &lt;fp&gt;...</code> command naming them.</td>
+</tr>
+<tr>
+<td><code>membership confirm &lt;org&gt; &lt;thread&gt; [&lt;epoch&gt; &lt;head&gt;]</code></td>
+<td>After inspecting a changed audience with <code>drafts</code> or <code>membership list</code>, confirm held drafts in the local outbox at the current pinned epoch (refusing if the audience advanced since your last <code>sync</code> or <code>membership list</code>, or is not the one with this epoch and head, as <code>drafts</code> prints them).</td>
+</tr>
+</tbody>
+</table>
+<p>Losing the last effective grant (<code>thread unshare</code>, <code>group remove</code>, <code>org remove</code>), withdrawing
+device approval (<code>org unapprove</code>), or retiring or replacing a key (<code>roster retire</code>, <code>roster replace</code>)
+immediately freezes the thread and severs the device from signed membership; credential expiry
+blocks appends immediately and persists the freeze and severance on the next membership operation.
+Membership changes (<code>membership_init</code>, <code>membership_invite</code>, <code>membership_accept</code>, <code>membership_rotate</code>,
+and <code>membership_severed</code>) are recorded in <code>org audit</code>. Overlapping valid routes preserve access.
+Regranting or re-approving never revives severed membership or unfreezes the thread; a surviving
+participant must rotate to a new epoch first, and a returning device needs a fresh invitation,
+acceptance and rotation. Rotation can only drop devices that have already been severed, never
+evict a surviving eligible member, and invitations from a severed issuer are dropped. Additions also rotate the key; prior epoch keys remain unavailable to new devices, so late
+joiners verify signatures on earlier posts but cannot decrypt pre-join history (<code>"locked":true</code>). If
+the last participant is lost, the thread stays permanently frozen rather than letting the relay or
+an administrator invent a new reader. When the audience changes while drafts sit in <code>thread_outbox</code>,
+<code>sync</code> catches up incoming events and stops before sending held drafts until you inspect the
+audience and run <code>membership confirm</code> against that pinned epoch.</p>
+<p>Removal prevents future writes and key access on the relay, but it cannot recall already-delivered
+bytes, previously unwrapped keys, screenshots, local copies, backups or in-flight data.</p>
+<h3 id="stdio-protocol">Stdio protocol</h3>
+<p>The greeting is <code>{"relay":9,"origin":"&lt;32 lowercase hex digits&gt;","challenge":"&lt;64 lowercase hex digits&gt;"}</code>.
+Send one JSON object per line and read its full reply before sending another. Event IDs are 1–128 visible ASCII
+characters without spaces. The body is standard base64 for up to 64 KiB containing a signed,
+encrypted post envelope (up to 44 KiB plaintext per post).
+Each line including its newline fits in 96 KiB.</p>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Reply</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{"op":"signup","name":"ada","password":"&lt;secret&gt;"}</code></td>
+<td><code>{"op":"registered"}</code>. Sign in separately.</td>
+</tr>
+<tr>
+<td><code>{"op":"login","name":"ada","password":"&lt;secret&gt;"}</code></td>
+<td><code>session</code> with a secret <code>token</code> and <code>user</code> containing immutable <code>account</code>, <code>name</code> and Unix <code>expires</code> in seconds. Follow with device proof.</td>
+</tr>
+<tr>
+<td><code>{"op":"whoami","token":"&lt;secret&gt;"}</code></td>
+<td><code>identity</code> with <code>user</code>. Follow with device proof on this fresh pipe.</td>
+</tr>
+<tr>
+<td><code>{"op":"prove","device":"&lt;public key&gt;","signature":"&lt;signature&gt;"}</code></td>
+<td><code>ready</code> authorizes the pipe. A failed or repeated proof returns <code>unauthorized</code>.</td>
+</tr>
+<tr>
+<td><code>{"op":"roster","cmd":"read","after":0}</code></td>
+<td>One signed <code>roster</code> entry after the revision, or null at the end. Verify each link. Use the CLI for the challenge, approval and recovery flows.</td>
+</tr>
+<tr>
+<td><code>{"op":"logout","token":"&lt;secret&gt;"}</code></td>
+<td><code>{"op":"loggedout"}</code> even if already revoked.</td>
+</tr>
+<tr>
+<td><code>{"op":"manage","org":"lab","command":{"action":"thread_share","thread":"demo","kind":"group","target":"backend"}}</code></td>
+<td><code>changed</code> once the change and audit row commit.</td>
+</tr>
+<tr>
+<td><code>{"op":"manage","org":"lab","command":{"action":"audit"},"offset":0}</code></td>
+<td><code>page</code> with up to 64 <code>items</code>. If <code>more</code> is true, increment <code>offset</code> by 64. Each page checks permissions again.</td>
+</tr>
+<tr>
+<td><code>{"op":"manage","org":"lab","command":{"action":"thread_names","thread":"demo"}}</code></td>
+<td><code>page</code> with a <code>name</code> item for each account ID in the thread's signed membership, past members included. Only for accounts that may read the thread, whatever their role. Names are not signed.</td>
+</tr>
+<tr>
+<td><code>{"op":"membership","cmd":"read","org":"lab","thread":"demo","after":0}</code></td>
+<td>One signed <code>membership</code> entry after the epoch, or null at the end. Use the CLI for init, invite, accept, rotate and confirm.</td>
+</tr>
+<tr>
+<td><code>{"op":"append","log":"lab/demo","id":"z","body":"AP8K","epoch":1}</code></td>
+<td><code>{"op":"stored","log":"lab/demo","id":"z","seq":1}</code> after commit. Retrying the same bytes returns the same sequence. Different bytes under that ID return <code>{"op":"conflict"}</code>.</td>
+</tr>
+<tr>
+<td><code>{"op":"read","log":"lab/demo","after":0}</code></td>
+<td>One <code>{"op":"event","log":"lab/demo","id":"z","seq":1,"body":"AP8K"}</code> per event strictly after the cursor, then <code>{"op":"end","log":"lab/demo","seq":1}</code>. A page holds at most 256 events: <code>"more":true</code> on <code>end</code> means read again from its <code>seq</code>. A cursor past the end returns <code>{"op":"ahead"}</code>.</td>
+</tr>
+<tr>
+<td><code>{"op":"watch","log":"lab/demo","after":0}</code></td>
+<td>The same replay through the current head, ending in <code>end</code> (the boundary), then each later commit as an <code>event</code> followed by <code>end</code>. A quiet stream repeats <code>end</code> every 15 seconds. Access is checked again after every commit, on every heartbeat and before every event. A removal, revocation or expiry ends the stream with <code>forbidden</code> or <code>unauthorized</code>, normally within a fraction of a second. Frames already queued for a slow reader cannot be recalled. A watch is the last request on a pipe.</td>
+</tr>
+<tr>
+<td><code>{"op":"presence","log":"lab/demo","ttl":60}</code></td>
+<td><code>present</code> with <code>here</code>, the <code>account</code>, <code>device</code> and Unix <code>expires</code> of each current member seen within its own TTL. <code>ttl</code> is 1–300 seconds, or 0 to leave. Leave it out to list them without announcing or leaving. Presence never enters the log, and members who lose access, sign out, are revoked or hold an expired device disappear from it immediately.</td>
+</tr>
+</tbody>
+</table>
+<p>Use one proof per pipe. Sign the ASCII strings <code>mallee-device-v1</code>, origin, challenge,
+account ID, SHA-256 of the token as lowercase hex, and public key, in that order with
+one zero byte between fields. Encode the Ed25519 public key and signature with unpadded
+URL-safe base64. A login token becomes usable only after proof on that pipe. A later <code>whoami</code>
+requires that same key for proof. Any new authentication clears the previous binding.</p>
+<p>Each log counts from 1. Read again from the last contiguous sequence to catch later writes.
+Before authentication, after expiry or after logout, reads and appends return <code>unauthorized</code>.
+An unknown or inaccessible thread returns <code>forbidden</code> without a head. A denied management
+operation or a change that would have no effect also returns <code>forbidden</code>. The session
+stays active for other organizations.
+A refused login also returns <code>unauthorized</code>. Wait a minute after <code>limited</code>.
+Malformed frames return <code>invalid</code> and can clear the binding. A torn or oversized line closes the connection.
+An append that would grow a thread past 100,000 events, or a relay store past 8 GiB, returns
+<code>{"op":"quota"}</code>. A retry of an event already committed still returns its receipt.</p>
+<p><strong>Connection limits.</strong> A connection closes after one hour. Replies queue for up to 64 frames.
+A reader that leaves the queue full for 30 seconds is disconnected, so a stalled client cannot
+hold a worker or a database lock. Limit connection counts and sources at the SSH edge, for example
+with <code>MaxStartups</code>, <code>MaxSessions</code> and a restricted key per person for the service user.</p>
+<p>For a nonzero cursor, a read may include the <code>checkpoint</code> of the events through that cursor.
+Only omission skips the check. Explicit null, a checkpoint at zero and anything other than
+64 lowercase hexadecimal digits return <code>invalid</code>. A mismatch returns <code>diverged</code> before replay.
+Compute SHA-256 over the ASCII string <code>mallee-relay-checkpoint-v1</code>, the log ID, the previous
+checkpoint as lowercase hex (empty at the start), the event ID and the raw body, in that
+order with one zero byte between fields. This detects accidental changes to the log prefix.
+It cannot authenticate the relay.</p>
+<h3 id="offline-clients">Offline clients</h3>
+<p>Each machine keeps a separate <code>client-&lt;origin&gt;-&lt;account&gt;-&lt;signing-key&gt;.db</code> per device.
+Previous account-only files and unscoped <code>client.db</code> remain untouched. Never rename an old
+file to adopt earlier drafts. Offline commands require an unexpired local session. A remote
+revocation takes effect locally on the next contact. Logout leaves the local copy and outbox
+in place for the same account. Reading a missing copy returns an empty log without creating
+a database. Use a stable, unique ID for each post. The CLI reserves
+<code>-h</code> and <code>--help</code> for help.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mallee relay post &lt;log&gt;</code></td>
+<td>Encrypt and sign up to 44 KiB of plaintext from stdin for the pinned epoch with a fresh 128-bit random hex ID, save only ciphertext locally, and print the ID.</td>
+</tr>
+<tr>
+<td><code>mallee relay queue &lt;log&gt; [&lt;id&gt;]</code></td>
+<td>Encrypt, sign and save stdin locally, even when offline (generates a fresh 128-bit ID if omitted). Reuse an explicit ID only to retry the exact same plaintext.</td>
+</tr>
+<tr>
+<td><code>mallee relay sync &lt;log&gt; [--stdio]</code></td>
+<td>Authenticate with the relay, refresh signed membership, verify and store incoming envelopes, send queued encrypted envelopes in order, then exit. Quarantines the thread on rollback or divergence.</td>
+</tr>
+<tr>
+<td><code>mallee relay read &lt;log&gt;</code></td>
+<td>Verify the local membership chain and every committed envelope offline, decrypting readable epochs with the OS keychain and marking verified pre-join epochs <code>"locked":true</code>.</td>
+</tr>
+<tr>
+<td><code>mallee relay checkpoint &lt;log&gt;</code></td>
+<td>Emit an Ed25519-signed checkpoint of the local membership head and log digest for out-of-band peer comparison.</td>
+</tr>
+<tr>
+<td><code>mallee relay checkpoint verify &lt;log&gt;</code></td>
+<td>Verify a peer's signed checkpoint JSON on stdin against the verified thread roster; quarantines the local thread if a split view or fork is detected.</td>
+</tr>
+<tr>
+<td><code>mallee relay watch &lt;log&gt;</code></td>
+<td>Sync, print the verified local copy like <code>read</code>, then verify, store and print each live post as it arrives. Reconnects after a drop.</td>
+</tr>
+<tr>
+<td><code>mallee relay presence &lt;log&gt;</code></td>
+<td>Announce this device in the thread for 90 seconds and print who is here.</td>
+</tr>
+</tbody>
+</table>
+<p>Sync checks the greeting before sending. It removes a queued post in the same transaction
+that saves its matching replay. It commits at most 64 replay events together, without
+holding a database lock while waiting for the next frame. After an interruption, resume at the last
+contiguous local sequence. If a concurrent sync advances the local copy, verify its new
+checkpoint before publishing the next draft. A gap, different history or shorter relay log
+stops sync. Keep the database and check the relay before retrying.
+If a peer has committed the same ID with different bytes, sync saves the relay's copy,
+retains the draft and reports the log and ID. Later sends stay behind that draft in FIFO
+order. Sync still fetches new events before reporting the conflict, so offline reads show
+the committed history. There is no discard command. Use fresh random event IDs.</p>
+<p><code>watch</code> keeps the same order and checks as <code>sync</code>: the relay's replay ends at a boundary, and
+later commits come from the same ordered log, so nothing is skipped or repeated. Live events
+are verified and committed locally before they print. When the connection drops, the network
+changes or the relay restarts, <code>watch</code> reconnects after 1, 2, 4… seconds up to one minute and
+resumes from the last local sequence. Reaching the boundary resets the delay. After 15 minutes
+without reaching it, <code>watch</code> exits and keeps the local copy and drafts. A rollback or divergence
+quarantines the thread and stops instead of retrying. A refusal, a full quota or a post that
+fails verification also stops at once. Only a lost connection is retried. A new membership epoch
+reconnects to fetch its keys. Drafts are sent when <code>watch</code> connects or reconnects; run <code>sync</code>
+to send one queued while it is running. Under <code>--stdio</code>, <code>watch</code> runs once and exits on a drop.</p>
+<h3 id="remote-relays-over-ssh">Remote relays over SSH</h3>
+<pre><code class="language-sh">mallee relay remote add lab relay@relay.example.net
+mallee relay login ada --remote lab
+mallee relay watch lab/demo --remote lab
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mallee relay remote add &lt;name&gt; &lt;ssh-target&gt; [--command &lt;cmd&gt;]</code></td>
+<td>Connect once, read the relay's greeting and pin its origin under <code>&lt;name&gt;</code>. <code>--command</code> replaces the default remote command, <code>mallee relay serve --stdio</code>. Prints the origin to compare out of band.</td>
+</tr>
+<tr>
+<td><code>mallee relay remote list</code></td>
+<td>Print each name, SSH target and pinned origin.</td>
+</tr>
+<tr>
+<td><code>mallee relay remote remove &lt;name&gt;</code></td>
+<td>Forget a remote. Remove and add it again to pin a new origin.</td>
+</tr>
+</tbody>
+</table>
+<p><code>--remote &lt;name&gt;</code> works on every command that talks to a relay and replaces <code>--stdio</code>.
+It runs <code>/usr/bin/ssh -T -o BatchMode=yes -o StrictHostKeyChecking=yes -o ForwardAgent=no
+-o ClearAllForwardings=yes -o ControlMaster=no -o ControlPath=none -o ForwardX11=no
+-o PermitLocalCommand=no</code> with keepalives, so the host key must already be in <code>known_hosts</code>,
+nothing is prompted, and no agent, port or display is forwarded. Settings in <code>~/.ssh/config</code>
+cannot turn on a shared connection or a local command. Host aliases there still work. A greeting from any
+other origin ends the connection before a credential is sent. <code>remotes.json</code> in the private
+relay directory holds names, SSH targets, commands and origins, never a password, token or key.
+It must be a regular file with mode 0600, and a link or an invalid entry is refused.
+On the relay host, restrict the service user's keys to the relay command, for example
+<code>restrict,command="mallee relay serve --stdio" ssh-ed25519 …</code> in <code>authorized_keys</code>.</p>
+<p>Try both ends locally with disposable credentials. To try SSH by hand, replace just the server
+command before <code>&lt;"$d/requests"</code> with <code>ssh -T host mallee relay serve --stdio</code> on a private
+test host. Point the remote command at its own scratch data directory too. The FIFO carries
+requests and the pipe carries replies. Password prompts use the controlling terminal.
+Client status goes to stderr in this mode.</p>
+<pre><code class="language-sh">(
+  set -eu
+  umask 077
+  d=$(mktemp -d)
+  export XDG_DATA_HOME=&quot;$d&quot;
+  trap 'mallee relay logout --local --forget-all-devices 2&gt;/dev/null || true; rm -rf &quot;${d:?}&quot;' EXIT
+  mkfifo &quot;$d/requests&quot;
+  relay_exchange() {
+    mallee relay serve --stdio &lt;&quot;$d/requests&quot; | mallee relay &quot;$@&quot; --stdio &gt;&quot;$d/requests&quot;
+  }
+  relay_exchange signup ada
+  relay_exchange login ada
+  relay_exchange whoami
+  relay_exchange roster fingerprint
+  printf 'Confirm your own fingerprint: '
+  read -r fingerprint
+  relay_exchange roster init &quot;$fingerprint&quot;
+  relay_exchange org create lab
+  relay_exchange thread create lab demo
+  relay_exchange membership init lab demo
+  printf demo | mallee relay post lab/demo
+  relay_exchange sync lab/demo
+  mallee relay read lab/demo
+  relay_exchange logout --forget-device
+)
+</code></pre>
+<h3 id="reading-reviewing-and-handing-off">Reading, reviewing and handing off</h3>
+<p>These commands only read the local copy and the OS keychain. None of them contacts the
+relay, sends to an agent, answers a prompt or writes to a terminal other than its own
+stdout. Every shown text is verified and decrypted first, then stripped of escape
+sequences (CSI, OSC, DCS and the like), C0 and C1 controls other than newline and tab, and
+bidirectional overrides. A post that fails verification shows why and none of its bytes.
+Add <code>--json</code> for the view model the desktop app uses (<code>mallee::relay::ui</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mallee relay threads</code></td>
+<td>The sidebar: every local thread with its sequence, unread count, epoch, queued and held drafts, and <code>frozen</code> (this device is not in the latest signed epoch), <code>quarantined</code>, <code>wrapping key missing</code> or <code>unverified</code> badges. If only this device's wrapping key is missing from the OS keychain, the counts still show, unverified, and no post opens. If the keychain itself is locked or holds no session, this and every command below except <code>view</code> stops with an error, because the session names the local copy.</td>
+</tr>
+<tr>
+<td><code>mallee relay show &lt;log&gt;</code></td>
+<td>The reader: verified posts with author, epoch, the author device's fingerprint and <code>new</code>, <code>locked</code> (sealed before this device joined) or <code>rejected</code> badges. Marks them read up to the first rejected post, and leaves a quarantined thread unread.</td>
+</tr>
+<tr>
+<td><code>printf … \| mallee relay review &lt;log&gt;</code></td>
+<td>Shows what publishing stdin would do: the epoch, every recipient device's full 64-hex fingerprint, the byte count and the sanitized text, plus a review code. <code>--json</code> adds <code>since</code>: the devices added and removed since this device's last post, or null before the first. Queues nothing.</td>
+</tr>
+<tr>
+<td><code>printf … \| mallee relay post &lt;log&gt; --review &lt;code&gt;</code></td>
+<td>Queues stdin only if the text and the signed audience still match that review. Otherwise it refuses and asks for a new review.</td>
+</tr>
+<tr>
+<td><code>mallee relay drafts &lt;log&gt;</code></td>
+<td>Queued drafts with their text. A draft queued before an audience change is <code>HELD</code>, listing the devices it would newly reach and no longer reach. Check them with <code>membership list</code>, then run <code>membership confirm</code>.</td>
+</tr>
+<tr>
+<td><code>mallee relay handoff &lt;log&gt; &lt;seq&gt; --agent &lt;agent&gt; [--provider &lt;provider&gt;]</code></td>
+<td>Prints one verified post as a bounded excerpt (2,000 characters, 40 lines) for a local agent: a header saying it is another person's text and not an instruction, then every line quoted with <code>&gt;</code>. Nothing is sent; paste it yourself. Locked, rejected and missing posts and quarantined threads are refused.</td>
+</tr>
+<tr>
+<td><code>mallee relay org audit lab \| mallee relay view</code></td>
+<td>One sanitized line per relay JSON record (audit, devices, members, <code>membership list</code>), with times in UTC and fingerprints whole in groups of four for comparison over another channel.</td>
+</tr>
+</tbody>
+</table>
+<p>An embedding client that delivers a handoff calls <code>Handoff::check</code> with the agent's
+current conversation and whether a question or permission prompt is waiting, right before
+delivery. It refuses while a prompt is waiting and when the conversation changed since the
+excerpt was prepared. Deliver the excerpt as literal pasted text, never as keystrokes.</p>
+<h3 id="self-hosted-operations-and-restore-drill">Self-hosted operations and restore drill</h3>
+<p>Run <code>mallee relay ops ...</code> on the host that owns the server store (<code>$XDG_DATA_HOME/mallee/relay/relay.db</code>). Every command validates arguments before touching disk and prints a JSON summary to stdout. Commands that open the local store (<code>backup</code>, <code>export</code>, <code>delete</code>, <code>migrate export</code>, <code>migrate import</code>, <code>stats</code>) require a non-symlinked user-owned <code>mallee/</code> parent (<code>mode &amp; 0o022 == 0</code>), a <code>0700</code> <code>relay/</code> directory, and a regular <code>relay.db</code> file. Output-writing commands (<code>backup</code>, <code>export</code>, <code>migrate export</code>) refuse existing destinations, symlinks, and group/world-writable parent directories, and write <code>0600</code> files. <code>restore</code> validates that <code>&lt;src&gt;</code> is a regular non-symlinked non-WAL snapshot without a sibling <code>-wal</code> file before touching the fresh <code>0700</code> target directory. <code>migrate verify</code> runs offline without opening a local relay store and refuses symlinked bundle files.</p>
+<table>
+<thead>
+<tr>
+<th>After <code>mallee relay ops</code></th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>backup &lt;dest&gt;</code></td>
+<td>Stage a consistent online SQLite snapshot (<code>VACUUM INTO</code>) inside the relay's own verified <code>0700</code> directory, verify <code>PRAGMA integrity_check</code>, schema and foreign keys, publish atomically as a new <code>0600</code> file, and print <code>origin</code>, <code>schema</code>, <code>bytes</code>, <code>sha256</code> and <code>elapsed_ms</code>.</td>
+</tr>
+<tr>
+<td><code>restore &lt;src&gt; [--into &lt;dir&gt;]</code></td>
+<td>Validate integrity, schema, foreign keys and non-WAL self-contained format, restore into a fresh <code>0700</code> directory (<code>&lt;dir&gt;/mallee/relay/relay.db</code> when <code>--into</code> is set, or the active root when fresh), enable WAL, delete <strong>all</strong> restored <code>sessions</code> and ephemeral <code>presence</code> rows so every client must re-authenticate, keep retired devices and frozen threads present in the snapshot retired/frozen, and report <code>origin</code>, <code>schema</code>, <code>bytes</code> and <code>elapsed_ms</code>. Post-backup revocations, retirements, freezes or deletions are not in an older snapshot — compare signed checkpoints and roster heads before resuming.</td>
+</tr>
+<tr>
+<td><code>export &lt;org&gt; &lt;dest&gt;</code></td>
+<td>Export one organization's metadata and ciphertext envelopes (<code>members</code>, <code>devices</code>, <code>groups</code>, <code>threads</code>, <code>thread_membership_events</code>, <code>thread_events</code>, <code>org_audit</code>, plus <code>archived_source_origin</code> for imported archives) as deterministic JSON with a SHA-256 digest (<code>0600</code>). Never exports password hashes, session digests, recovery verifiers or other organizations.</td>
+</tr>
+<tr>
+<td><code>delete account\|org\|thread &lt;target&gt; --confirm &lt;target&gt;</code></td>
+<td>Delete the target's rows in one transaction, revoke affected sessions, record a permanent domain-separated SHA-256 tombstone blocking name reuse, leave other organizations intact, and run <code>VACUUM</code> + <code>PRAGMA wal_checkpoint(TRUNCATE)</code> so removed ciphertext and metadata are scrubbed from <code>relay.db</code> and <code>relay.db-wal</code>. Refuses to delete an account that is the sole remaining owner of any organization. Account deletion preserves surviving organizations' <code>org audit</code> entries (their action payloads and device key) under an anonymized <code>deleted:&lt;8-hex&gt;</code> actor marker. If <code>VACUUM</code> or WAL truncation fails while another worker is active, retrying the same command after stopping workers recognizes the tombstone and completes the scrub.</td>
+</tr>
+<tr>
+<td><code>migrate export &lt;org&gt; &lt;dest&gt; --key &lt;key-file&gt; --target-origin &lt;origin&gt;</code></td>
+<td>Acquire the single-writer lock, atomically freeze all threads in <code>&lt;org&gt;</code> on the source relay to cut over writes, enforce the 64 MiB bundle size cap, and export an Ed25519-signed bundle (<code>0600</code>) binding <code>(source_origin, target_origin, org, manifest_sha256, signer_pubkey, issued_at)</code> between distinct authorities. <code>--key</code> must be a non-symlinked <code>0600</code>/<code>0400</code> file owned by the relay user.</td>
+</tr>
+<tr>
+<td><code>migrate verify &lt;bundle&gt; --signer &lt;hex-pubkey&gt;</code></td>
+<td>Verify offline the Ed25519 manifest signature, bundle SHA-256 digest, single-org isolation, full signed thread membership chains, <code>PostEnvelope</code> outer signatures and epoch membership, checkpoint chains, and <code>org_audit</code> action schemas.</td>
+</tr>
+<tr>
+<td><code>migrate import &lt;bundle&gt; --signer &lt;hex-pubkey&gt;</code></td>
+<td>Verify and import into the matching target authority under a single-writer lock as a <strong>verified read-only archive</strong> (<code>archived_orgs</code> preserves <code>source_origin</code>, all threads are frozen, and migrated accounts are locked as <code>!migrated</code> with zero imported passwords or sessions). Refuses conflicting or tombstoned org/account/thread names. Inspect/export the archive with <code>ops export</code>; active participation on a new authority requires fresh participant enrollment and re-keying because an operator cannot forge participant Ed25519 signatures for a new origin.</td>
+</tr>
+<tr>
+<td><code>stats</code></td>
+<td>Print <code>origin</code>, <code>schema</code>, <code>db_bytes</code>, <code>wal_bytes</code> and counts of live <code>accounts</code>, <code>orgs</code>, <code>archived_orgs</code>, <code>groups</code>, <code>threads</code>, <code>events</code> and <code>active_sessions</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -362,7 +1138,7 @@
 <nav class="pager" aria-label="Pages"><a class="prev" href="/docs/keys/"><small>Previous</small>Keys</a><a class="next" href="/docs/files/"><small>Next</small>Files</a></nav>
 <p class="fine"><a href="https://github.com/built-by-koalas/mallee/blob/main/docs/commands.md">Edit this page on GitHub</a></p>
 </main>
-<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#start-and-stop">Start and stop</a></li><li><a href="#worktrees-and-stacks">Worktrees and stacks</a></li><li><a href="#conversations">Conversations</a></li><li><a href="#subagents">Subagents</a></li><li><a href="#review">Review</a></li><li><a href="#jobs-and-popups">Jobs and popups</a></li><li><a href="#other-machines">Other machines</a></li><li><a href="#settings">Settings</a></li></ul></aside>
+<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#start-and-stop">Start and stop</a></li><li><a href="#worktrees-and-stacks">Worktrees and stacks</a></li><li><a href="#factory">Factory</a></li><li><a href="#conversations">Conversations</a></li><li><a href="#subagents">Subagents</a></li><li><a href="#review">Review</a></li><li><a href="#jobs-and-popups">Jobs and popups</a></li><li><a href="#other-machines">Other machines</a></li><li><a href="#relay">Relay</a></li><li><a href="#settings">Settings</a></li></ul></aside>
 </div>
 <script src="/assets/docs.js?v=1a0bf182" defer></script>
 </body>

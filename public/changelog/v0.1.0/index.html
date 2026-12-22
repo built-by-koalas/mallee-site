@@ -3,35 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mallee 0.1.0 — changelog</title>
-<link rel="icon" href="/assets/mallee-mark.svg?v=343b36c3">
-<link rel="stylesheet" href="/assets/app.css?v=4a4cc959">
+<title>mallee 0.1.0 — timeline</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=5d942866" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=1f17675a">
+<meta property="og:title" content="mallee 0.1.0">
+<meta property="og:description" content="The first release of mallee: your coding agents, their worktrees and review, in one terminal.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=cd69ba8a">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=beed94f9">
 </head>
 <body class="page">
-<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/mallee-mark.svg?v=343b36c3" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=8dd5268e" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
 <main class="doc">
-<div class="loghead"><a class="back" href="/changelog/">← All updates</a></div>
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
 <article class="log">
   <div class="when">Dec 19, 2026<b>v0.1.0</b></div>
-  <div>
-    <h2><a href="/changelog/v0.1.0/">The first mallee</a></h2>
-    <p>Your coding agents, Git worktrees and review in one place. Start with a project you know and an agent you already use: Claude Code, Codex, opencode, pi, agy or grok.</p>
-    <h3>koala's home</h3>
-    <p>mallee opens on koala: who needs you first, then what is working, then your projects. <kbd>↑</kbd> <kbd>↓</kbd> walk it, Enter opens, <kbd>/koala</kbd> comes back.</p>
-    <h3>Tabs that are tmux windows</h3>
-    <p>Agents, terminals and your own tools each get a tab along the top, and keep running when mallee closes. <kbd>+ new</kbd> opens one at the worktree you are in.</p>
-    <h3>A worktree per task, and stacks</h3>
-    <p>Every task gets its own checkout, named after a place. <kbd>⌃Z</kbd> <kbd>N</kbd> for a worktree, <kbd>⌃Z</kbd> <kbd>S</kbd> for a branch stack.</p>
-    <h3>Review beside the conversation</h3>
-    <p>Read the diff, file findings and hand them back to the agent that wrote the change. <kbd>⌃R</kbd></p>
-    <h3>Threads and machines</h3>
-    <p>Every agent's conversations are kept and searchable. Carry a thread and its working files to another machine over SSH with <code>mallee context pull</code>.</p>
-    <h3>Things to know</h3>
-    <ul>
-      <li>On first launch mallee adds hooks to supported agents. Preview with <code>mallee hooks on --dry-run</code>, or opt out with <code>mallee hooks off</code>.</li>
-      <li>The macOS builds are not notarized yet.</li>
-    </ul>
-  </div>
+  <h1>The first release of mallee: your coding agents, their worktrees and review, in one terminal</h1>
+  <p>You talk to <strong>koala</strong>, the main orchestrator, and it runs Claude Code, Codex and the others for you.</p>
+<h3>Install</h3>
+<pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/built-by-koalas/mallee/main/install.sh | sh
+</code></pre>
+<p>Or pick your file below and check it against its <code>.sha256</code>. You need Git, tmux and an agent you've signed in to. Then run <code>mallee</code> in a repository. <strong><a href="/docs/getting-started/">Your first change</a></strong> walks through the rest in five minutes.</p>
+<h3>What's in it</h3>
+<ul>
+<li><strong>koala runs your agents.</strong> Hand it a task; it starts Claude Code, Codex, agy, grok, opencode or pi as helpers and brings back what they did.</li>
+<li><strong>One task, one worktree.</strong> <strong>Ctrl+Z</strong> then <strong>N</strong> makes a checkout and branch for a task; <strong>Ctrl+Z</strong> then <strong>S</strong> shows your stack of branches.</li>
+<li><strong>Review built in.</strong> <strong>Ctrl+R</strong> shows the files and diff beside the conversation; <code>/fix</code> sends the findings back.</li>
+<li><strong>Nothing stops when you leave.</strong> Agents and jobs keep running in tmux.</li>
+<li><strong>Other machines over SSH.</strong> Start worktrees there and carry a conversation and its work across.</li>
+<li><strong>Find anything.</strong> <strong>Ctrl+K</strong> for commands and conversations, <strong>F1</strong> for every shortcut.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li>Mallee adds small hooks to your agents' settings on first start. Preview them with <code>mallee hooks on --dry-run</code>; <code>mallee hooks off</code> says no.</li>
+<li>The macOS builds aren't signed by Apple. The install line above isn't affected; a file downloaded in a browser needs <code>xattr -d com.apple.quarantine mallee-macos-*</code> before it will run.</li>
+<li><a href="/docs/">Docs</a> · <a href="/docs/troubleshooting/">Troubleshooting</a> · <a href="https://github.com/built-by-koalas/mallee/blob/main/LICENSE">MIT license</a></li>
+</ul>
+  <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.1.0">Download v0.1.0</a></p>
 </article>
 </main>
 <footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mallee 0.4.1 — timeline</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=5d942866" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=1f17675a">
+<meta property="og:title" content="mallee 0.4.1">
+<meta property="og:description" content="A small update for safer answers and messages.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=cd69ba8a">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=beed94f9">
+</head>
+<body class="page">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=8dd5268e" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<main class="doc">
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
+<article class="log">
+  <div class="when">Dec 22, 2026<b>v0.4.1</b></div>
+  <h1>A small update for safer answers and messages</h1>
+  <p>It closes a gap where a late answer could go to a question you hadn't seen. We recommend it to everyone.</p>
+<h3>Install or update</h3>
+<pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/built-by-koalas/mallee/main/install.sh | sh
+</code></pre>
+<p>If you already have mallee, <code>mallee update</code> works too. On Debian, Ubuntu or Fedora, install the new <code>mallee</code> and <code>mallee-desktop</code> packages together. Then restart mallee.</p>
+<p><strong>Update your other machines as well.</strong> The first fix below works on the machine where the agent runs.</p>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A late answer could go to the next question.</strong> If an agent asked the same thing twice with the same choices, an answer meant for the first could be taken for the second. This could happen when you answered from the desktop app's Inbox, the phone's list or another machine's Inbox and tmux was older than 3.8 where the agent runs, or with <code>mallee sub answer</code> on any tmux. It needed an agent whose hooks don't name each question, such as grok, or claude without mallee's hooks. 0.4.0 and earlier versions have this gap. We found it with a scripted agent and don't know of anyone who was affected.</li>
+<li><strong>A message right after a No could land in the next approval.</strong> If Claude or Codex asked for something new just as you sent a message, the text could be typed into that approval. Mallee now waits a moment and looks again before it types.</li>
+<li><strong>A question from Codex that mallee doesn't know</strong> could look like its message box after an interruption. Mallee no longer types there if the question has numbered choices.</li>
+<li><strong>Grok's choices:</strong> when mallee can't see which one is marked, it no longer assumes the first. It sends your number, and presses Enter only once it sees that choice marked. Otherwise it tells you to finish in grok's terminal.</li>
+<li><strong>"Stop turn" in the desktop app</strong> now works while Claude is asking a question. Nothing Claude asked for is run.</li>
+<li><strong>The desktop app could crash</strong> when the command list (⌘K) was open with a file picked and an agent changed files. The pick now stays on what you picked.</li>
+<li><strong>The iPhone app could hang</strong> when you scrolled a long thread at a large text size while the agent was working. It now shows the last 20 exchanges, and <strong>Show earlier messages</strong> brings more. Build the app again with Xcode to get this.</li>
+</ul>
+<h3>What changes for you</h3>
+<ul>
+<li><strong>Some questions can no longer be answered from a list:</strong> those from an agent whose hooks don't name each question, on a machine with tmux older than 3.8. The desktop app's Inbox sends you to the thread. The phone's list, another machine's Inbox and <code>mallee sub answer</code> send you to the agent's own terminal. Run <code>mallee hooks on</code> there, or update tmux, to answer more of them from mallee.</li>
+<li><strong><code>mallee sub answer</code> may say "The question changed" more often</strong> for such agents, on every tmux. An agent that keeps redrawing its screen, such as agy, can say it every time; its own questions, like trusting a folder, are then answered in its terminal. Nothing is sent in the meantime. agy's approvals of a command mostly work as before. Grok's review of a plan can't be answered with <code>mallee sub answer</code> any more: answer it in its thread or its terminal.</li>
+<li><strong>With <code>MALLEE_MUX=hc</code>,</strong> after a No you write your next message in the agent's own terminal. Mallee can't check there in time whether something new is being asked.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li><strong>A very short gap remains</strong> on tmux older than 3.8, for an agent whose hooks don't name each question, when you answer in a thread or in the terminal app's Inbox on this computer: if the agent asks the very same thing again within a few seconds, your answer can go to that one. Updating tmux closes it.</li>
+<li><strong>The terminal app's new pages and its team threads, which we announced for 0.4.1, come in 0.4.2,</strong> and so do <code>/next</code> and <code>/all</code> to a sub on another machine.</li>
+<li>What <a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.4.0">0.4.0</a> says under "Not there yet" and "Good to know" still holds, apart from "Stop turn".</li>
+<li><a href="/docs/">Docs</a> · <a href="/docs/troubleshooting/">Troubleshooting</a> · <a href="https://github.com/built-by-koalas/mallee/blob/main/LICENSE">MIT license</a></li>
+</ul>
+  <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.4.1">Download v0.4.1</a></p>
+</article>
+</main>
+<footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
+</body>
+</html>

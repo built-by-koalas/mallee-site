@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mallee 0.3.2 — timeline</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=5d942866" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=1f17675a">
+<meta property="og:title" content="mallee 0.3.2">
+<meta property="og:description" content="Safer approvals.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=cd69ba8a">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=beed94f9">
+</head>
+<body class="page">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=8dd5268e" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<main class="doc">
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
+<article class="log">
+  <div class="when">Dec 22, 2026<b>v0.3.2</b></div>
+  <h1>Safer approvals</h1>
+  <p>mallee now shows you all of what an agent asks to run before you can say yes, and your yes reaches only that request. We recommend this update to everyone.</p>
+<h3>Install or update</h3>
+<pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/built-by-koalas/mallee/main/install.sh | sh
+</code></pre>
+<p>If you already have mallee, <code>mallee update</code> works too. On Debian, Ubuntu or Fedora, install the new <code>mallee</code> and <code>mallee-desktop</code> packages together. Then restart mallee.</p>
+<p><strong>Update your other machines as well.</strong> A mallee on another machine keeps these faults until it's updated.</p>
+<h3>Fixed</h3>
+<p>Up to 0.3.1, you could approve something you hadn't seen:</p>
+<ul>
+<li><strong>A yes could reach the next request.</strong> With two approvals in the same words waiting, a yes to the first could also approve the second. mallee now compares the command itself, and looks again just before it answers.</li>
+<li><strong>Reject could approve in opencode.</strong> opencode's choices go round in a circle, so the keys mallee pressed for Reject could end on "Allow once". mallee no longer uses arrow keys there.</li>
+<li><strong>A second command could look like part of the first.</strong> Lines of a command are no longer joined into one.</li>
+<li><strong>Part of a command could be missing.</strong> This affected Claude agents started with <code>--headless</code>, long commands in the question card, and commands the desktop app took for formatted text.</li>
+<li><strong>Hidden characters</strong> that can disguise a command are now spelled out.</li>
+<li><strong>Text inside a command</strong> can no longer pass for another agent's question, or for the choices.</li>
+</ul>
+<p>We found these by reading the code and testing with scripted and real agents. We don't know of anyone who was affected.</p>
+<h3>What changes for you</h3>
+<ul>
+<li><strong>Some requests are now answered in the agent's own terminal,</strong> because mallee can't be sure it sees all of them:<ul>
+<li>commands it can't read whole, or that contain "…"</li>
+<li>most yes answers to opencode: any request that offers "Always allow", long commands, edits, tool calls, and any box the window is too low to show whole. You can still reject the ones mallee can read.</li>
+<li>codex tool approvals</li>
+</ul>
+</li>
+<li><strong><code>mallee sub answer &lt;name&gt; &lt;n&gt;</code> now needs the question's id:</strong> <code>mallee sub answer &lt;name&gt; --ask &lt;id&gt; &lt;n&gt;</code>. Without it nothing is sent, and mallee prints the question again with the exact command to use.</li>
+<li><strong><code>mallee worktree answer</code></strong> no longer answers approvals.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li>Text typed into an agent's own message box can still be taken for a question. That's fixed in 0.4.0.</li>
+<li><strong>Without tmux</strong> (<code>MALLEE_MUX</code> set to hc, kitty, ghostty or rex), don't send a message to an agent that is waiting for an approval: it can count as a yes. That's fixed in 0.4.0. tmux is the default, and there mallee checks first.</li>
+<li>We couldn't try codex's approvals with the real codex, only with a script that draws the same boxes.</li>
+<li><strong>The desktop app needs glibc 2.39 or newer:</strong> Debian 13+, Ubuntu 24.04+ or Fedora 40+. The <code>mallee</code> command itself has no such limit.</li>
+<li><strong>The Mac desktop app isn't packaged yet.</strong> On macOS this release is the <code>mallee</code> command.</li>
+<li><strong>The macOS builds aren't signed by Apple.</strong> The install line above isn't affected. A file downloaded in a browser needs <code>xattr -d com.apple.quarantine mallee-macos-*</code> before it will run.</li>
+<li><a href="/docs/">Docs</a> · <a href="/docs/troubleshooting/">Troubleshooting</a> · <a href="https://github.com/built-by-koalas/mallee/blob/main/LICENSE">MIT license</a></li>
+</ul>
+<p><em>Build note: this release was tested and built on our own machines, with the same steps our GitHub workflow uses. All of its checks passed on this exact commit, on Ubuntu 24.04. The Intel Mac build was only run on an Apple silicon Mac.</em></p>
+  <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.3.2">Download v0.3.2</a></p>
+</article>
+</main>
+<footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
+</body>
+</html>

@@ -4,11 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jobs and popups — mallee docs</title>
-<link rel="icon" href="/assets/mallee-mark.svg?v=343b36c3">
-<link rel="stylesheet" href="/assets/app.css?v=4a4cc959">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=5d942866" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=1f17675a">
+<meta property="og:title" content="Jobs and popups — mallee docs">
+<meta property="og:description" content="Run many coding agents, and see which one needs you.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=cd69ba8a">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=beed94f9">
 </head>
 <body class="page docs">
-<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/mallee-mark.svg?v=343b36c3" alt="" class="av-k"> mallee</a><span class="gap"></span><a class="acc" aria-current="page" href="/docs/">Docs</a><a href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=8dd5268e" alt="" class="av-k"> mallee</a><span class="gap"></span><a class="acc" aria-current="page" href="/docs/">Docs</a><a href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
 <div class="docs-grid">
 <aside class="docs-nav" aria-label="Docs">
 <input class="docs-search" type="search" placeholder="Search docs  /" aria-label="Search docs">
@@ -29,7 +36,7 @@ mallee jobs stop web                           # send it Ctrl-C
 mallee jobs history check                      # earlier runs
 </code></pre>
 <p>In mallee, <strong>Ctrl+Z</strong> then <strong>J</strong> opens <strong>Jobs and servers</strong>. <strong>↑</strong> <strong>↓</strong> preview recent output; <strong>Enter</strong> opens a job's terminal, and <strong>Ctrl+\</strong> comes back with it still running.</p>
-<p><img alt="Jobs and servers" src="/assets/screens/jobs.png?v=c5d96112" /></p>
+<p><img alt="Jobs and servers" src="/assets/screens/jobs.png?v=f0d34ea3" /></p>
 <ul>
 <li><code>--cwd &lt;dir&gt;</code> runs it in a folder relative to the checkout root; <code>--env KEY</code> passes a variable through.</li>
 <li>Mallee keeps up to 20 earlier runs of each job, with their status and Git revision. It doesn't keep the arguments or environment, but output can still contain secrets.</li>
@@ -38,8 +45,8 @@ mallee jobs history check                      # earlier runs
 <h2 id="your-own-buttons">Your own buttons</h2>
 <p>Add a button that runs a job, sends a message or does an action. See <a href="/docs/customize/#add-your-own-buttons">Customize</a>.</p>
 <h2 id="popups">Popups</h2>
-<p>A <strong>popup</strong> is a small program that floats over mallee, such as lazygit. Open the list with <strong>Popups</strong> on the toolbar, <code>/popup</code>, or <strong>Ctrl+K</strong> and its name.</p>
-<p><img alt="The popup list" src="/assets/screens/popups.png?v=6d7f4b96" /></p>
+<p>A <strong>popup</strong> is a small program that floats over mallee, such as lazygit. Open the list with <strong>Ctrl+Z U</strong>, <code>/popup</code>, or <strong>Ctrl+K</strong> and its name.</p>
+<p><img alt="The popup list" src="/assets/screens/popups.png?v=5fca7823" /></p>
 <p>Mallee comes with one, a <strong>typing game</strong> (<code>/popup type</code>, needs Python 3), which picks a line from a file in this checkout.</p>
 <p>To add your own, put an executable in <code>~/.config/mallee/popups/</code> (for you) or <code>.mallee/popups/</code> (for this project). For lazygit:</p>
 <pre><code class="language-sh">mkdir -p ~/.config/mallee/popups

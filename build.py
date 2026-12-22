@@ -1,10 +1,10 @@
-"""Builds public/docs/ from mallee's docs/*.md: one page per file, with the sidebar, "on this page", previous
-and next, and a search index; and copies mallee's screenshots and logo into public/assets/. The Markdown stays in
-the mallee repository, readable on GitHub as it is.
+"""Builds the site from a release of mallee: public/docs/ from its docs/*.md (one page per file, with the sidebar,
+"on this page", previous and next, and a search index), the release notes and the released part of the timeline
+from docs/releases/, and the version and date from its Git tag. Then it checks every link inside the site.
 
-  python3 build.py [path to a mallee checkout, default ../mallee]     (needs: pip install markdown)
+  python3 build.py [mallee checkout, default ../mallee] [tag, default the newest v*]     (needs: pip install markdown)
 """
-import html, json, pathlib, re, shutil, sys
+import datetime, html, json, pathlib, re, shutil, subprocess, sys, tempfile
 import markdown
 
 NAV = [
@@ -21,16 +21,45 @@ NAV = [
 ]
 PAGES = [(slug, title) for _, items in NAV for slug, title in items]
 MALLEE = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "../mallee")
-SRC, OUT, ASSETS = MALLEE / "docs", pathlib.Path("public/docs"), pathlib.Path("public/assets")
 PUBLIC = pathlib.Path("public")
-EDIT = "https://github.com/built-by-koalas/mallee/blob/main/docs/"
+OUT, LOG = PUBLIC / "docs", PUBLIC / "changelog"
+GITHUB = "https://github.com/built-by-koalas/mallee"
+SITE = "https://mllee.dev"
+LINE = "Run many coding agents, and see which one needs you."
+
+def git(*args): return subprocess.run(["git", "-C", str(MALLEE), *args], check=True, capture_output=True).stdout
+
+def number(tag): return tuple(int(n) for n in tag[1:].split("."))
+
+TAGS = sorted((t for t in git("tag", "-l", "v*").decode().split() if re.fullmatch(r"v\d+\.\d+\.\d+", t)), key=number)
+TAG = sys.argv[2] if len(sys.argv) > 2 else TAGS[-1]
+EDIT = f"{GITHUB}/blob/main/docs/"
 
 def url(slug): return "/docs/" if slug == "index" else f"/docs/{slug}/"
 
 def links(body):
-    # links between pages (concepts.md#x), and the screenshots beside the Markdown, as the site serves them
+    # links between pages (concepts.md#x, or whole ones from the release notes), and the screenshots, as the site serves them
+    body = body.replace(f'href="{GITHUB}/blob/main/docs/', 'href="')
+    body = body.replace('href="../', f'href="{GITHUB}/blob/{TAG}/')   # mallee's own files beside its docs
     body = re.sub(r'href="([a-z-]+)\.md(#[^"]*)?"', lambda m: f'href="{url(m[1])}{m[2] or ""}"', body)
     return body.replace('src="screens/', 'src="/assets/screens/')
+
+def head(title, description=LINE):
+    """The icons and what a shared link shows, the same on every page."""
+    t, d = html.escape(title), html.escape(description)
+    return f"""<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:title" content="{t}">
+<meta property="og:description" content="{d}">
+<meta property="og:image" content="{SITE}/assets/social-card.png">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css">"""
+
+def top(here):
+    at = lambda name: ' class="acc" aria-current="page"' if name == here else ""
+    return f"""<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg" alt="" class="av-k"> mallee</a><span class="gap"></span><a{at("docs")} href="/docs/">Docs</a><a{at("log")} href="/changelog/">Timeline</a><a href="{GITHUB}">GitHub</a></nav></header>"""
 
 def page(i, slug, title, body, toc):
     side = "".join(
@@ -48,11 +77,10 @@ def page(i, slug, title, body, toc):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)} — mallee docs</title>
-<link rel="icon" href="/assets/mallee-mark.svg">
-<link rel="stylesheet" href="/assets/app.css">
+{head(title + " — mallee docs")}
 </head>
 <body class="page docs">
-<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/mallee-mark.svg" alt="" class="av-k"> mallee</a><span class="gap"></span><a class="acc" aria-current="page" href="/docs/">Docs</a><a href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+{top("docs")}
 <div class="docs-grid">
 <aside class="docs-nav" aria-label="Docs">
 <input class="docs-search" type="search" placeholder="Search docs  /" aria-label="Search docs">
@@ -71,10 +99,81 @@ def page(i, slug, title, body, toc):
 </html>
 """
 
+def releases(docs):
+    """Every release up to the tag, newest first: its page from its notes, and its place on the timeline."""
+    out = []
+    for tag in [t for t in reversed(TAGS) if number(t) <= number(TAG)]:
+        text = re.sub(r"<!--.*?-->", "", (docs / "releases" / f"{tag}.md").read_text(), flags=re.S)
+        title, intro, rest = re.match(r"# (.+?)\n+(.+?)\n\n(.*)", text, re.S).groups()
+        # notes start a list right under its line, which GitHub allows and this Markdown doesn't
+        rest = re.sub(r"(?m)^(?![-\s])(.+)\n(?=- )", r"\1\n\n", rest)
+        to_html = lambda t: links(markdown.markdown(t, extensions=["tables", "fenced_code"], tab_length=2))
+        first, _, more = intro.partition(". ")
+        first = first.rstrip(".")
+        day = datetime.date.fromisoformat(git("log", "-1", "--format=%cs", tag).decode().strip())
+        when = f"{day:%b} {day.day}, {day.year}"
+        dest = LOG / tag / "index.html"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        body = re.sub(r"<(/?)h2>", r"<\1h3>", re.sub(r"<(/?)h3>", r"<\1h4>", to_html(rest)))
+        dest.write_text(f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title.lower())} — timeline</title>
+{head(title.lower(), first + ".")}
+</head>
+<body class="page">
+{top("log")}
+<main class="doc">
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
+<article class="log">
+  <div class="when">{when}<b>{tag}</b></div>
+  <h1>{html.escape(first)}</h1>
+  {to_html(more) if more else ""}
+{body}
+  <p class="tl-more"><a href="{GITHUB}/releases/tag/{tag}">Download {tag}</a></p>
+</article>
+</main>
+<footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
+</body>
+</html>
+""")
+        latest = tag == TAG
+        out.append(f"""  <li class="tl-item now{" latest" if latest else ""}">
+    <div class="tl-when">{when}<b>{tag}</b>{'<span class="tag">latest</span>' if latest else ""}</div>
+    <div class="tl-card"><h2><a href="/changelog/{tag}/">{to_html(first)[3:-4]}</a></h2>
+    {to_html(more) if more else ""}
+    <p class="tl-more"><a href="/changelog/{tag}/">Full notes</a> · <a href="{GITHUB}/releases/tag/{tag}">Download</a></p></div>
+  </li>""")
+    return "\n".join(out)
+
+def fill(path, **parts):
+    """The parts of a page written by hand that come from the release, each between its own two comments."""
+    text = path.read_text()
+    for name, new in parts.items():
+        text, n = re.subn(rf"(<!--{name}-->).*?(<!--/{name}-->)", lambda m: m[1] + new + m[2], text, flags=re.S)
+        assert n, f"{path} has no <!--{name}-->"
+    path.write_text(text)
+
+def check():
+    """Every link, picture and #place inside the site leads somewhere, and no docs page is missing from the menu."""
+    bad, ids, pages = [], {}, sorted(PUBLIC.rglob("*.html"))
+    for f in pages: ids[f] = set(re.findall(r'\bid="([^"]+)"', f.read_text()))
+    for f in pages:
+        for link in re.findall(r'(?:href|src)="([^"]+)"', f.read_text()):
+            if re.match(r"https?:|mailto:", link): continue
+            path, _, place = html.unescape(link).partition("#")
+            path = path.partition("?")[0]
+            to = f if not path else PUBLIC / path.lstrip("/") if path.startswith("/") else f.parent / path
+            if to.is_dir(): to = to / "index.html"
+            if not to.is_file() or (place and place not in ids.get(to, ())): bad.append(f"{f}: {link}")
+    assert not bad, "links that lead nowhere:\n" + "\n".join(bad)
+
 def stamp():
     """Every page links each asset with a fingerprint of its bytes (?v=…): browsers keep assets for hours
     (the domain's cache setting wins over _headers), so a changed file must have a new address."""
-    import hashlib, re
+    import hashlib
     def v(m):
         f = PUBLIC / m.group(1).lstrip("/")
         return f'{m.group(1)}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:8]}' if f.is_file() else m.group(0)
@@ -86,16 +185,24 @@ def stamp():
 
 
 def main():
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(["tar", "x", "-C", tmp], input=git("archive", TAG, "docs"), check=True)
+        build(pathlib.Path(tmp) / "docs")
+    print(f"mallee {TAG}")
+
+def build(docs):
+    left = {f.stem for f in docs.glob("*.md")} ^ {slug for slug, _ in PAGES}
+    assert not left, f"the menu (NAV) and {TAG}'s docs differ: {left}"
     shutil.rmtree(OUT, ignore_errors=True)
-    shutil.rmtree(ASSETS / "screens", ignore_errors=True)
-    shutil.copytree(SRC / "screens", ASSETS / "screens")
-    for asset in ("mallee-mark.svg", "mallee-word.svg", "mallee-mark.mjs"):
-        shutil.copy(MALLEE / "design" / asset, ASSETS / asset)
+    for old in LOG.glob("v*"): shutil.rmtree(old)
+    fill(LOG / "index.html", head=head("mallee: timeline", "Where mallee is going, and every release so far."), releases="\n" + releases(docs) + "\n  ")
+    home = PUBLIC / "index.html"
+    fill(home, head=head("mallee"), version=TAG)
     index = []
     for i, (slug, title) in enumerate(PAGES):
         md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "def_list", "attr_list"],
                                extension_configs={"toc": {"toc_depth": "2-3"}})
-        body = links(md.convert((SRC / f"{slug}.md").read_text()))
+        body = links(md.convert((docs / f"{slug}.md").read_text()))
         toc = [h for top in md.toc_tokens for h in ([top] if top["level"] > 1 else top["children"])]
         dest = OUT / ("" if slug == "index" else slug) / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -108,6 +215,7 @@ def main():
                           "url": url(slug) + (f"#{m[1]}" if m else ""), "text": html.unescape(" ".join(text.split()))[:600]})
     (OUT / "search.json").write_text(json.dumps(index))
     stamp()
+    check()
     print(f"{len(PAGES)} pages, {len(index)} search entries")
 
 if __name__ == "__main__":

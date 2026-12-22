@@ -4,11 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Other machines — mallee docs</title>
-<link rel="icon" href="/assets/mallee-mark.svg?v=343b36c3">
-<link rel="stylesheet" href="/assets/app.css?v=4a4cc959">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=5d942866" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=1f17675a">
+<meta property="og:title" content="Other machines — mallee docs">
+<meta property="og:description" content="Run many coding agents, and see which one needs you.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=cd69ba8a">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=beed94f9">
 </head>
 <body class="page docs">
-<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/mallee-mark.svg?v=343b36c3" alt="" class="av-k"> mallee</a><span class="gap"></span><a class="acc" aria-current="page" href="/docs/">Docs</a><a href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=8dd5268e" alt="" class="av-k"> mallee</a><span class="gap"></span><a class="acc" aria-current="page" href="/docs/">Docs</a><a href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
 <div class="docs-grid">
 <aside class="docs-nav" aria-label="Docs">
 <input class="docs-search" type="search" placeholder="Search docs  /" aria-label="Search docs">
@@ -19,7 +26,7 @@
 <h1 id="other-machines">Other machines</h1>
 <p>Mallee can reach another computer over SSH, such as a build server, to start worktrees there, see its agents from here, and move a conversation and its work back and forth.</p>
 <h2 id="what-you-need">What you need</h2>
-<p>On the other machine: Git, tmux, the <strong>same version of mallee</strong>, the agents you want to run, and a clone of the repository with shared history. The SSH host must already work without a password prompt (keys, or an alias in <code>~/.ssh/config</code>, including Tailscale hosts). Only add machines you trust.</p>
+<p>On the other machine: Git, tmux, the <strong>same version of mallee</strong> (an older one there keeps its old faults until you update it), the agents you want to run, and a clone of the repository with shared history. The SSH host must already work without a password prompt (keys, or an alias in <code>~/.ssh/config</code>, including Tailscale hosts). Only add machines you trust.</p>
 <h2 id="add-a-machine">Add a machine</h2>
 <p>From your local checkout:</p>
 <pre><code class="language-sh">mallee machine add lab dev@buildbox     # a name, and the ssh target
@@ -30,6 +37,10 @@ mallee machine list
 <p><strong>Ctrl+W</strong> shows every machine and its worktrees. <strong>Responding</strong> means the host replied; <strong>Not checked</strong> means there's no result yet.</p>
 <h2 id="start-a-worktree-there">Start a worktree there</h2>
 <p><strong>Ctrl+Z</strong> then <strong>N</strong>, and in <strong>On</strong> choose <code>lab</code> with <strong>←</strong> <strong>→</strong>. The branch starts from the remote clone.</p>
+<h2 id="start-a-sub-there">Start a sub there</h2>
+<pre><code class="language-sh">mallee sub start claude --worktree fix-login --on lab &quot;Fix the login test&quot;
+</code></pre>
+<p>The worktree is made in the checkout on <code>lab</code>, and nothing is checked out here. If you already have the branch, its commits go to <code>lab</code> over SSH, without a push to GitHub. Uncommitted changes stay here. If <code>lab</code> has no folder for the repository yet, Mallee makes one from your commits. The agent must be installed and signed in on <code>lab</code>.</p>
 <h2 id="take-your-work-there-and-back">Take your work there, and back</h2>
 <p>From a local worktree on a named branch, with an empty prompt, press <strong>Ctrl+K</strong> and choose <strong>Continue on lab</strong>. Mallee copies the conversation, commits, uncommitted changes and untracked files (not ignored ones) to the same branch there, and opens the session. Check <code>git status --short</code> for secrets first, and don't keep working on both copies.</p>
 <p>To bring the result back:</p>
@@ -45,7 +56,7 @@ mallee context pull lab KEY --with-files
 <nav class="pager" aria-label="Pages"><a class="prev" href="/docs/jobs/"><small>Previous</small>Jobs and popups</a><a class="next" href="/docs/customize/"><small>Next</small>Customize</a></nav>
 <p class="fine"><a href="https://github.com/built-by-koalas/mallee/blob/main/docs/remote.md">Edit this page on GitHub</a></p>
 </main>
-<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#what-you-need">What you need</a></li><li><a href="#add-a-machine">Add a machine</a></li><li><a href="#start-a-worktree-there">Start a worktree there</a></li><li><a href="#take-your-work-there-and-back">Take your work there, and back</a></li><li><a href="#join-a-session-there">Join a session there</a></li><li><a href="#shared-context">Shared context</a></li></ul></aside>
+<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#what-you-need">What you need</a></li><li><a href="#add-a-machine">Add a machine</a></li><li><a href="#start-a-worktree-there">Start a worktree there</a></li><li><a href="#start-a-sub-there">Start a sub there</a></li><li><a href="#take-your-work-there-and-back">Take your work there, and back</a></li><li><a href="#join-a-session-there">Join a session there</a></li><li><a href="#shared-context">Shared context</a></li></ul></aside>
 </div>
 <script src="/assets/docs.js?v=1a0bf182" defer></script>
 </body>

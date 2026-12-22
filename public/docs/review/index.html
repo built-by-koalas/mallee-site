@@ -4,11 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Review — mallee docs</title>
-<link rel="icon" href="/assets/mallee-mark.svg?v=343b36c3">
-<link rel="stylesheet" href="/assets/app.css?v=4a4cc959">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=5d942866" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=1f17675a">
+<meta property="og:title" content="Review — mallee docs">
+<meta property="og:description" content="Run many coding agents, and see which one needs you.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=cd69ba8a">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=beed94f9">
 </head>
 <body class="page docs">
-<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/mallee-mark.svg?v=343b36c3" alt="" class="av-k"> mallee</a><span class="gap"></span><a class="acc" aria-current="page" href="/docs/">Docs</a><a href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=8dd5268e" alt="" class="av-k"> mallee</a><span class="gap"></span><a class="acc" aria-current="page" href="/docs/">Docs</a><a href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
 <div class="docs-grid">
 <aside class="docs-nav" aria-label="Docs">
 <input class="docs-search" type="search" placeholder="Search docs  /" aria-label="Search docs">
@@ -19,8 +26,8 @@
 <h1 id="review">Review</h1>
 <p>Mallee has code review built in: the files, the diff and findings, next to the conversation that made them.</p>
 <h2 id="open-a-review">Open a review</h2>
-<p>Press <strong>Ctrl+R</strong>. It reviews the uncommitted changes in this checkout. <strong>p</strong> picks another review or a pull request.</p>
-<p><img alt="Review beside the conversation" src="/assets/screens/review.png?v=5bf031a3" /></p>
+<p>Press <strong>Ctrl+R</strong>. It reviews the uncommitted changes in this checkout. <strong>O</strong> picks another review or a pull request.</p>
+<p><img alt="Review beside the conversation" src="/assets/screens/review.png?v=7c0c2ef0" /></p>
 <p>From a shell:</p>
 <pre><code class="language-sh">mallee review open                 # uncommitted changes
 mallee review open -r main..HEAD   # a range of commits
@@ -61,8 +68,12 @@ mallee review open --pr 42         # a pull request (needs gh signed in)
 <td>Next or previous change, file</td>
 </tr>
 <tr>
+<td><strong>R</strong></td>
+<td>Choose an agent for a first pass. <strong>Enter</strong> starts it on the review in front of you. <strong>Esc</strong> cancels.</td>
+</tr>
+<tr>
 <td><strong>s</strong></td>
-<td>Old and new side by side, each removed line beside the one that replaced it; <strong>s</strong> again for one stream</td>
+<td>Switch between one stream and side by side. Mallee remembers your choice across sessions.</td>
 </tr>
 <tr>
 <td><strong>F</strong></td>
@@ -77,7 +88,7 @@ mallee review open --pr 42         # a pull request (needs gh signed in)
 <p><strong>Ctrl+Alt+H</strong> goes to the conversation and <strong>Ctrl+Alt+L</strong> back to the review. Below 96 columns the review takes the whole width.</p>
 <p>Drag the line between the conversation and the review, or between files and diff, to resize them.</p>
 <h2 id="comment-and-send-it-back">Comment and send it back</h2>
-<p>Select a line and press <strong>c</strong> to comment. Then type <code>/fix</code> in the conversation to send what the review found to the agent.</p>
+<p>Select a line and press <strong>c</strong> to comment. <strong>Esc</strong> puts it aside, and <strong>c</strong> goes on with it. A reply put aside waits on its finding the same way. Then type <code>/fix</code> in the conversation to send what the review found to the agent.</p>
 <p>Agents file and answer findings themselves with <code>mallee review</code> (<code>mallee review help</code> lists every verb): an agent can <strong>add</strong> a finding, <strong>reply</strong> to one, or mark it <strong>addressed</strong>. Resolving findings and giving the verdict stay yours:</p>
 <pre><code class="language-sh">mallee review resolve &lt;id&gt;
 mallee review verdict approve      # or: changes, comment

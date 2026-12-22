@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mallee 0.3.0 — timeline</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=5d942866" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=1f17675a">
+<meta property="og:title" content="mallee 0.3.0">
+<meta property="og:description" content="The Mallee desktop app on Linux: a window for your agents&#x27; threads, next to the terminal one.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=cd69ba8a">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=beed94f9">
+</head>
+<body class="page">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=8dd5268e" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<main class="doc">
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
+<article class="log">
+  <div class="when">Dec 21, 2026<b>v0.3.0</b></div>
+  <h1>The Mallee desktop app on Linux: a window for your agents&#x27; threads, next to the terminal one</h1>
+  
+<h3>Install or update</h3>
+<pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/built-by-koalas/mallee/main/install.sh | sh
+</code></pre>
+<p>On Debian, Ubuntu or Fedora, the desktop app comes as its own package. Install it next to the <code>mallee</code> package of the same version:</p>
+<pre><code class="language-sh">sudo apt install ./mallee-linux-x86_64.deb ./mallee-desktop-linux-x86_64.deb
+</code></pre>
+<p>Or <code>sudo dnf install</code> the two <code>.rpm</code> files. Pick <code>aarch64</code> for ARM. Each file has a <code>.sha256</code> to check it against. Then start <strong>Mallee desktop</strong> from your launcher, or run <code>mallee-desktop</code>.</p>
+<h3>The desktop app</h3>
+<ul>
+<li><strong>Your threads in a window.</strong> The sidebar puts koala, Inbox and Search at the top, then your projects with their threads. Sub-agents fold under the thread that started them. Every agent shows its own logo and its state: ● running, ◆ asks, ✓ done, ✕ ended.</li>
+<li><strong>A thread reads like a document.</strong> You see messages, tool steps, diffs and test output. You type and answer questions from the composer.</li>
+<li><strong>Tabs.</strong> Files, diffs, terminals and review open beside the conversation.</li>
+<li><strong>Terminals and jobs.</strong> Open several shells, or split one beside another, and Ctrl-` shows or hides the shell. Each <code>mallee run</code> job opens as a tab with its state and port.</li>
+<li><strong>Right sidebar.</strong> Files, Changes, Review and Notes for the thread's checkout.</li>
+<li><strong>Review, step by step.</strong> Walk a change in its reading path, unified or split, with each finding under its line. Resolve a finding, or quote a line and reply to the agent.</li>
+<li><strong>Ctrl-K palette.</strong> Search threads, tabs, jobs, files, notes and commands. Inside a terminal, Ctrl-K stays the shell's key.</li>
+<li>Runs on Wayland and X11, light or dark.</li>
+</ul>
+<h3>Also</h3>
+<ul>
+<li>The terminal app and the desktop app now share one table of agent logos and one way of matching what you type.</li>
+<li>⌘W / Ctrl-W closes the current tab.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li><strong>The desktop app needs glibc 2.39 or newer:</strong> Debian 13+, Ubuntu 24.04+ or Fedora 40+. The <code>mallee</code> command itself has no such limit.</li>
+<li><strong>The desktop app is new and still growing.</strong> Inbox, notes, designs, machines and settings come in later releases. Until then, use them in the terminal app.</li>
+<li><strong>The Mac desktop app isn't packaged yet.</strong> On macOS this release is the <code>mallee</code> command.</li>
+<li><strong>The macOS builds aren't signed by Apple.</strong> The install line above isn't affected. A file downloaded in a browser needs <code>xattr -d com.apple.quarantine mallee-macos-*</code> before it will run.</li>
+<li><a href="/docs/">Docs</a> · <a href="/docs/troubleshooting/">Troubleshooting</a> · <a href="https://github.com/built-by-koalas/mallee/blob/main/LICENSE">MIT license</a></li>
+</ul>
+  <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.3.0">Download v0.3.0</a></p>
+</article>
+</main>
+<footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
+</body>
+</html>

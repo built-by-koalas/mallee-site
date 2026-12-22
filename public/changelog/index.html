@@ -3,91 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Timeline — mallee</title>
-<link rel="icon" href="/assets/mallee-mark.svg?v=343b36c3">
-<link rel="stylesheet" href="/assets/app.css?v=4a4cc959">
+<title>mallee: timeline</title>
+<!--head--><link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=5d942866" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=1f17675a">
+<meta property="og:title" content="mallee: timeline">
+<meta property="og:description" content="Where mallee is going, and every release so far.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=cd69ba8a">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=beed94f9"><!--/head-->
 </head>
 <body class="page">
-<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/mallee-mark.svg?v=343b36c3" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=8dd5268e" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
 <main class="doc tl-page">
 <div class="loghead"><h1 class="big">Timeline</h1><p class="lede">Where mallee is going, and every release so far.</p>
 <p class="tl-key"><span><i class="k plan"></i>planned</span><span><i class="k now"></i>released</span></p></div>
 <ol class="tl">
   <li class="tl-era">Next, in order</li>
   <li class="tl-item plan">
-    <div class="tl-when">next</div>
-    <div class="tl-card"><h2>Every machine in one place</h2>
-    <p>One stream per machine, <code>mallee connect</code>, and a home that lists the agents on all your machines together, each marked with where it runs. A question from any of them shows up here.</p></div>
-  </li>
-  <li class="tl-item plan">
-    <div class="tl-when">then</div>
-    <div class="tl-card"><h2>Phone app</h2>
-    <p>Talk to your agents, start work and open projects from your phone. It connects straight to your machines, over SSH or Tailscale.</p></div>
-  </li>
-  <li class="tl-item plan">
-    <div class="tl-when">then</div>
-    <div class="tl-card"><h2>Teams, on your own relay</h2>
-    <p>Work on the same threads with teammates through a relay you run yourself, the same <code>mallee</code> binary, joined with SSH keys.</p></div>
+    <div class="tl-when">next<b>v0.4.2</b></div>
+    <div class="tl-card"><h2>The desktop's new pages, in the terminal</h2>
+    <p>The Inbox, factory, notes, designs, machines, settings with a first-run guide, the new review and command list, and team threads. Also <code>/next</code> and <code>/all</code> to a sub on another machine.</p></div>
   </li>
   <li class="tl-item plan">
     <div class="tl-when">later</div>
     <div class="tl-card"><h2>A hosted relay</h2>
     <p>For teams that would rather not run one.</p></div>
   </li>
-  <li class="tl-era">Alongside</li>
-  <li class="tl-item plan">
-    <div class="tl-when">next</div>
-    <div class="tl-card"><h2>mallee design: commands for agents</h2>
-    <p><code>mallee design shot</code> to see a frame, <code>comments</code> and <code>reply</code> to answer what you pinned. Agents edit the <code>.mled</code> directly. <a href="https://github.com/built-by-koalas/mallee/issues/3">#3</a></p></div>
-  </li>
-  <li class="tl-item plan">
-    <div class="tl-when">then</div>
-    <div class="tl-card"><h2>mallee design: the canvas page</h2>
-    <p>A local page like notes: frames drawn live from the <code>.mled</code>, comments inline beside their pin. <a href="https://github.com/built-by-koalas/mallee/issues/4">#4</a></p></div>
-  </li>
-  <li class="tl-item plan">
-    <div class="tl-when">on hold</div>
-    <div class="tl-card"><h2>Desktop app</h2>
-    <p>A native window in gpui around the same core. A first window is drafted. <a href="https://github.com/built-by-koalas/mallee/issues/12">#12</a></p></div>
-  </li>
   <li class="tl-today"><span>today</span></li>
-  <li class="tl-era">On main, in the next release</li>
-  <li class="tl-item now">
-    <div class="tl-when">shipped</div>
-    <div class="tl-card"><h2>Review that reads in order</h2>
-    <p>Each change laid out in the order to read it <a href="https://github.com/built-by-koalas/mallee/issues/9">#9</a>; old and new side by side, each removed line beside the one that replaced it <a href="https://github.com/built-by-koalas/mallee/issues/10">#10</a>; and an agent's first pass before you look, <code>mallee review pass</code> <a href="https://github.com/built-by-koalas/mallee/issues/11">#11</a>.</p></div>
-  </li>
-  <li class="tl-item now">
-    <div class="tl-when">shipped</div>
-    <div class="tl-card"><h2>Notes in the quiet design</h2>
-    <p>Black with one accent, comments inline under their line, and a small bar when an agent saves a newer version while you read; your unsaved text is kept. <a href="https://github.com/built-by-koalas/mallee/issues/1">#1</a></p></div>
-  </li>
-  <li class="tl-item now">
-    <div class="tl-when">shipped</div>
-    <div class="tl-card"><h2>The .mled format</h2>
-    <p>The first layer of mallee design: a light file of plain HTML and CSS, kept with every version beside the notes, a stale save refused. <a href="https://github.com/built-by-koalas/mallee/issues/2">#2</a></p></div>
-  </li>
-  <li class="tl-item now">
-    <div class="tl-when">shipped</div>
-    <div class="tl-card"><h2>A new logo</h2>
-    <p>Three eucalyptus trees sharing one root, moving on mallee's home.</p></div>
-  </li>
   <li class="tl-era">Released</li>
+  <!--releases-->
   <li class="tl-item now latest">
-    <div class="tl-when">Dec 19, 2026<b>v0.1.0</b><span class="tag">latest</span></div>
-    <div class="tl-card">
-      <h2><a href="/changelog/v0.1.0/">The first mallee</a></h2>
-      <p>Many coding agents side by side, each in its own worktree and tab, with review beside the conversation: Claude Code, Codex, opencode, pi, agy or grok.</p>
-      <dl class="tl-list">
-        <dt>koala's home</dt><dd>Who needs you first, then what is working, then your projects.</dd>
-        <dt>Tabs that are tmux windows</dt><dd>Agents, terminals and your tools keep running when mallee closes.</dd>
-        <dt>A worktree per task</dt><dd><kbd>⌃Z</kbd> <kbd>N</kbd> for a worktree, <kbd>⌃Z</kbd> <kbd>S</kbd> for a branch stack.</dd>
-        <dt>Review beside the conversation</dt><dd><kbd>⌃R</kbd>, then hand the findings back with <code>/fix</code>.</dd>
-        <dt>Threads and machines</dt><dd>Every agent's conversations, searchable; carried to another machine over SSH.</dd>
-      </dl>
-      <p class="tl-more"><a href="/changelog/v0.1.0/">Full notes</a> · <a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.1.0">Download</a></p>
-    </div>
+    <div class="tl-when">Dec 22, 2026<b>v0.4.1</b><span class="tag">latest</span></div>
+    <div class="tl-card"><h2><a href="/changelog/v0.4.1/">A small update for safer answers and messages</a></h2>
+    <p>It closes a gap where a late answer could go to a question you hadn't seen. We recommend it to everyone.</p>
+    <p class="tl-more"><a href="/changelog/v0.4.1/">Full notes</a> · <a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.4.1">Download</a></p></div>
   </li>
+  <li class="tl-item now">
+    <div class="tl-when">Dec 22, 2026<b>v0.4.0</b></div>
+    <div class="tl-card"><h2><a href="/changelog/v0.4.0/">The desktop app comes to the Mac, and now has the Inbox, notes, designs, machines and factory runs</a></h2>
+    <p>Mallee is also much stricter about two things: your words don't get lost, and you only approve what you have seen.</p>
+    <p class="tl-more"><a href="/changelog/v0.4.0/">Full notes</a> · <a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.4.0">Download</a></p></div>
+  </li>
+  <li class="tl-item now">
+    <div class="tl-when">Dec 22, 2026<b>v0.3.2</b></div>
+    <div class="tl-card"><h2><a href="/changelog/v0.3.2/">Safer approvals</a></h2>
+    <p>mallee now shows you all of what an agent asks to run before you can say yes, and your yes reaches only that request. We recommend this update to everyone.</p>
+    <p class="tl-more"><a href="/changelog/v0.3.2/">Full notes</a> · <a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.3.2">Download</a></p></div>
+  </li>
+  <li class="tl-item now">
+    <div class="tl-when">Dec 22, 2026<b>v0.3.1</b></div>
+    <div class="tl-card"><h2><a href="/changelog/v0.3.1/">One fix: closing mallee can no longer take your agents down with it</a></h2>
+    
+    <p class="tl-more"><a href="/changelog/v0.3.1/">Full notes</a> · <a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.3.1">Download</a></p></div>
+  </li>
+  <li class="tl-item now">
+    <div class="tl-when">Dec 21, 2026<b>v0.3.0</b></div>
+    <div class="tl-card"><h2><a href="/changelog/v0.3.0/">The Mallee desktop app on Linux: a window for your agents' threads, next to the terminal one</a></h2>
+    
+    <p class="tl-more"><a href="/changelog/v0.3.0/">Full notes</a> · <a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.3.0">Download</a></p></div>
+  </li>
+  <li class="tl-item now">
+    <div class="tl-when">Dec 20, 2026<b>v0.2.0</b></div>
+    <div class="tl-card"><h2><a href="/changelog/v0.2.0/">Agents with real names, your work on every machine in one sidebar, designs you can draw and comment on, notes beside the code, and a review that lays a change out in the order to read it</a></h2>
+    
+    <p class="tl-more"><a href="/changelog/v0.2.0/">Full notes</a> · <a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.2.0">Download</a></p></div>
+  </li>
+  <li class="tl-item now">
+    <div class="tl-when">Dec 19, 2026<b>v0.1.0</b></div>
+    <div class="tl-card"><h2><a href="/changelog/v0.1.0/">The first release of mallee: your coding agents, their worktrees and review, in one terminal</a></h2>
+    <p>You talk to <strong>koala</strong>, the main orchestrator, and it runs Claude Code, Codex and the others for you.</p>
+    <p class="tl-more"><a href="/changelog/v0.1.0/">Full notes</a> · <a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.1.0">Download</a></p></div>
+  </li>
+  <!--/releases-->
 </ol>
 <p class="fine">Have an idea for what comes next? <a href="https://github.com/built-by-koalas/mallee/issues">Open an issue</a>.</p>
 </main>
