@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mallee 0.4.4 — timeline</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=a80958ce" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=bcc06598">
+<meta property="og:title" content="mallee 0.4.4">
+<meta property="og:description" content="Safer clicks and Enter, and a clearer question card.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=4f49023b">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=9130a134">
+</head>
+<body class="page">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=9e2e2e20" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<main class="doc">
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
+<article class="log">
+  <div class="when">Dec 22, 2026<b>v0.4.4</b></div>
+  <h1>Safer clicks and Enter, and a clearer question card</h1>
+  <p><strong>Please update.</strong> In 0.4.3 and earlier, the terminal app could send an agent an answer you hadn't chosen, even a Yes, in four ways. All four are fixed. A sub's question also has a clearer card.</p>
+<h3>Install or update</h3>
+<pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/built-by-koalas/mallee/main/install.sh | sh
+</code></pre>
+<p>If you already have mallee, <code>mallee update</code> works too. On Debian, Ubuntu or Fedora, install the new <code>mallee</code> and <code>mallee-desktop</code> packages together. Then restart mallee.</p>
+<h3>An answer you didn't choose</h3>
+<ul>
+<li><strong>An Enter held too long, or pressed twice.</strong> Enter could open an agent's own terminal while the agent was asking something there. The next Enter then answered in that terminal, often with Yes, even to a question about trusting a folder. Now Enter doesn't open an agent's terminal when the agent may be asking something. Mallee tells you to press <strong>Ctrl+\</strong> instead, and a click still works. This holds for the Inbox, the sidebar, the command palette, <code>/own</code>, <code>/native</code> and a split.</li>
+<li><strong>A click on "Answer in Terminal" that landed on Send.</strong> The Send button could move or grow just as you clicked, and then sent the marked choice. Now a click on Send does nothing for the first 0.7 seconds after the button appears, moves or grows, and mallee tells you to click again. The button also names only the agent, so it doesn't grow when mallee learns more about it.</li>
+<li><strong>A key too many for a slow agent.</strong> If an agent was slow to redraw its question, mallee could press a key once too often. Another choice than yours could then be sent, or the agent's next question could be answered. Now, where mallee moves the mark with the arrow keys, it presses Enter only once the agent shows your choice as marked. After a number, it doesn't press Enter as well.</li>
+<li><strong>The same answer sent twice.</strong> If an agent was slow to take your answer, holding Enter or pressing it again could send your choice a second time, and the agent's next question could take it. Now, when mallee can't tell whether an answer arrived, it drops your choice. Enter sends nothing more until you choose again. Words of your own stay in the field. This holds for the Inbox, the thread's card, a sub's card and the desktop app.</li>
+</ul>
+<h3>New in the terminal app</h3>
+<h4>A clearer question card</h4>
+<p>A sub's question has a new look in its parent's thread. No choice looks chosen before you make one. Once you do, <strong>⏎ send</strong> stands at its end: press Enter, or click it. agy's two long "always allow" choices have a short name, and agy's own words stand under the list when you pick one.</p>
+<p>A Yes is sent only while the whole card is in view. If it isn't, the choice says <strong>⏎ open</strong>, and Enter opens the sub's thread, where you can read all of it.</p>
+<p>If several subs ask, <strong>Tab</strong> goes to the lowest card first, then to the one above it, and brings that card into view.</p>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A message you were writing is no longer sent when the agent's question ends by itself.</strong> If the thread's own agent asked something and the question went away before you answered, your next Enter could send what waited in the message box. Now that Enter does nothing until you press <strong>Esc</strong>, click or type a letter.</li>
+<li><strong>Esc closes an agent's menu more reliably.</strong> If the agent drew the menu again just as you pressed Esc, it could stay open, above all with tmux 3.8.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li><strong>A choice that isn't taken at once:</strong> where an agent takes a number, mallee sends that number and nothing more. If the question is still there 2 seconds later, mallee says so and drops your choice. Look at the agent first: your answer may still be on its way, and one you choose again now could reach its next question. With claude, codex and opencode, finish it in the agent's own terminal.</li>
+<li><strong>Answer a question in one place only.</strong> If an agent is slow and you answer the same question twice, for example in the terminal and on your phone, in the desktop app or with <code>mallee sub answer</code>, the second answer can reach the agent's next question, and there it can be a Yes. 0.4.3 does this too, and sooner. The next version sends only the first answer.</li>
+<li><strong>The Inbox can show an agent's next question late.</strong> If you answer an agent on this computer in the Inbox and it asks again right away, that question can take up to 15 seconds to appear there; until then the Inbox may say that nothing waits. Close the Inbox and open it again, and it is there. The agent's own thread shows it, and the sidebar marks the agent as waiting. 0.4.3 does this too. Fixed in the next version.</li>
+<li><strong>Your message box is empty after a quick look at a sub?</strong> Your words are saved: press <strong>Ctrl+Z</strong>, then <strong>D</strong>. The next version puts them back by itself.</li>
+<li><strong>Next:</strong> closing agents and resuming them later.</li>
+<li>What <a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.4.2">0.4.2</a> says under "Good to know" still holds.</li>
+<li><a href="/docs/">Docs</a> · <a href="/docs/troubleshooting/">Troubleshooting</a> · <a href="https://github.com/built-by-koalas/mallee/blob/main/LICENSE">MIT license</a></li>
+</ul>
+  <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.4.4">Download v0.4.4</a></p>
+</article>
+</main>
+<footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
+</body>
+</html>

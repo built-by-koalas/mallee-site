@@ -28,7 +28,8 @@ SITE = "https://mllee.dev"
 LINE = "Run many coding agents, and see which one needs you."
 
 # the timeline's shorter words for releases whose first line is long
-SHORT = {"v0.4.2": "You now see at a glance which worktree needs you",
+SHORT = {"v0.4.4": "Safer clicks and Enter, and a clearer question card",
+         "v0.4.2": "You now see at a glance which worktree needs you",
          "v0.4.0": "The desktop app comes to the Mac and gets the Inbox, notes, designs, machines and factory runs",
          "v0.2.0": "Named agents, every machine in one sidebar, designs, notes, and reviews in reading order"}
 
@@ -119,6 +120,7 @@ def releases(docs):
         to_html = lambda t: links(markdown.markdown(t, extensions=["tables", "fenced_code"], tab_length=2))
         first, _, more = intro.partition(". ")
         first = first.rstrip(".")
+        if intro.startswith("**"): first, more = SHORT[tag], intro      # opens with a call in bold: that is no heading
         day = datetime.date.fromisoformat(git("log", "-1", "--format=%cs", tag).decode().strip())
         when = f"{day:%b} {day.day}, {day.year}"
         dest = LOG / tag / "index.html"
