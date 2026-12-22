@@ -24,7 +24,7 @@ function plan() {
   cv.width = Math.ceil(W/K); cv.height = Math.ceil(H/K); cv.style.width = cv.width*K+'px'; cv.style.height = cv.height*K+'px';
   const box = main.getBoundingClientRect(), t0 = box.top, cols = rels[1].lastElementChild.getBoundingClientRect(), half = parseFloat(getComputedStyle(main).getPropertyValue('--gap')); root = H-(small ? 14 : 26)*S*1.2;
   joints = rels.map(el => { const b = el.querySelector('.v b').getBoundingClientRect(); return {y:b.top-t0+b.height*.55, big:el.classList.contains('big')}; });
-  spot = {x:small ? W-54 : cols.left-half, top:small ? 236 : Math.min(innerHeight*.54, 500)}; parts = [];
+  spot = {x:small ? W-64 : cols.left-half, top:small ? 236 : Math.min(innerHeight*.54, 500)}; parts = [];
   const r = rnd(11);
   // the crown: the newest leaves, over everything
   { const reach = 760*Math.max(1, S), top = small ? 92 : Math.max(104, 112*S), at = [cx(spot.top), spot.top], tips = crown(Math.max(small ? 14 : -30, spot.x-reach), Math.min(small ? W-14 : W+30, spot.x+reach), top, small ? 13 : 30, (small ? 60 : 170)*S*(small ? 1.6 : 1), r, 26*S);
@@ -39,6 +39,8 @@ const px = v => v/K;
 function lump() { const r = 1.35*S*(small ? .72 : 1); g.fillStyle = col.ink; for (let x = -92; x <= 88; x += 2) { const u = x/90, h = 34*Math.pow(Math.max(0, 1-u*u*.98), .55)+(5*Math.sin(x*.16)+3*Math.sin(x*.41+1))*(1-u*u); if (h > 0) g.fillRect(Math.round(px(cx(root)+x*r)), Math.round(px(root-h*.62*r)), Math.max(1, Math.ceil(px(2*r))), Math.max(1, Math.round(px(h*r)))); } }
 function foliage(p) { g.fillStyle = col.leaf; for (const [x, y, lean, len] of p.leaves) leaf(g, px(x), px(y), lean, Math.max(3, px(len)*1.15)); }
 function wood(p) { g.fillStyle = col.ink; for (const [q, w0, w1] of p.twigs) { const n = Math.ceil(Math.hypot(q[0][0]-q[3][0], q[0][1]-q[3][1])/K)+8; for (let j = 0; j <= n; j++) { const [x, y] = bez(q, j/n); dot(g, px(x), px(y), px(lerp(w0, w1, j/n))); } } }
+function trace() { line = []; far = []; for (let y = root; y > spot.top-6; y -= 6) { const p = [px(cx(y)), px(y)], q = line.at(-1); far.push(q ? far.at(-1)+Math.hypot(p[0]-q[0], p[1]-q[1]) : 0); line.push(p); }
+  const left = parts[0].twigs.map(t => t[0]).filter(q => q[0][1] === spot.top).reduce((a, b) => b[3][0] < a[3][0] ? b : a); twig = Array.from({length:12}, (_, i) => bez(left, (i+1)/12).map(px)); }
 function draw() { const c = getComputedStyle(document.documentElement), v = n => c.getPropertyValue(n).trim(); col = {ink:v('--ink'), leaf:v('--leaf')};
   g.clearRect(0, 0, cv.width, cv.height); for (const p of parts) { foliage(p); wood(p); }
   g.fillStyle = col.ink; for (let y = spot.top; y < root; y += K) dot(g, px(cx(y)), px(y), px(wide(y)));
@@ -47,21 +49,32 @@ function draw() { const c = getComputedStyle(document.documentElement), v = n =>
   const t0 = top(); g.fillStyle = col.leaf; for (const el of document.querySelectorAll('.plan')) { const b = el.getBoundingClientRect(), y = b.top-t0+11, w = wide(y)/2; g.fillRect(Math.round(px(small ? cx(y)-w-10 : cx(y)+w)), Math.round(px(y)), Math.round(px(small ? 10 : 16*S)), 1); }
   lump(); }
 
-// the koala holds on to the stem and climbs with you. On the phone it sits under a joint, clear of the leaves
-let goal, soon, last = 0;
-const way = (a, b) => { const n = Math.max(1, Math.ceil(Math.abs(b-a)/6)); return Array.from({length:n+1}, (_, i) => { const y = lerp(a, b, i/n); return [px(cx(y)), px(y)]; }); };
-const top = () => main.getBoundingClientRect().top, spots = () => [spot.top, ...joints.map(j => j.y+(small ? 76 : 0))];
-// dir: 1 while the page scrolls down, -1 up, 0 at rest. Out of sight it goes ahead, so that it comes in with the page
-function follow(dir) {
-  const mid = innerHeight*.5-top(), y = scrollY < innerHeight*.3 ? spot.top : spots().reduce((a, b) => Math.abs(b-mid) < Math.abs(a-mid) ? b : a), seen = it.pos.y*K+top();
-  if (seen < -10 || seen > innerHeight+90) { it.drop(); const to = clamp((dir || Math.sign(y-it.pos.y*K)) > 0 ? innerHeight+80-top() : -top(), spot.top, root-20); it.pos = {...it.pos, x:Math.round(px(cx(to))), y:Math.round(px(to))}; goal = undefined; it.tilt = ''; settle(to); }
-  const at = it.pos.y*K; if (y === goal || dir && (y-at)*dir <= 0) return;
-  goal = y; it.drop(); if (small) it.face = 1;  // on the phone there is room for its back only on the left of the stem
-  speed(30); it.along(way(at, y), {w:Math.round(px(wide(y))), stride:2}).then(done => { if (!done) return; speed(12); settle(y); }); }
-const settle = y => { if (y === spot.top) { it.face = -1; it.do('sit', {fork:true}); } else it.do('sit').then(done => done && it.rest('sit')); };
+// The koala climbs with you. here: how far down the page it is; line: the stem's middle, from the root up, in its own pixels; twig: the wood after it, to hold in the fork
+let goal, soon, here, line, far, twig;
+const seat = () => spot.top-(small ? 0 : 10), top = () => main.getBoundingClientRect().top, spots = () => [seat(), ...joints.map(j => j.y+(small ? 76 : 0))];
+const up = y => { const v = (root-y)/6, i = clamp(Math.floor(v), 0, far.length-2); return far[i]+(far[i+1]-far[i])*(v-i); };     // y as a way along the line
+const thick = s => { const i = far.findIndex(d => d >= s); return px(wide(root-(i < 0 ? far.length-1 : i)*6)); };
+const hug = (y, turn = 0) => { here = y; it.climbAt(line, up(y), {w:thick, face:-1, reach:twig}); if (turn) { it.held.turn = turn; it.step('hold'); } };
+const sits = () => /sit|wait/.test(it.mode);
+function put(y) { it.drop(); it.onStem = false; it.mode = 'idle'; it.face = -1; goal = here = y; it.pos = {...it.pos, x:Math.round(px(cx(y))), y:Math.round(px(y))}; settle(y); }
+// at rest: to the release nearest the middle
+function follow() {
+  const mid = innerHeight*.5-top(), y = scrollY < innerHeight*.3 ? seat() : spots().reduce((a, b) => Math.abs(b-mid) < Math.abs(a-mid) ? b : a);
+  if (y === goal) return;
+  if (it.calm) return put(y);
+  goal = y; it.drop(); speed(30);
+  it.order(function* () { if (sits()) for (const t of [.7, .35]) { hug(here, t); yield; } while (here !== y) { hug(here+clamp(y-here, -3*K, 3*K)); yield; } }).then(done => { if (!done) return; speed(12); settle(y); }); }
+// while the page scrolls: it climbs as fast as the stem goes by, so it stays in the middle of the screen
+let loose = 0, before = 0;
+function ride() {
+  const step = Math.abs(scrollY-before)+2*K, to = clamp(clamp(here, innerHeight*.35-top(), innerHeight*.65-top()), seat(), spots().at(-1));
+  const y = here+clamp(to-here, -step, step); before = scrollY;     // never much faster than the page: from a seat outside the middle it gets there by and by
+  if (it.calm || Math.abs(y-here) < K) return;
+  loose = sits() ? .75 : Math.max(0, loose-.15); it.drop(); goal = undefined; hug(y, loose); }
+const settle = y => it.do('sit', {fork:y === seat()}).then(done => done && it.rest('sit'));
 const speed = n => { it.fps = n; clearInterval(it.timer); it.timer = undefined; it.wind(); };
-function koala() { const y = goal = spot.top; it = new Koala({k:K, at:'new', place:() => ({x:Math.round(px(cx(y))), y:Math.round(px(y)), face:-1}), route:() => [], screen:(x, y) => [x*K, y*K+top()]}); it.el.style.zIndex = 4; document.body.append(it.el); settle(y); }
-addEventListener('scroll', () => { if (!it) return; follow(Math.sign(scrollY-last)); last = scrollY; it.paint(); clearTimeout(soon); soon = setTimeout(follow, 90, 0); }, {passive:true});
-let was; const lay = () => { if (was === innerWidth+'x'+main.offsetHeight) return; was = innerWidth+'x'+main.offsetHeight; plan(); draw(); if (it) { it.k = K; it.drop(); const y = goal = spots()[1]; it.pos = {...it.pos, x:Math.round(px(cx(y))), y:Math.round(px(y))}; settle(y); follow(0); it.paint(); } };
-dark.onchange = draw; document.fonts.ready.then(() => { lay(); koala(); follow(0); new ResizeObserver(lay).observe(main); });
+function koala() { const y = goal = here = seat(); it = new Koala({k:K, at:'new', place:() => ({x:Math.round(px(cx(y))), y:Math.round(px(y)), face:-1}), route:() => [], screen:(x, y) => [x*K, y*K+top()]}); it.el.style.zIndex = 4; document.body.append(it.el); settle(y); }
+addEventListener('scroll', () => { if (!it) return; ride(); it.paint(); clearTimeout(soon); soon = setTimeout(follow, 90); }, {passive:true});
+let was; const lay = () => { if (was === innerWidth+'x'+main.offsetHeight) return; was = innerWidth+'x'+main.offsetHeight; plan(); trace(); draw(); if (it) { it.k = K; put(spots()[1]); follow(); it.paint(); } };
+dark.onchange = draw; document.fonts.ready.then(() => { lay(); koala(); follow(); new ResizeObserver(lay).observe(main); });
 })();
