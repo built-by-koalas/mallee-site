@@ -26,27 +26,28 @@ kbd { font-size: 12px; color: var(--fg); background: var(--chip); padding: 1px 6
 .menu a, .menu button { color: var(--dim); text-decoration: none; }
 .menu .brand, .menu a[aria-current="page"] { color: var(--fg); }
 .menu a:hover { color: var(--fg); }
-.av-k { width: 22px; height: 22px; }
+.av-k { width: 24px; height: 24px; }
 
 /* home */
 .home { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 .hero { text-align: center; padding: 64px 0 40px; display: flex; flex-direction: column; align-items: center; }
-.koala { position: relative; width: min(300px, 70%); margin-bottom: 14px; }
+.koala { position: relative; width: 310px; margin-bottom: 22px; }   /* whole pixels: the drawing is 31 wide */
+@media (max-width: 480px) { .koala { width: 248px; } }
 .koala svg { display: block; width: 100%; height: auto; }
 .koala button { position: absolute; inset: 0; width: 100%; }
 .koala button:focus-visible { outline: 2px solid var(--acc); outline-offset: 8px; border-radius: 8px; }
-.koala .t, .koala .lid { transform-box: fill-box; transform-origin: center; }
-.koala .lid { opacity: 0; transform-origin: center top; }
-.koala.on .n { animation: k-nose 4.4s ease-in-out infinite; }
-.koala.on .lid { animation: k-lid 4.4s ease-in-out infinite; }
-.koala.wave .t { animation: k-wave 1.8s ease-in-out var(--d) 1; }
-.koala.wave .t.n { animation-name: k-wave-nose; }
-.koala.rest .t, .koala.rest .lid { animation-play-state: paused !important; }
-@keyframes k-nose { 50% { opacity: .92; transform: scale(1.03); } }
-@keyframes k-lid { 0%, 84%, 90%, 96%, 100% { opacity: 0; transform: scaleY(.15); } 87%, 93% { opacity: 1; transform: none; } }
-@keyframes k-wave { 45% { opacity: .38; transform: scale(.9); } }
-@keyframes k-wave-nose { 50% { opacity: .7; transform: scale(1.07); } }
-@media (prefers-reduced-motion: reduce) { .koala .t, .koala .lid { animation: none !important; } }
+.koala .nose { transform-box: fill-box; transform-origin: center; }
+.koala .shut { opacity: 0; }
+.koala.on .open { animation: k-open 4.5s step-end infinite; }
+.koala.on .shut { animation: k-shut 4.5s step-end infinite; }
+.koala.on .nose { animation: k-nose 4.5s ease-in-out infinite; }
+.koala.on.look .open { animation: k-open 4.5s step-end infinite, k-look 2.5s step-end; }
+.koala.rest * { animation-play-state: paused !important; }
+@keyframes k-open { 0%, 90%, 95.5% { opacity: 1; } 86%, 92% { opacity: 0; } }
+@keyframes k-shut { 0%, 90%, 95.5% { opacity: 0; } 86%, 92% { opacity: 1; } }
+@keyframes k-look { 0% { transform: none; } 33.333% { transform: translateX(-1px); } 66.667% { transform: translateX(1px); } }
+@keyframes k-nose { 50% { transform: scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { .koala * { animation: none !important; } }
 .hero h1 { font-size: clamp(44px, 8vw, 60px); line-height: 1; letter-spacing: -.035em; margin: 0 0 14px; }
 .line { font-size: clamp(20px, 3.4vw, 26px); line-height: 1.3; font-weight: 600; letter-spacing: -.01em; margin: 0 0 12px; text-wrap: balance; }
 .what { color: var(--dim); font-size: 17px; margin: 0 0 32px; max-width: 620px; text-wrap: pretty; }
