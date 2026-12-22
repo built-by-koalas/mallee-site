@@ -197,9 +197,10 @@ def build(docs):
     assert not left, f"the menu (NAV) and {TAG}'s docs differ: {left}"
     shutil.rmtree(OUT, ignore_errors=True)
     for old in LOG.glob("v*"): shutil.rmtree(old)
-    # a plan leaves the timeline when its release is out
+    # a plan leaves the timeline when its release is out, and the one after it is next
     log = LOG / "index.html"
-    log.write_text(re.sub(r'  <li class="tl-item plan" data-release="(v[\d.]+)">.*?</li>\n', lambda m: "" if number(m[1]) <= number(TAG) else m[0], log.read_text(), flags=re.S))
+    plans = re.sub(r'  <li class="tl-item plan" data-release="(v[\d.]+)">.*?</li>\n', lambda m: "" if number(m[1]) <= number(TAG) else m[0], log.read_text(), flags=re.S)
+    log.write_text(plans.replace('<div class="tl-when">then', '<div class="tl-when">next', "tl-when\">next" not in plans))
     fill(log, head=head("mallee: timeline", "Where mallee is going, and every release so far."), releases="\n" + releases(docs) + "\n  ")
     home = PUBLIC / "index.html"
     fill(home, head=head("mallee"), version=TAG)
