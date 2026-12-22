@@ -3,7 +3,7 @@
 The website for [mallee](https://github.com/built-by-koalas/mallee), served at [mllee.dev](https://mllee.dev).
 
 - `public/` is the whole site, plain HTML, CSS and JavaScript, served as it is. No build step on the host.
-- `public/docs/`, `public/changelog/v*/`, the released part of the timeline and the version on the home page come from the newest release tag of mallee. Don't edit them here: they are written again by the build.
+- `public/docs/`, `public/changelog/v*/`, and the released part of the timeline come from the newest release tag of mallee. Don't edit them here: they are written again by the build.
 - The plans at the top of `public/changelog/index.html` and the home page's words are written by hand.
 - Cloudflare Pages reports a deployment for each commit on `main`, so expect a push to go live.
 

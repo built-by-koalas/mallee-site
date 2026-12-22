@@ -27,6 +27,11 @@ GITHUB = "https://github.com/built-by-koalas/mallee"
 SITE = "https://mllee.dev"
 LINE = "Run many coding agents, and see which one needs you."
 
+# the timeline's shorter words for releases whose first line is long
+SHORT = {"v0.4.2": "You now see at a glance which worktree needs you",
+         "v0.4.0": "The desktop app comes to the Mac and gets the Inbox, notes, designs, machines and factory runs",
+         "v0.2.0": "Named agents, every machine in one sidebar, designs, notes, and reviews in reading order"}
+
 def git(*args): return subprocess.run(["git", "-C", str(MALLEE), *args], check=True, capture_output=True).stdout
 
 def number(tag): return tuple(int(n) for n in tag[1:].split("."))
@@ -143,13 +148,8 @@ def releases(docs):
 </body>
 </html>
 """)
-        latest = tag == TAG
-        out.append(f"""  <li class="tl-item now{" latest" if latest else ""}">
-    <div class="tl-when">{when}<b>{tag}</b>{'<span class="tag">latest</span>' if latest else ""}</div>
-    <div class="tl-card"><h2><a href="/changelog/{tag}/">{to_html(first)[3:-4]}</a></h2>
-    {to_html(more) if more else ""}
-    <p class="tl-more"><a href="/changelog/{tag}/">Full notes</a> · <a href="{GITHUB}/releases/tag/{tag}">Download</a></p></div>
-  </li>""")
+        name = SHORT.get(tag) or to_html(first)[3:-4]
+        out.append(f'''<li class="rel{" big" if tag.endswith(".0") else ""}"><p class="v"><b>{tag[1:]}</b> <span>{when}</span></p><div><h2><a href="/changelog/{tag}/">{name}</a></h2></div></li>''')
     return "\n".join(out)
 
 def fill(path, **parts):
@@ -199,13 +199,10 @@ def build(docs):
     assert not left, f"the menu (NAV) and {TAG}'s docs differ: {left}"
     shutil.rmtree(OUT, ignore_errors=True)
     for old in LOG.glob("v*"): shutil.rmtree(old)
-    # a plan leaves the timeline when its release is out, and the one after it is next
+    # a plan leaves the timeline when its release is out
     log = LOG / "index.html"
-    plans = re.sub(r'  <li class="tl-item plan" data-release="(v[\d.]+)">.*?</li>\n', lambda m: "" if number(m[1]) <= number(TAG) else m[0], log.read_text(), flags=re.S)
-    log.write_text(plans.replace('<div class="tl-when">then', '<div class="tl-when">next', "tl-when\">next" not in plans))
-    fill(log, head=head("mallee: timeline", "Where mallee is going, and every release so far."), releases="\n" + releases(docs) + "\n  ")
-    home = PUBLIC / "index.html"
-    fill(home, head=head("mallee"), version=TAG)
+    log.write_text(re.sub(r'\n<li class="plan" data-release="(v[\d.]+)">.*?</li>', lambda m: "" if number(m[1]) <= number(TAG) else m[0], log.read_text(), flags=re.S))
+    fill(log, releases="\n" + releases(docs))
     index = []
     for i, (slug, title) in enumerate(PAGES):
         md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "def_list", "attr_list"],
