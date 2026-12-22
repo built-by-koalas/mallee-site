@@ -951,10 +951,10 @@ fails verification also stops at once. Only a lost connection is retried. A new 
 reconnects to fetch its keys. Drafts are sent when <code>watch</code> connects or reconnects; run <code>sync</code>
 to send one queued while it is running. Under <code>--stdio</code>, <code>watch</code> runs once and exits on a drop.</p>
 <h3 id="remote-relays-over-ssh">Remote relays over SSH</h3>
-<pre><code class="language-sh">mallee relay remote add lab relay@relay.example.net
+<!--email_off--><pre><code class="language-sh">mallee relay remote add lab relay@relay.example.net
 mallee relay login ada --remote lab
 mallee relay watch lab/demo --remote lab
-</code></pre>
+</code></pre><!--/email_off-->
 <table>
 <thead>
 <tr>

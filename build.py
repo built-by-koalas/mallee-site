@@ -41,6 +41,8 @@ def links(body):
     # links between pages (concepts.md#x, or whole ones from the release notes), and the screenshots, as the site serves them
     body = body.replace(f'href="{GITHUB}/blob/main/docs/', 'href="')
     body = body.replace('href="../', f'href="{GITHUB}/blob/{TAG}/')   # mallee's own files beside its docs
+    # Cloudflare hides what looks like an email address, also in a command to copy (relay@relay.example.net)
+    body = re.sub(r"<pre>(?:(?!</pre>).)*\w@\w(?:(?!</pre>).)*</pre>", r"<!--email_off-->\g<0><!--/email_off-->", body, flags=re.S)
     body = re.sub(r'href="([a-z-]+)\.md(#[^"]*)?"', lambda m: f'href="{url(m[1])}{m[2] or ""}"', body)
     return body.replace('src="screens/', 'src="/assets/screens/')
 

@@ -29,10 +29,10 @@
 <p>On the other machine: Git, tmux, the <strong>same version of mallee</strong> (an older one there keeps its old faults until you update it), the agents you want to run, and a clone of the repository with shared history. The SSH host must already work without a password prompt (keys, or an alias in <code>~/.ssh/config</code>, including Tailscale hosts). Only add machines you trust.</p>
 <h2 id="add-a-machine">Add a machine</h2>
 <p>From your local checkout:</p>
-<pre><code class="language-sh">mallee machine add lab dev@buildbox     # a name, and the ssh target
+<!--email_off--><pre><code class="language-sh">mallee machine add lab dev@buildbox     # a name, and the ssh target
 mallee machine check lab                # shows the remote folder and its worktrees
 mallee machine list
-</code></pre>
+</code></pre><!--/email_off-->
 <p>Mallee looks for the clone at the same path under the remote home folder. If it lives elsewhere, point it there with <code>mallee machine map lab '~/work/my app'</code>; <code>mallee machine unmap lab</code> undoes that.</p>
 <p><strong>Ctrl+W</strong> shows every machine and its worktrees. <strong>Responding</strong> means the host replied; <strong>Not checked</strong> means there's no result yet.</p>
 <h2 id="start-a-worktree-there">Start a worktree there</h2>

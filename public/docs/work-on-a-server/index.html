@@ -27,9 +27,9 @@
 <p>Run agents on a bigger machine, such as a build server or a box with a GPU, while you drive them from your laptop. With mallee on both, you can start work there, watch it from here, and move a conversation back and forth.</p>
 <h2 id="once-add-the-machine">Once: add the machine</h2>
 <p>The server needs Git, tmux, the same version of mallee, your agents signed in, and a clone of the repository. SSH to it must work without a password prompt. Then, in your local clone:</p>
-<pre><code class="language-sh">mallee machine add lab sam@buildbox
+<!--email_off--><pre><code class="language-sh">mallee machine add lab sam@buildbox
 mallee machine check lab
-</code></pre>
+</code></pre><!--/email_off-->
 <p><code>check</code> shows the folder it found there and its worktrees. If the clone lives somewhere else, <code>mallee machine map lab '~/work/shop'</code>.</p>
 <h2 id="start-a-worktree-there">Start a worktree there</h2>
 <p><strong>Ctrl+Z</strong> then <strong>N</strong>, and in <strong>On</strong> choose <code>lab</code> with <strong>←</strong> <strong>→</strong>. Give it an agent and a task. It runs on the server; you see it here.</p>
