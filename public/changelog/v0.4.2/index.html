@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mallee 0.4.2 — timeline</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=5d942866" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=1f17675a">
+<meta property="og:title" content="mallee 0.4.2">
+<meta property="og:description" content="With many agents at work, you now see at a glance which worktree needs you.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=cd69ba8a">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=beed94f9">
+</head>
+<body class="page">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=8dd5268e" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<main class="doc">
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
+<article class="log">
+  <div class="when">Dec 22, 2026<b>v0.4.2</b></div>
+  <h1>With many agents at work, you now see at a glance which worktree needs you</h1>
+  <p>The terminal app groups threads by worktree, shows changed files in their folders and has new pages for the Inbox, your notes and all worktrees. Removing a worktree is safer too.</p>
+<h3>Install or update</h3>
+<pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/built-by-koalas/mallee/main/install.sh | sh
+</code></pre>
+<p>If you already have mallee, <code>mallee update</code> works too. On Debian, Ubuntu or Fedora, install the new <code>mallee</code> and <code>mallee-desktop</code> packages together. Then restart mallee.</p>
+<h3>New in the terminal app</h3>
+<h4>Worktrees in the sidebar</h4>
+<p>A project's threads now stand under the worktree they work in, with its branch and, where there is room, its added and removed lines. Worktrees where something waits for you come first, then those at work. <strong>Space</strong> folds one, <strong>z</strong> folds or unfolds them all, and <strong>[</strong> and <strong>]</strong> go to the previous and next one. <strong>.</strong> or a right-click on a worktree opens its menu. A project with only one worktree looks as before. To have the old list back, press <strong>o</strong> in the sidebar and choose <strong>By project</strong>.</p>
+<h4>Focus on one worktree</h4>
+<p>Press <strong>f</strong> in the sidebar to see only the selected worktree, or <strong>Ctrl+Z</strong> then <strong>F</strong> for the one you are in. Press it again to see them all. <strong>w</strong> in the sidebar picks another one. The sidebar tells you how many threads wait elsewhere, and the Inbox still has every question.</p>
+<h4>All worktrees of a project</h4>
+<p>The <strong>more worktrees</strong> row in the sidebar opens a page with every worktree of the project, on all your machines: what waits or works first, then those at rest, then those without threads. <strong>/</strong> finds one by name, branch, machine or thread. <strong>d</strong> deletes one on this computer. Mallee first shows what is in it, and only then can you type <code>remove</code>.</p>
+<h4>Clearer rows of tabs</h4>
+<p>The top row has your threads and shells, the second row what you opened in the thread: files, diffs and terminals. Each thread's tab has a sign: <strong>◆</strong> it asks you something, <strong>●</strong> it works, <strong>✓</strong> it is done, <strong>✕</strong> it failed. The sign also counts the thread's subs. <strong>Ctrl+Q</strong> then <strong>,</strong> names any tab, and the name stays.</p>
+<h4>New tab menu</h4>
+<p><strong>Ctrl+Q</strong> then <strong>C</strong>, or a click on <strong>+ New tab</strong>, now also takes you somewhere else: another project, another machine or a thread you already have. What you pick opens in a new tab, and the thread you are in stays open.</p>
+<h4>Choose what a tab shows</h4>
+<p><strong>Ctrl+Z</strong> then <strong>,</strong> has new settings on the <strong>Window</strong> page: the state sign, the agent's name, the tab's number, the project, the machine, how long a title may be, and the <strong>+ New tab</strong> button. In a large enough window you see the result as you choose.</p>
+<h4>Changed files as a folder tree</h4>
+<p>The review and the right sidebar show changed files in their folders, with added and removed lines for each file and folder. <strong>←</strong> and <strong>→</strong> fold and unfold, <strong>z</strong> folds all, and <strong>/</strong> filters. In the review, <strong>t</strong> hides the files or brings them back. In a narrow window it lays them over the diff.</p>
+<h4>Read a large review in parts</h4>
+<p>A review of eight files or more is split into named parts, so you can read it in order. <strong>]p</strong> goes to the next place to read and <strong>[p</strong> back, from one part into the next. <strong>W</strong> shows or hides the list of parts. If an agent wrote a reading path for the review, its parts are used; otherwise mallee makes them from the folders.</p>
+<h4>The Inbox is a page</h4>
+<p><strong>Ctrl+L</strong> shows the first question that waits for you in full, with the others listed below it. Pick an answer or write your own there, and press <strong>Ctrl+L</strong> again for the next question. An answer goes only to the question you chose it for: if that question has gone, nothing is sent and mallee tells you so.</p>
+<p>Some questions can't be answered safely from there. The page then says whether to answer in the thread or in the agent's own terminal.</p>
+<h4>A page for notes</h4>
+<p><strong>Notes</strong> in the sidebar opens the notes kept in your repository. Read a note with its open comments, and press <strong>v</strong> to see what changed between its versions. You can only read here; writing still goes through your agents or <code>mallee notes</code>.</p>
+<h3>Also better</h3>
+<h4>Desktop app</h4>
+<ul>
+<li>On Linux without a window manager, you can now answer an agent's question.</li>
+<li>In the command list (⌘K), a pick you made by hand no longer jumps to something else when the list refreshes.</li>
+<li>An organization's page offers only what you are allowed to do. An owner who steps down is first asked whether to give up ownership.</li>
+<li>An opencode that is still on its start page no longer keeps you from opening older threads in the same folder.</li>
+</ul>
+<h4>iPhone app</h4>
+<ul>
+<li>The app's key can be limited to mallee. If it can still run any command on the machine, Home tells you and gives you the line that changes this. Update mallee on that machine first, and build the app again with Xcode.</li>
+</ul>
+<h4>Other machines</h4>
+<ul>
+<li>A machine that is back is tried again at once when you ask for it. Before, that could take up to a minute.</li>
+<li>A machine that has gone silent is shown as away after 20 seconds, and its old questions are no longer shown as current. Update mallee on your other machines as well to get this.</li>
+<li>A project that is slow to read no longer holds up the others.</li>
+<li><code>/next</code> and <code>/all</code> reach a sub on another machine again.</li>
+</ul>
+<h4>The factory's page</h4>
+<p>The desktop app's factory says the same things in plainer words: "Approve this commit as ready for a PR?", "you approve", "20 min of work". It also says clearly that only you push and open the pull request. If a step's agent may never have received its task, the factory asks you after 20 seconds.</p>
+<h4>agy's questions</h4>
+<p><code>mallee sub answer</code> works for more of agy's questions again. Since 0.4.1 it could say "The question changed" every time. Some are still answered in agy's own terminal.</p>
+<h4>Refusing a request</h4>
+<p>If mallee can't show you all of a request from claude, codex or opencode, you can now refuse it from mallee with <strong>Don't run it</strong>. To approve it, go to the agent's own terminal.</p>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A message could go to the wrong agent.</strong> A new tab could switch to an agent left over from a closed tab, and your message could go to that one. A tab now keeps its own agent.</li>
+<li><strong>Words you typed could answer an approval.</strong> With no field for your own words, the letters were lost, and a number or Enter among them could say yes. In a thread, they now go to the message box. In the Inbox, nothing is sent until you choose an answer again.</li>
+<li><strong>A "no" could turn into a "yes".</strong> If a question changed after you chose, or while your answer was on its way, the agent's own marked answer could be sent instead, often "Yes". Mallee now sends nothing and asks you to choose again.</li>
+<li><strong>A sub's question in its parent's thread can be answered again.</strong> With agy on tmux 3.8, a choice jumped back and <strong>Send</strong> did nothing. Click a choice, then <strong>Send</strong>; the button shows the number of the answer it sends. To use keys, press <strong>Ctrl+L</strong>: answer in the Inbox, or, if it says "Answer in its thread", press <strong>O</strong> and answer there.</li>
+<li><strong>Opening a thread no longer lets a second Enter approve.</strong> Enter in the Inbox, the sidebar or the command list opens a thread; pressed again, it could say yes to the question waiting there. Now nothing is sent until you choose an answer with an arrow, its number or a click.</li>
+<li><strong>The desktop app no longer loses a draft after a restart.</strong> The draft came back selected, so the first letter you typed replaced all of it. Now you go on typing at its end.</li>
+<li><strong>Removing a worktree only ever takes the one you meant.</strong> Before, <code>mallee worktree remove</code> could pick another one if a branch had the same name as a folder you were standing in, such as <code>docs/api</code>. If a name fits two worktrees, mallee now removes neither and shows you both paths.</li>
+<li><strong>A worktree that has lost its <code>.git</code> is no longer mistaken for the one around it.</strong> Mallee says what is wrong and changes nothing.</li>
+<li><strong>The first task of a claude or pi sub is no longer on its command line,</strong> where other programs on the same computer could read it. A task that names a picture still is.</li>
+<li><strong>Esc takes back a message</strong> that still waits for an agent to start. The words return to the message box.</li>
+<li><strong>A <code>/next</code> message that can't be read after a restart</strong> is no longer passed over without a word. Mallee tells you which one it is and keeps it.</li>
+<li><strong><code>mallee</code> followed by a word it doesn't know,</strong> such as <code>mallee nonsense</code>, now says so. Before, it took the word for the name of an agent.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li><strong>Not in this version:</strong> the terminal app's team threads and its other new pages, such as Factory, Machines and Settings, which we announced for 0.4.2. They come later. What was there before still works.</li>
+<li><strong>Next:</strong> closing agents and resuming them later.</li>
+<li><strong>The very short gap on tmux older than 3.8</strong> that <a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.4.1">0.4.1</a> describes remains when you answer in a thread.</li>
+<li><a href="/docs/">Docs</a> · <a href="/docs/troubleshooting/">Troubleshooting</a> · <a href="https://github.com/built-by-koalas/mallee/blob/main/LICENSE">MIT license</a></li>
+</ul>
+  <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.4.2">Download v0.4.2</a></p>
+</article>
+</main>
+<footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
+</body>
+</html>

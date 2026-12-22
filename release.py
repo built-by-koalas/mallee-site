@@ -9,6 +9,7 @@ import concurrent.futures, hashlib, os, pathlib, platform, re, shutil, subproces
 
 TAG = sys.argv[1]
 MALLEE = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else "../mallee").resolve()
+SIZES = {"machines": {"MALLEE_SCREENS_SIZE": "132x50"}}     # at the usual 116x44 its last column is cut
 SCREENS = pathlib.Path("public/assets/screens")
 
 def download(to):
@@ -37,7 +38,7 @@ def main():
         scenes = sorted(set(re.findall(r"screens/([a-z0-9-]+)\.png", used)))
         env = {**os.environ, "MALLEE_SCREENS_LOGOS": "1", "MALLEE_SCREENS_OUT": str(out)}
         # each in a made-up home of its own, so that no scene changes what the next one shows
-        take = lambda scene: subprocess.run([sys.executable, "design/screens.py", str(program), scene], cwd=src, env=env, capture_output=True, text=True)
+        take = lambda scene: subprocess.run([sys.executable, "design/screens.py", str(program), scene], cwd=src, env={**env, **SIZES.get(scene, {})}, capture_output=True, text=True)
         missing = lambda: [s for s in scenes if not (out / f"{s}.png").exists()]
         with concurrent.futures.ThreadPoolExecutor(4) as pool: runs = list(pool.map(take, scenes))
         if missing(): runs = [take(scene) for scene in missing()]      # tmux now and then fails to start

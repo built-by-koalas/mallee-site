@@ -28,9 +28,23 @@
 <p><strong>Ctrl+Z</strong> then <strong>P</strong> (or <code>/projects</code>) lists the repositories you've opened mallee in.</p>
 <p><img alt="Projects" src="/assets/screens/projects.png?v=761b30ca" />
  <strong>a</strong> opens a new folder, <strong>/</strong> filters, <strong>Enter</strong> shows its checkouts, and <strong>f</strong> forgets one from the list (its files stay). On a wide screen, the selected project's conversations sit beside it: <strong>Tab</strong> moves to them, <strong>p</strong> pins one, <strong>a</strong> archives it.</p>
+<h2 id="worktrees-in-the-sidebar">Worktrees in the sidebar</h2>
+<p>When a project has more than one worktree, the sidebar groups its threads by worktree. Each heading shows the worktree's name and branch, its machine if it is on another one, and its added and removed lines if the sidebar is wide enough. The project's own folder is called <strong>main checkout</strong>.</p>
+<ul>
+<li>Worktrees where something waits for you come first, then those where an agent works, then the main checkout, then the rest by last activity.</li>
+<li>A worktree is open while something in it waits or works, or while you are in one of its threads. If you fold or open it yourself, it stays that way.</li>
+<li>Pinned threads, your own sections and hidden threads keep their own places. Older threads are under <strong>Earlier</strong>.</li>
+<li>Worktrees without threads are counted in one row, such as <strong>3 more worktrees</strong>. <strong>Enter</strong> there lists them.</li>
+</ul>
+<p><strong>.</strong> or a right-click on a heading opens its menu: open it, start a thread there, rename it, show its stack or delete it. The menu shows only what can be done with that worktree.</p>
+<p>To group by project only, or not at all, press <strong>o</strong> in the sidebar and choose under <strong>Group</strong>.</p>
 <h2 id="switch-worktree">Switch worktree</h2>
 <p><strong>Ctrl+Z</strong> then <strong>W</strong> (or <code>/worktrees</code>) lists the current project's checkouts. <strong>Enter</strong> opens one; <strong>r</strong> refreshes Git status and agents; <strong>/</strong> filters; <strong>Esc</strong> goes back. Each worktree has its own agents, terminals and jobs.</p>
 <p><img alt="The Worktrees list" src="/assets/screens/worktrees.png?v=b3d31d21" /></p>
+<h2 id="focus-on-one-worktree">Focus on one worktree</h2>
+<p>Press <strong>f</strong> in the sidebar to see only the worktree of the selected row. <strong>Ctrl+Z</strong> then <strong>F</strong> does it from anywhere, for the worktree you are in. Press it again, or click <strong>show all</strong>, to see them all. <strong>w</strong> in the sidebar picks which one.</p>
+<p>Mallee then goes to a thread in that worktree, or to a new thread's page if there is none. If the thread you are in is from elsewhere, it stays in the list under <strong>Open from another worktree</strong>.</p>
+<p>All of mallee's tabs in the window share the focus, and the next window starts with it. The Inbox and notifications are not narrowed: <strong>2 waiting elsewhere</strong> in the sidebar leads to the Inbox. To move threads by hand, show all worktrees first.</p>
 <h2 id="make-a-worktree">Make a worktree</h2>
 <p>In the list, highlight the branch to start from and press <strong>n</strong>. Type the new branch name, then <strong>Enter</strong> to create it and <strong>Enter</strong> again to open it.</p>
 <p><strong>Ctrl+Z</strong> then <strong>N</strong> (or <code>/worktree fix/login</code>) opens the full form. <strong>Tab</strong> or <strong>↑</strong> <strong>↓</strong> move between fields, <strong>←</strong> <strong>→</strong> change a choice:</p>
@@ -53,7 +67,7 @@ mallee worktree new fix/login --with codex --say &quot;fix the login redirect&qu
 <pre><code class="language-toml">names = [&quot;sydney&quot;, &quot;perth&quot;, &quot;canberra&quot;, &quot;adelaide&quot;]
 </code></pre>
 <p>Mallee takes the first free name, then tries <code>sydney-2</code> and so on. Names use letters, digits, <code>-</code> and <code>_</code>. With no file, or <code>names = []</code>, folders use the branch name.</p>
-<p>To label a worktree without renaming anything, run <code>mallee worktree rename "CRM UI"</code> (or ask an agent to). <code>mallee worktree rename sydney --clear</code> takes the label off.</p>
+<p>To label a worktree without renaming anything, run <code>mallee worktree rename "Bag UI"</code> (or ask an agent to). <code>mallee worktree rename sydney --clear</code> takes the label off.</p>
 <h2 id="the-branch-stack">The branch stack</h2>
 <p><strong>Ctrl+Z</strong> then <strong>S</strong> (or <code>/stack</code>) shows the stack, base first. <strong>●</strong> marks the branch checked out here; <strong>on #2</strong> means a branch builds on branch 2.</p>
 <p><img alt="The branch stack" src="/assets/screens/stack.png?v=1e70f148" /></p>
@@ -96,6 +110,56 @@ mallee worktree new fix/login --with codex --say &quot;fix the login redirect&qu
 </tbody>
 </table>
 <p>From a shell: <code>mallee stack</code>, <code>mallee stack new &lt;name&gt; [--insert] [--worktree]</code>, <code>mallee stack go &lt;branch&gt;</code>, <code>mallee stack restack</code>, <code>mallee stack pr</code>. Mallee prints pull request commands but never pushes or opens them.</p>
+<h2 id="all-worktrees">All worktrees</h2>
+<p>The <strong>more worktrees</strong> row in the sidebar opens a page with every worktree of the project, on this computer and your other machines. They are grouped under <strong>Waiting or working</strong>, <strong>At rest</strong> and <strong>No threads</strong>. The threads of the selected one are shown below if the window is high enough.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enter</strong></td>
+<td>Focus on it</td>
+</tr>
+<tr>
+<td><strong>o</strong></td>
+<td>Open it</td>
+</tr>
+<tr>
+<td><strong>t</strong></td>
+<td>New thread there</td>
+</tr>
+<tr>
+<td><strong>r</strong></td>
+<td>Rename it</td>
+</tr>
+<tr>
+<td><strong>s</strong></td>
+<td>Its stack, if you are in that worktree</td>
+</tr>
+<tr>
+<td><strong>n</strong></td>
+<td>New worktree</td>
+</tr>
+<tr>
+<td><strong>d</strong></td>
+<td>Delete it</td>
+</tr>
+<tr>
+<td><strong>/</strong></td>
+<td>Find by name, branch, machine or thread</td>
+</tr>
+<tr>
+<td><strong>Esc</strong></td>
+<td>Back</td>
+</tr>
+</tbody>
+</table>
+<p><strong>t</strong>, <strong>r</strong> and <strong>d</strong> work for worktrees on this computer.</p>
+<p>When you press <strong>d</strong>, mallee looks at what is in the worktree and shows it. Type <code>remove</code> and press <strong>Enter</strong> to delete it; its branch stays. If something changed since mallee looked, nothing is deleted. If ignored files hold it back, mallee gives you the command that deletes them too.</p>
 <h2 id="remove-a-worktree">Remove a worktree</h2>
 <p>In <strong>Worktrees</strong>, select it and press <strong>d</strong>. Only a clean checkout with nothing running can be removed; type <code>remove</code> to confirm. Its branch is kept.</p>
 <p>From a shell, preview first and pass the preview's stamp:</p>
@@ -103,10 +167,11 @@ mallee worktree new fix/login --with codex --say &quot;fix the login redirect&qu
 mallee worktree remove . sydney --confirm &lt;stamp&gt;
 </code></pre>
 <p>Ignored files are deleted with the folder only with <code>--include-ignored</code>.</p>
+<p>Name the worktree by its name, its branch or the full path of its own top folder. If a name fits more than one, nothing is removed and mallee shows the paths to choose from.</p>
 <nav class="pager" aria-label="Pages"><a class="prev" href="/docs/conversations/"><small>Previous</small>Conversations</a><a class="next" href="/docs/review/"><small>Next</small>Review</a></nav>
 <p class="fine"><a href="https://github.com/built-by-koalas/mallee/blob/main/docs/worktrees.md">Edit this page on GitHub</a></p>
 </main>
-<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#projects">Projects</a></li><li><a href="#switch-worktree">Switch worktree</a></li><li><a href="#make-a-worktree">Make a worktree</a></li><li><a href="#branch-prefix">Branch prefix</a></li><li><a href="#name-folders-after-places">Name folders after places</a></li><li><a href="#the-branch-stack">The branch stack</a></li><li><a href="#remove-a-worktree">Remove a worktree</a></li></ul></aside>
+<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#projects">Projects</a></li><li><a href="#worktrees-in-the-sidebar">Worktrees in the sidebar</a></li><li><a href="#switch-worktree">Switch worktree</a></li><li><a href="#focus-on-one-worktree">Focus on one worktree</a></li><li><a href="#make-a-worktree">Make a worktree</a></li><li><a href="#branch-prefix">Branch prefix</a></li><li><a href="#name-folders-after-places">Name folders after places</a></li><li><a href="#the-branch-stack">The branch stack</a></li><li><a href="#all-worktrees">All worktrees</a></li><li><a href="#remove-a-worktree">Remove a worktree</a></li></ul></aside>
 </div>
 <script src="/assets/docs.js?v=1a0bf182" defer></script>
 </body>

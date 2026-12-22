@@ -25,7 +25,7 @@
 <main class="docs-body">
 <h1 id="keys">Keys</h1>
 <p>The defaults. <strong>F1</strong> searches them in mallee, and <code>mallee keys show</code> prints yours. To change them, see <a href="/docs/customize/#keys">Customize</a>.</p>
-<p><img alt="F1: every shortcut, searchable" src="/assets/screens/shortcuts.png?v=eaf4f5f0" /></p>
+<p><img alt="F1: every shortcut, searchable" src="/assets/screens/shortcuts.png?v=69efea5a" /></p>
 <h2 id="everywhere">Everywhere</h2>
 <table>
 <thead>
@@ -238,6 +238,10 @@
 <td>Focus the sidebar</td>
 </tr>
 <tr>
+<td><strong>I</strong></td>
+<td>Show or hide the right sidebar</td>
+</tr>
+<tr>
 <td><strong>F</strong></td>
 <td>Show only this worktree</td>
 </tr>
@@ -266,6 +270,38 @@
 <td>Tool calls</td>
 </tr>
 <tr>
+<td><strong>U</strong></td>
+<td>Popups</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>Switch Chat and Canvas</td>
+</tr>
+<tr>
+<td><strong>X</strong></td>
+<td>Inbox</td>
+</tr>
+<tr>
+<td><strong>G</strong></td>
+<td>Agents, board and memory</td>
+</tr>
+<tr>
+<td><strong>$</strong></td>
+<td>Shell</td>
+</tr>
+<tr>
+<td><strong>/</strong></td>
+<td>Agent commands</td>
+</tr>
+<tr>
+<td><strong>Y</strong></td>
+<td>Turn stats</td>
+</tr>
+<tr>
+<td><strong>:</strong></td>
+<td>Commands</td>
+</tr>
+<tr>
 <td><strong>?</strong></td>
 <td>This list</td>
 </tr>
@@ -282,7 +318,11 @@
 <tbody>
 <tr>
 <td><strong>C</strong></td>
-<td>New tab</td>
+<td><a href="#new-tab-menu">New tab menu</a></td>
+</tr>
+<tr>
+<td><strong>Shift+C</strong></td>
+<td>New shell tab</td>
 </tr>
 <tr>
 <td><strong>P</strong> <strong>N</strong></td>
@@ -321,12 +361,16 @@
 <td>Split below with a shell</td>
 </tr>
 <tr>
-<td><strong>←</strong> <strong>↑</strong> <strong>→</strong> <strong>↓</strong>, <strong>O</strong></td>
-<td>Move between panes</td>
+<td><strong>←</strong> <strong>↑</strong> <strong>→</strong> <strong>↓</strong>, <strong>H</strong> <strong>J</strong> <strong>K</strong>, <strong>O</strong></td>
+<td>Move between panes (<strong>H</strong> left, <strong>J</strong> down, <strong>K</strong> up, <strong>O</strong> next)</td>
 </tr>
 <tr>
 <td><strong>Z</strong></td>
 <td>Zoom a pane</td>
+</tr>
+<tr>
+<td><strong>Q</strong></td>
+<td>Pane numbers</td>
 </tr>
 <tr>
 <td><strong>!</strong></td>
@@ -334,7 +378,7 @@
 </tr>
 <tr>
 <td><strong>,</strong></td>
-<td>Rename the tab</td>
+<td>Name the tab; empty gives its own name back</td>
 </tr>
 <tr>
 <td><strong>B</strong></td>
@@ -374,6 +418,35 @@
 </tr>
 </tbody>
 </table>
+<h3 id="the-rows-of-tabs">The rows of tabs</h3>
+<p>The top row has mallee's own tabs: threads, shells and other machines. The second row belongs to the thread in front. Its first tab is the thread, and the others are the files, diffs and terminals you opened in it.</p>
+<table>
+<thead>
+<tr>
+<th>Sign</th>
+<th>The thread or one of its subs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>◆</strong></td>
+<td>asks you something</td>
+</tr>
+<tr>
+<td><strong>●</strong></td>
+<td>is working</td>
+</tr>
+<tr>
+<td><strong>✓</strong></td>
+<td>is done</td>
+</tr>
+<tr>
+<td><strong>✕</strong></td>
+<td>failed</td>
+</tr>
+</tbody>
+</table>
+<p><strong>‹</strong> and <strong>›</strong> show that there are more tabs than fit.</p>
 <h2 id="sidebar-when-focused">Sidebar (when focused)</h2>
 <table>
 <thead>
@@ -384,20 +457,40 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>j</strong> <strong>k</strong></td>
+<td><strong>j</strong> <strong>k</strong> or <strong>↓</strong> <strong>↑</strong></td>
 <td>Down, up</td>
 </tr>
 <tr>
-<td><strong>Enter</strong> or <strong>l</strong></td>
+<td><strong>Enter</strong></td>
 <td>Open</td>
 </tr>
 <tr>
-<td><strong>Space</strong></td>
+<td><strong>l</strong> or <strong>→</strong></td>
+<td>Unfold, or open</td>
+</tr>
+<tr>
+<td><strong>h</strong> or <strong>←</strong></td>
 <td>Fold</td>
+</tr>
+<tr>
+<td><strong>Space</strong></td>
+<td>Fold or unfold</td>
+</tr>
+<tr>
+<td><strong>z</strong></td>
+<td>Fold or unfold all worktrees of the project</td>
+</tr>
+<tr>
+<td><strong>[</strong> <strong>]</strong></td>
+<td>Previous, next worktree</td>
 </tr>
 <tr>
 <td><strong>g</strong> <strong>G</strong></td>
 <td>First, last</td>
+</tr>
+<tr>
+<td><strong>Shift+J</strong> <strong>Shift+K</strong></td>
+<td>Move down, up by hand</td>
 </tr>
 <tr>
 <td><strong>n</strong></td>
@@ -408,8 +501,16 @@
 <td>Archive the conversation</td>
 </tr>
 <tr>
+<td><strong>.</strong></td>
+<td>Menu of the thread or worktree</td>
+</tr>
+<tr>
+<td><strong>o</strong></td>
+<td>List options</td>
+</tr>
+<tr>
 <td><strong>p</strong> <strong>w</strong></td>
-<td>Projects, worktrees</td>
+<td>Projects, focus on one worktree</td>
 </tr>
 <tr>
 <td><strong>f</strong></td>
@@ -425,6 +526,39 @@
 </tr>
 </tbody>
 </table>
+<h2 id="new-tab-menu">New tab menu</h2>
+<p><strong>Ctrl+Q</strong> then <strong>C</strong>, or a click on <strong>+ New tab</strong>. The menu names the project and folder the new tab starts in.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Opens in a new tab</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong>–<strong>9</strong></td>
+<td>A new thread with that agent</td>
+</tr>
+<tr>
+<td><strong>t</strong></td>
+<td>A terminal</td>
+</tr>
+<tr>
+<td><strong>p</strong></td>
+<td>Another project</td>
+</tr>
+<tr>
+<td><strong>m</strong></td>
+<td>Another machine</td>
+</tr>
+<tr>
+<td><strong>o</strong></td>
+<td>A thread you have</td>
+</tr>
+</tbody>
+</table>
+<p>Your <a href="/docs/jobs/">popups</a> are in the menu too. <strong>↑</strong> <strong>↓</strong> and <strong>Enter</strong> or a click also pick, and <strong>Esc</strong> closes it. If mallee's tabs were started by an older version, you get a plain new tab until you restart mallee.</p>
 <h2 id="worktrees-list">Worktrees list</h2>
 <table>
 <thead>
@@ -434,6 +568,18 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><strong>j</strong> <strong>k</strong> or <strong>↓</strong> <strong>↑</strong></td>
+<td>Next, previous row</td>
+</tr>
+<tr>
+<td><strong>Home</strong> <strong>End</strong></td>
+<td>First, last row</td>
+</tr>
+<tr>
+<td><strong>PgUp</strong> <strong>PgDn</strong></td>
+<td>Page up, down</td>
+</tr>
 <tr>
 <td><strong>Enter</strong></td>
 <td>Open</td>
@@ -467,8 +613,12 @@
 <td>Filter</td>
 </tr>
 <tr>
+<td><strong>q</strong></td>
+<td>Close</td>
+</tr>
+<tr>
 <td><strong>Esc</strong></td>
-<td>Back</td>
+<td>Clear filter or back</td>
 </tr>
 </tbody>
 </table>
@@ -519,7 +669,7 @@
 <nav class="pager" aria-label="Pages"><a class="prev" href="/docs/customize/"><small>Previous</small>Customize</a><a class="next" href="/docs/commands/"><small>Next</small>Commands</a></nav>
 <p class="fine"><a href="https://github.com/built-by-koalas/mallee/blob/main/docs/keys.md">Edit this page on GitHub</a></p>
 </main>
-<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#everywhere">Everywhere</a></li><li><a href="#writing">Writing</a></li><li><a href="#the-agent">The agent</a></li><li><a href="#ctrlz-then">Ctrl+Z, then</a></li><li><a href="#ctrlq-then-tabs-and-panes">Ctrl+Q, then (tabs and panes)</a></li><li><a href="#sidebar-when-focused">Sidebar (when focused)</a></li><li><a href="#worktrees-list">Worktrees list</a></li><li><a href="#branch-stack">Branch stack</a></li></ul></aside>
+<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#everywhere">Everywhere</a></li><li><a href="#writing">Writing</a></li><li><a href="#the-agent">The agent</a></li><li><a href="#ctrlz-then">Ctrl+Z, then</a></li><li><a href="#ctrlq-then-tabs-and-panes">Ctrl+Q, then (tabs and panes)</a></li><li><a href="#sidebar-when-focused">Sidebar (when focused)</a></li><li><a href="#new-tab-menu">New tab menu</a></li><li><a href="#worktrees-list">Worktrees list</a></li><li><a href="#branch-stack">Branch stack</a></li></ul></aside>
 </div>
 <script src="/assets/docs.js?v=1a0bf182" defer></script>
 </body>

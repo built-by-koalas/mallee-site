@@ -29,7 +29,7 @@
 <li><strong>Talk to koala:</strong> run <code>mallee</code> and type. koala runs other agents for you, across projects.</li>
 <li><strong>One agent, here:</strong> run <code>mallee --here</code>, <code>mallee claude</code> or <code>mallee codex</code>, or open <strong>New conversation</strong> and pick the agent with <strong>←</strong> <strong>→</strong>. <code>mallee claude --new</code> always starts a fresh Claude session.</li>
 </ul>
-<p><img alt="New conversation: pick the agent, then say what it should do" src="/assets/screens/new-conversation.png?v=728793c5" /></p>
+<p><img alt="New conversation: pick the agent, then say what it should do" src="/assets/screens/new-conversation.png?v=4ed809b3" /></p>
 <p>With an empty prompt, <strong>Tab</strong> opens the agent and model picker. <strong>Tab</strong> and <strong>Shift+Tab</strong> switch agents, <strong>↑</strong> <strong>↓</strong> pick a model, <strong>←</strong> <strong>→</strong> change effort where the model offers it, and typing searches across agents. <strong>Enter</strong> applies it; <strong>Esc</strong> goes back to your draft.</p>
 <h2 id="write-and-send">Write and send</h2>
 <table>
@@ -79,7 +79,7 @@
 </tbody>
 </table>
 <p><strong>Ctrl+N</strong> switches between two layouts without touching your draft: <strong>Canvas</strong> reads like a page, with your next line under the last reply; <strong>Chat</strong> labels each message with who said it and keeps the composer at the bottom.</p>
-<p><img alt="The same conversation in Chat" src="/assets/screens/chat.png?v=e663afba" /></p>
+<p><img alt="The same conversation in Chat" src="/assets/screens/chat.png?v=b33683db" /></p>
 <h2 id="answer-questions">Answer questions</h2>
 <p>When an agent asks something, the question appears in the conversation with its choices.</p>
 <ul>
@@ -88,7 +88,56 @@
 <li>To write your own answer, pick the write-in field and type.</li>
 <li>Codex questions that offer <strong>Add note</strong>: highlight a choice, press <strong>Tab</strong>, type the note, <strong>Enter</strong>.</li>
 </ul>
-<p><strong>Ctrl+L</strong> opens the <strong>Inbox</strong>: every question waiting on you, across your projects and machines. Answer from there, or <strong>Enter</strong> to open that agent.</p>
+<h3 id="the-inbox">The Inbox</h3>
+<p><strong>Ctrl+L</strong> opens the <strong>Inbox</strong>: every question waiting on you, across your projects and machines. The first one is shown in full and the others below it.</p>
+<ul>
+<li><strong>↑</strong> <strong>↓</strong> or a number picks an answer, and <strong>Enter</strong> sends it. <strong>Space</strong> ticks options on a checklist.</li>
+<li>To write your own answer, pick the row for it and type, where the question takes one. What you began is kept if you leave.</li>
+<li><strong>PgDn</strong> shows the rest of a long question. You can't say yes to one before you have seen all of it.</li>
+<li><strong>Ctrl+L</strong> again goes to the next question, <strong>o</strong> opens the thread and <strong>Esc</strong> goes back.</li>
+</ul>
+<p>An answer goes only to the question you chose it for. If that question goes away first, nothing is sent and the page says so; press <strong>Ctrl+L</strong> to go on.</p>
+<p>Some questions have to be answered in the thread or in the agent's own terminal, such as several questions at once. The page tells you which, and takes you there. While a machine is offline you can read its threads but not answer them.</p>
+<h2 id="read-the-projects-notes">Read the project's notes</h2>
+<p><strong>Notes</strong> in the sidebar lists the notes kept in this repository. You can read them there, but not write: ask an agent, or use <code>mallee notes</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>↑</strong> <strong>↓</strong>, <strong>Enter</strong></td>
+<td>Select, open a note</td>
+</tr>
+<tr>
+<td><strong>/</strong></td>
+<td>Filter</td>
+</tr>
+<tr>
+<td><strong>s</strong></td>
+<td>Sort by date or by title</td>
+</tr>
+<tr>
+<td><strong>n</strong></td>
+<td>In a note: next open comment</td>
+</tr>
+<tr>
+<td><strong>v</strong></td>
+<td>In a note: compare its versions</td>
+</tr>
+<tr>
+<td><strong>Tab</strong></td>
+<td>From a note back to the list</td>
+</tr>
+<tr>
+<td><strong>Esc</strong></td>
+<td>Back</td>
+</tr>
+</tbody>
+</table>
 <h2 id="read-the-agents-own-screen">Read the agent's own screen</h2>
 <p><strong>Ctrl+Q</strong> then <strong>V</strong> (or <strong>Ctrl+\</strong>) shows the agent's own terminal, live; type there for anything mallee doesn't show. <strong>F12</strong>, <strong>Ctrl+\</strong> or a click on <strong>Back to Mallee</strong> returns. The agent keeps running either way.</p>
 <p><img alt="Claude Code's own screen" src="/assets/screens/agent-terminal.png?v=e6261aad" /></p>
@@ -97,7 +146,7 @@
 <ul>
 <li><strong>Ctrl+Z</strong> then <strong>L</strong> lists this project's conversations, across worktrees and agents.</li>
 </ul>
-<p><img alt="This project's conversations" src="/assets/screens/conversations.png?v=62271ebb" /></p>
+<p><img alt="This project's conversations" src="/assets/screens/conversations.png?v=4e848f81" /></p>
 <ul>
 <li><strong>Ctrl+K</strong> on an empty prompt searches commands and conversations together.</li>
 <li><strong>↑</strong> on an empty home prompt walks back through recent ones.</li>
@@ -118,7 +167,7 @@
 <nav class="pager" aria-label="Pages"><a class="prev" href="/docs/work-on-a-server/"><small>Previous</small>Work on a server</a><a class="next" href="/docs/worktrees/"><small>Next</small>Worktrees and stacks</a></nav>
 <p class="fine"><a href="https://github.com/built-by-koalas/mallee/blob/main/docs/conversations.md">Edit this page on GitHub</a></p>
 </main>
-<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#start-one">Start one</a></li><li><a href="#write-and-send">Write and send</a></li><li><a href="#answer-questions">Answer questions</a></li><li><a href="#read-the-agents-own-screen">Read the agent's own screen</a></li><li><a href="#find-an-old-conversation">Find an old conversation</a></li><li><a href="#subagents">Subagents</a></li><li><a href="#memory">Memory</a></li><li><a href="#recover">Recover</a></li></ul></aside>
+<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#start-one">Start one</a></li><li><a href="#write-and-send">Write and send</a></li><li><a href="#answer-questions">Answer questions</a></li><li><a href="#read-the-projects-notes">Read the project's notes</a></li><li><a href="#read-the-agents-own-screen">Read the agent's own screen</a></li><li><a href="#find-an-old-conversation">Find an old conversation</a></li><li><a href="#subagents">Subagents</a></li><li><a href="#memory">Memory</a></li><li><a href="#recover">Recover</a></li></ul></aside>
 </div>
 <script src="/assets/docs.js?v=1a0bf182" defer></script>
 </body>
