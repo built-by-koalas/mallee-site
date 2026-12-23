@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mallee 0.4.9 — timeline</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=a80958ce" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=bcc06598">
+<meta property="og:title" content="mallee 0.4.9">
+<meta property="og:description" content="A Usage page: limits, tokens and what they would cost.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=4f49023b">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=9130a134">
+</head>
+<body class="page">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=9e2e2e20" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<main class="doc">
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
+<article class="log">
+  <div class="when">Dec 23, 2026<b>v0.4.9</b></div>
+  <h1>A Usage page: limits, tokens and what they would cost</h1>
+  <p><strong>A new page, Usage, shows how much of your plans' limits is used</strong> and what your agents used on this computer in the last 30 days, in the terminal, in the browser and with <code>mallee usage</code>. This version also makes sure that Start approves a plan only as you saw it.</p>
+<h3>Install or update</h3>
+<pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/built-by-koalas/mallee/main/install.sh | sh
+</code></pre>
+<p>If you already have mallee, <code>mallee update</code> works too, unless you have the desktop package on Linux. Then install both new packages, <code>mallee</code> and <code>mallee-desktop</code>, in one command: on Fedora <code>mallee update</code> refuses, and on Ubuntu and Debian it would remove the desktop app after asking.</p>
+<p><strong>Then close and open mallee once.</strong> If you use mallee in the browser, run <code>mallee web</code> again too.</p>
+<h3>Usage</h3>
+<p>Press <strong>Ctrl+Z</strong>, then <strong>%</strong>. In the browser, click <strong>Usage</strong> in the sidebar. For a script or an agent there is <code>mallee usage</code>, with <code>--json</code> if you like.</p>
+<ul>
+<li><strong>Limits.</strong> For each agent: how much of a limit is used, and when it starts again. What isn't known is said to be not known, never 0%.</li>
+<li><strong>Tokens.</strong> Today, 7 days or 30 days, by agent, project, model, day or thread. In the terminal, <strong>←</strong> <strong>→</strong> change the days and <strong>Tab</strong> what the rows stand for. The first count takes a while; the newest days are ready first.</li>
+<li><strong>What it would cost.</strong> The same tokens at the makers' public API prices of 23 December. This is not a bill. A model without a known price is named and left out of the sum; no price is guessed.</li>
+</ul>
+<p>The count is made here, from what the agents keep on this computer. From that, mallee keeps numbers, times, models, threads and their folders for about a month, and no word of what was said.</p>
+<h3>Where the limits come from</h3>
+<ul>
+<li><strong>claude</strong> tells its limits to its status line. If you have a status line of your own, mallee puts its own in front of it for each claude it starts here, keeps the numbers and passes everything on, so yours still shows. Your settings aren't changed, and a claude started with <code>--settings</code> is left as it is. If you have none, <code>mallee status-line on</code> turns this on; until then a limit of claude's shows once it is reached. <code>mallee status-line off</code> turns it off.</li>
+<li><strong>codex</strong> writes its limits down with its replies, and mallee reads them there.</li>
+<li><strong>agy, grok and opencode are asked only when you say so:</strong> press <strong>a</strong> in the terminal or <strong>Ask all</strong> in the browser, or add <code>--ask</code> to <code>mallee usage</code>. Mallee then starts them here, and they ask their makers with your sign-in. The answer stays, with its time, until you ask again or it is out of date. This needs agy 1.5.22 or grok 2.0.25, or a later one.</li>
+<li><strong>agy at its limit</strong> says so on its own screen. While an agy on this computer shows that, the page shows it too, with the time when it goes on, without asking.</li>
+<li><strong>pi</strong> says only when a ChatGPT plan is used up, and when it goes on.</li>
+</ul>
+<h3>Your own prices</h3>
+<p>Write them into <code>~/.config/mallee/prices.toml</code>, in dollars for a million tokens, and under <code>[plans]</code> what you pay for a plan in a month:</p>
+<pre><code class="language-toml">[prices.&quot;glm-6&quot;]
+input = 1
+cached = 0.25
+output = 4
+
+[plans]
+claude = 100
+</code></pre>
+<p>Your price goes before the public one. With a plan's price, the page compares 30 days with it: "claude about 1.5x its plan". A wrong price is named and left out. If the file itself can't be read, all of it is left out, and the page says so. Neither stops an agent. <a href="/docs/commands/#your-own-prices-and-what-your-plans-cost">More on prices</a></p>
+<h3>Plans</h3>
+<ul>
+<li><strong>Start approves a plan only as you saw it,</strong> in the terminal and on the phone. If the plan has changed since, nothing is sent. If claude may be asking about another version than the one in its file, mallee says: "This plan can't be approved from here: claude may be asking about another version. Answer it in the terminal."</li>
+<li><strong>claude's question about its plan stands under the words it asks about.</strong> Before, the words of its file could stand there, and those can be newer.</li>
+</ul>
+<h3>Also new</h3>
+<ul>
+<li><strong>How full the context is</strong> goes by claude's and pi's own numbers where they tell them. For opencode, mallee no longer guesses: it says "size not known" until you have asked with <strong>a</strong> or <strong>Ask all</strong>.</li>
+</ul>
+<h3>Mended</h3>
+<ul>
+<li><strong>What you type in the browser stays in the box</strong> when the panel for agent and model opens or closes. Before, a letter typed at that very moment could take the place of the words just typed, in the box and in the saved draft. This was so in 0.4.8 too.</li>
+<li><strong>agy's menu about its limit is looked for right before the Enter.</strong> Before, if that menu opened just as mallee sent a message, mallee's Enter could land on "Upgrade your plan". Now mallee doesn't press Enter there and says so; your words can already be in agy's box. Only if the menu opens in the few thousandths of a second after that look can it still happen.</li>
+<li><strong>A reached limit whose end isn't known</strong> marks only the model it is for in the panel, no longer others with a similar name.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li><strong>Only this computer is counted.</strong> What agents used on your other machines isn't in the numbers.</li>
+<li><strong><code>mallee usage --ask</code> asks for whoever runs it,</strong> so an agent that runs it asks with your sign-in too.</li>
+<li><strong>Opening the page, or <code>mallee usage</code>, can start opencode,</strong> to read its threads and what they used. It isn't asked for its limits then.</li>
+<li><strong>A claude that already runs keeps its status line as it is.</strong> Mallee's comes with its next start.</li>
+<li><strong>If claude asks about a new plan at the very moment you press Start,</strong> that plan can be approved in place of the one you saw. This is rare and old, and not mended yet.</li>
+<li><strong>What is said above holds for Start.</strong> A yes in the Inbox or on the dashboard is given without the plan's words beside it, and <code>/auto</code> answers yes to claude's plans too. Open the thread if you want to read the plan first.</li>
+<li>In the browser you can read a plan, but you approve it in the terminal.</li>
+<li>Everything under "Good to know" in the <a href="/changelog/v0.4.8/">notes of 0.4.8</a> still holds.</li>
+<li><a href="/docs/">Docs</a> · <a href="/docs/troubleshooting/">Troubleshooting</a> · <a href="https://github.com/built-by-koalas/mallee/blob/main/LICENSE">MIT license</a></li>
+</ul>
+  <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.4.9">Download v0.4.9</a></p>
+</article>
+</main>
+<footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
+</body>
+</html>
