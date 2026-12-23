@@ -6,7 +6,7 @@ const {shape, bez, dot, leaf, lerp, root, rnd} = Tree, S = shape(), $ = s => doc
 const cv = $('#tree'), app = $('#app'), ask = $('#ask'), choices = [...ask.querySelectorAll('button')], shop = $('#shop'), pause = $('#pause'), words = $('.words'), list = $('#names'), stage = $('#stage'), first = $('#first');
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = t => { t = clamp(t); return t < .5 ? 4*t*t*t : 1-Math.pow(-2*t+2, 3)/2; }, soft = t => { t = clamp(t); return t*t*(3-2*t); }, out = t => 1-Math.pow(1-clamp(t), 3), px = (x, y) => `translate(${Math.round(x)}px,${Math.round(y)}px)`;
 // K: CSS px in one pixel of the drawing. sc: the tree's scale, wide: how much wider than high it is drawn
-let UP /* how far up its stem the koala goes, of 80 */, hangs, K, W, H, sc, wide, rx, ry, small, col, sheet, spots, over, now = 0, last = 0, drawn = 0, paused = false, asked = Infinity, state = 'work', wipe = 0, focus, hover, led = false, rested = false, again = false, it, round, seat, waved, turn = {p:0, q:0, y:0};
+let UP /* how far up its stem the koala goes, of 80 */, hangs, K, W, H, sc, wide, rx, ry, small, col, sheet, spots, over, leaves, now = 0, last = 0, drawn = 0, paused = false, asked = Infinity, state = 'work', wipe = 0, focus, hover, led = false, rested = false, again = false, it, round, seat, waved, turn = {p:0, q:0, y:0};
 const X = x => (rx+x*sc*wide)/K, Y = y => (ry-y*sc)/K;
 
 // The sentence is the one in mallee's screen further down. A stem starts when its part is written
@@ -31,7 +31,8 @@ const task = stage.appendChild(Object.assign(document.createElement('p'), {id:'t
 const extra = (tag, cls) => { const e = document.createElement(tag); e.className = cls; stage.insertBefore(e, ask); return e; };
 S.forEach((s, n) => Object.assign(s, {n, row:$$('.side .row')[n], tag:list.children[n], sign:list.children[n].querySelector('.st'), who:list.children[n].querySelector('.who'), name:list.children[n].querySelector('b').textContent, agent:list.children[n].querySelector('.who').textContent, un:0, open:0, wrote:0, roll:0, state:'work', doneAt:Infinity, beat:0, rest:0, writes:false, r:rnd(900+n)})); S.forEach((s, n) => Grow.ready(s, n));
 function size() { words.style.transform = ''; W = document.documentElement.clientWidth; H = innerHeight; small = W <= 980; UP = small ? 45 : 52; K = W >= 1700 ? 3 : W > 600 ? 2 : Math.max(1, Math.round(1.35*devicePixelRatio))/devicePixelRatio;
-  cv.width = Math.ceil(W/K); cv.height = Math.ceil(H/K); cv.style.width = cv.width*K+'px'; cv.style.height = cv.height*K+'px'; sheet = Grow.sheet(cv); over = first.offsetHeight-H; pause.style.position = small && over > 0 ? 'absolute' : '';
+  cv.width = Math.ceil(W/K); over = Math.max(0, first.offsetHeight-H); cv.height = Math.ceil((H+over)/K); cv.style.width = cv.width*K+'px'; cv.style.height = cv.height*K+'px'; sheet = Grow.sheet(cv); { const s = $('#turn'), pin = $('.pin'); leaves = s.offsetTop+s.offsetHeight-pin.offsetHeight; }   /* where mallee's screen scrolls on: from the layout, as 100vh is more than innerHeight under a phone's toolbar */
+  pause.style.position = small && over > 0 ? 'absolute' : '';
   ry = small ? parseFloat(getComputedStyle(words.parentElement).paddingTop)-284 : words.offsetTop-32; sc = (ry-(small ? 52 : 66))/812; wide = Math.min(1.75, Grow.fit(S, (W-(small ? 16 : 48))/K)*K/sc);   /* the whole crown stands inside the page */ rx = W/2;
   const f = small ? W/390*62/K : Math.min(208*sc/.766, W*(W > 1240 ? .145 : .12))/K, w = Math.round(f), h = Math.round(f*(small ? .72 : .64)), pad = small ? 4 : 5, away = small ? [-30, -20, -1, 18, 30] : W > 1240 ? [-14, -6, -4, 46, 66] : [-14, -6, -4, 56, 56];
   for (const s of S) { const e = s.line[80], tx = Math.round(X(e[0])), ty = Math.round(Y(e[1])), x = Math.round(tx-w/2+away[s.n]*(small ? W/390 : 1)/K); s.tip = [tx, ty]; s.win = [x, ty-h, w, h]; s.pad = pad; s.ink = writing(s.n, w-2*pad, h-2*pad); s.sum = s.ink.reduce((a, b) => a+b[2]+1, 0); s.from = undefined;
@@ -85,7 +86,8 @@ const thick = (l, j) => l[2]*(j < 9 ? 1.45-j*.05 : 1), leafLong = len => Math.ma
 const between = (p, v) => { const j = Math.min(p.length-2, Math.floor(v)), a = p[j], b = p[j+1]; return [lerp(a[0], b[0], v-j), lerp(a[1], b[1], v-j)]; };
 // ---- the turn. p: the tree lies down into large rows. q: mallee's screen opens round them and draws back
 // A stem ends as a line at the height of its row's name, joined to the root by the row's own pipe
-function parts() { const {p, q} = turn, far = soft(q/.52); return {lie:ease((p-.05)/.82), row:ease((p-.16)/.78), root:ease(p/.74), twig:1-ease(p/.46), z:lerp(spots.Z, 1, far), y:lerp(H/2-spots.mid*spots.Z, spots.y, far), gap:soft((p-.46)/.28), shown:soft((q-.28)/.07)}; }
+// y: on the drawing, which stands `over` higher than mallee's screen once a first page taller than the phone has gone
+function parts() { const {p, q} = turn, far = soft(q/.52); return {lie:ease((p-.05)/.82), row:ease((p-.16)/.78), root:ease(p/.74), twig:1-ease(p/.46), z:lerp(spots.Z, 1, far), y:over+lerp(H/2-spots.mid*spots.Z, spots.y, far), gap:soft((p-.58)/.11), shown:soft((q-.28)/.07)}; }
 function lies(i, x, y, u, P) { const R = spots.rows[i], a = P.lie*Math.PI/2, c = Math.cos(a), s = Math.sin(a), hx = x*sc*lerp(wide, 1, P.root), hy = -y*sc, x0 = spots.x+spots.pipe*P.z, y0 = P.y+spots.root*P.z, down = (R.m-spots.root)*P.z, d = u*(down+(W-(small ? 20 : 72)-x0));
   return [lerp(lerp(rx, x0, P.root)+hx*c-hy*s, x0+Math.max(0, d-down), P.row), lerp(lerp(ry, y0, P.root)+hx*s+hy*c, y0+Math.min(d, down), P.row)]; }
 function bend() { const g = sheet, {p, q} = turn, P = parts(), f = sc/K, a = P.lie*Math.PI/2, c = Math.cos(a), sn = Math.sin(a), ink = col.ink; if (P.shown === 1) return; g.clear();
@@ -106,12 +108,12 @@ function bend() { const g = sheet, {p, q} = turn, P = parts(), f = sc/K, a = P.l
 const few = () => small && S.some(s => s.un > .02), placeOf = s => { if (!few()) return s.place; const top = S.reduce((a, b) => b.un > a.un ? b : a).n, i = s.n-(s.n > top); return [S[0].place[0]+(i%2)*Math.min(200, (W-48)/2), ry+212+(i >> 1)*28]; };
 const seen = s => { const open = S.filter(s => s.un > .02), [x, y] = s.place, f = spots.fs/13; if (small ? open.includes(s) && s === open.reduce((a, b) => b.un > a.un ? b : a) || !task.hidden : open.some(o => o === s || x+150*f > o.big[0]*K && x-20 < (o.big[0]+o.big[2])*K && y+48*f > o.big[1]*K && y < (o.big[1]+o.big[3])*K+(o.n ? 0 : 30))) return 0; return clamp(s.open*2); };
 function scrolled() { let y = scrollY; if (calm) y = y > H/2 ? Math.max(y, over+2.2*H) : 0; turn = {p:clamp((y-over)/H), q:clamp((y-over-H)/H), y}; const {p, q} = turn, P = parts(), T = spots, lift = px(0, -Math.min(y, over));
-  S.forEach((s, i) => { const R = T.rows[i], [x, y, k] = p < .5 ? [...placeOf(s), 1] : [T.x+(R.sx-.18*R.size)*P.z, P.y+R.sy*P.z, R.size*P.z/T.fs]; s.tag.style.transform = `translate(${x}px,${y}px) scale(${k})`; s.shown = hangs = undefined; if (p) s.tag.style.translate = ''; s.tag.style.opacity = p < .5 ? clamp(1-p*9)*seen(s) : soft((p-.72)/.16); s.tag.lastElementChild.style.display = p < .5 ? '' : 'none'; });
+  S.forEach((s, i) => { const R = T.rows[i], [x, y, k] = p < .5 ? [...placeOf(s), 1] : [T.x+(R.sx-.18*R.size)*P.z, P.y+R.sy*P.z, R.size*P.z/T.fs]; s.tag.style.transform = `translate(${x}px,${y}px) scale(${k})`; s.shown = hangs = undefined; if (p) s.tag.style.translate = ''; s.tag.style.opacity = p < .5 ? clamp(1-p*9)*seen(s) : soft((p-.65)/.12); s.tag.lastElementChild.style.display = p < .5 ? '' : 'none'; });
   // the lines go, the frame comes, the names stay; each name is there once, first the diagram's, then mallee's own
   const swapped = P.shown === 1; list.style.visibility = swapped ? 'hidden' : ''; list.style.setProperty('--lit', 100*soft((P.shown-.42)/.1)+'%'); app.classList.toggle('early', !swapped); stage.style.zIndex = q > 0 ? 4 : ''; cv.style.opacity = 1-soft((q-.14)/.16); cv.style.visibility = swapped ? 'hidden' : '';
   cv.style.transform = stage.style.transform = lift; cv.style.zIndex = p > 0 ? 4 : '';
   words.style.transform = px(0, Math.max(0, y-over)); words.style.opacity = shop.style.opacity = clamp(1-p*7); words.style.visibility = p > .15 ? 'hidden' : ''; ask.style.opacity = p ? clamp(1-p*9) : ''; ask.style.display = p > .11 ? 'none' : '';
-  app.style.transform = q < 1 ? `translate(0,${P.y-T.y}px) scale(${P.z})` : 'none'; app.style.visibility = P.shown ? '' : 'hidden'; app.style.opacity = P.shown; app.style.clipPath = q < 1 ? `inset(${(edgeOf(P)-P.y)/P.z}px 0 0 0)` : '';
+  app.style.transform = q < 1 ? `translate(0,${P.y-over-T.y}px) scale(${P.z})` : 'none'; app.style.visibility = P.shown ? '' : 'hidden'; app.style.opacity = P.shown; app.style.clipPath = q < 1 ? `inset(${(edgeOf(P)-P.y)/P.z}px 0 0 0)` : '';
   pause.classList.toggle('up', q === 1); pause.style.visibility = q > 0 && (small || q < 1) || p > 0 && small && over > 0 ? 'hidden' : ''; stage.classList.toggle('off', p > 0); if (p && focus !== undefined) focus = undefined; ride(P); draw(); }
 
 // ---- the koala: round.js knows how it goes, this page only says where
@@ -191,7 +193,7 @@ S.forEach(s => { s.panel = extra('div', 'look'); s.button = extra('button', 'win
 // it may come late, when the still tree already stands
 $('.still')?.closest('picture').remove(); document.documentElement.classList.add('js'); document.body.dataset.s = calm ? 'ask' : 'work';
 colours(); size();
-it = new Koala({k:K, fps:10, place:() => ({x:X(0), y:Y(18)}), route:() => [], screen:(x, y) => [x*K, y*K-Math.min(turn.y, over)-Math.max(0, turn.y-over-2.3*H)]}); it.el.style.zIndex = 5; document.body.append(it.el);
+it = new Koala({k:K, fps:10, place:() => ({x:X(0), y:Y(18)}), route:() => [], screen:(x, y) => [x*K, y*K-Math.min(turn.y, over)-Math.max(0, turn.y-leaves)]}); it.el.style.zIndex = 5; document.body.append(it.el);
 round = Round({it, line:wood, root:() => ({x:X(0), y:Y(18)}), thick:thickOf, face:sideOf});
 if (calm) { now = 100; for (const s of S) { s.open = 1; if (s.n) finish(s); else s.wrote = STOP; } asks(); S[0].un = 1; settle(); }
 else { round.sleep(); requestAnimationFrame(t => { last = t; frame(t); }); }
