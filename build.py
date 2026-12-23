@@ -33,6 +33,9 @@ SHORT = {"v0.4.4": "Safer clicks and Enter, and a clearer question card",
          "v0.4.0": "The desktop app comes to the Mac and gets the Inbox, notes, designs, machines and factory runs",
          "v0.2.0": "Named agents, every machine in one sidebar, designs, notes, and reviews in reading order"}
 
+# the day a release came out, where that is not the day of its last commit
+DAY = {"v0.4.5": "2026-12-23"}
+
 def git(*args): return subprocess.run(["git", "-C", str(MALLEE), *args], check=True, capture_output=True).stdout
 
 def number(tag): return tuple(int(n) for n in tag[1:].split("."))
@@ -121,7 +124,7 @@ def releases(docs):
         first, _, more = intro.partition(". ")
         first = first.rstrip(".")
         if intro.startswith("**"): first, more = SHORT[tag], intro      # opens with a call in bold: that is no heading
-        day = datetime.date.fromisoformat(git("log", "-1", "--format=%cs", tag).decode().strip())
+        day = datetime.date.fromisoformat(DAY.get(tag) or git("log", "-1", "--format=%cs", tag).decode().strip())
         when = f"{day:%b} {day.day}, {day.year}"
         dest = LOG / tag / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
