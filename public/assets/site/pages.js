@@ -79,6 +79,6 @@ if (stump) {
       for (let i = 0; i <= 60; i++) { const u = i/60; Tree.dot(g, (x+(v+lean*u)*s)/K, (y-(foot+len*u)*s)/K, Tree.lerp(15, 12, u)*s/K); }
       for (const [r, c] of [[7, '--ink'], [5, '--ground']]) { g.fillStyle = colour(c); const a = r*s/K, b = a*.45; for (let e = -Math.floor(b); e <= b; e++) { const w = Math.round(a*Math.sqrt(1-e*e/(b*b || 1))); g.fillRect(Math.round(X/K)-w, Math.round(Y/K-3*s/K)+e, 2*w, 1); } } g.fillStyle = colour('--ink'); }
     const p = {x:Math.round(x/K), y:Math.round((y-h(0)*.7*s)/K+1), face:1};
-    if (!it) { it = new Koala({k:K, at:'root', place:() => p, route:() => [], screen:(a, b) => [a*cell(), b*cell()-scrollY]}); it.el.style.zIndex = 4; document.body.append(it.el); it.do('sleep'); } else { it.k = K; it.pos = {...it.pos, x:p.x, y:p.y}; it.paint(); } };
+    if (!it) { it = new Koala({k:K, at:'root', place:() => p, route:() => [], screen:(a, b) => [a*cell(), b*cell()-scrollY]}); it.el.style.zIndex = 4; document.body.append(it.el); it.do('sleep', {curled:true}); } else { it.k = K; it.pos = {...it.pos, x:p.x, y:p.y}; it.paint(); } };
   draw(); addEventListener('resize', draw); addEventListener('scroll', () => it.paint(), {passive:true}); matchMedia('(prefers-color-scheme:dark)').addEventListener('change', draw);
 }
