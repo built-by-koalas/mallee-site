@@ -16,7 +16,7 @@ python3 -m http.server -d public  # look at it on http://localhost:8000
 
 `python3 build.py ../mallee [tag]` builds without new screenshots. It stops if a docs page is missing from the menu or a link inside the site leads nowhere. A plan on the timeline with `data-release` leaves it when that release is out.
 
-After a change to the home page, `python3 check_phone.py` plays it as an iPhone lays it out, with Safari's bars.
+After a change to the home page, `python3 check_phone.py` plays it as an iPhone lays it out, with Safari's bars, and plays the game with quick double taps: nothing may move. Safari's own zoom at two quick taps shows only on an iPhone or in Apple's simulator.
 
 The tree is a game too (`game.js`, fetched once the page stands). `node check_game.mjs` plays its rules without a browser.
 

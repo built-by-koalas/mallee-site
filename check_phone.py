@@ -2,9 +2,12 @@
 screen may still change its height while the page loads. A plain test browser has neither. In mallee's screen the koala must sit on its
 upper edge as long as the light band above it is seen, and the question must not be cut.
 
-  python3 check_phone.py [folder, default public]      (needs: pip install playwright, playwright install webkit)
+Then the game with quick double taps: from Play through the last leap to Again, tree, title, command and button stand on the same pixel in every
+frame, also when a finger slips; beside the tree a finger still scrolls. In WebKit and Chromium.
+
+  python3 check_phone.py [folder, default public] [webkit or chromium, default both]      (needs: pip install playwright, playwright install webkit chromium)
 """
-import functools, http.server, re, sys, threading
+import functools, http.server, re, sys, threading, time
 from playwright.sync_api import sync_playwright
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "public"
@@ -41,8 +44,59 @@ def play(web, address, w, h, vh, late):
     page.close(); print(f"{w}x{h}, 100vh {vh}, {late} lower at first: {len(opened)} places,", "good" if not bad else f"{len(bad)} faults"); print(*("  " + b for b in bad[:4]), sep="\n", end="\n" if bad else "")
     return bad
 
+# every frame: where the four stand, and whether the page was zoomed
+WATCH = """() => { const at = q => { const r = document.querySelector(q).getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(v => Math.round(v*100)/100).join(' '); }, was = {}; window.moved = []; window.frames = 0;
+  let from; addEventListener('touchstart', e => { from = e.touches[0].clientY; }, {passive:true}); addEventListener('touchend', e => { if (!e.defaultPrevented && Math.abs(e.changedTouches[0].clientY-from) < 10) moved.push('a tap is left to Safari, which zooms at the second one'); });
+  (function look() { frames++; for (const [n, v] of [...['#tree', 'h1', '.install', '#play'].map(q => [q, at(q)]), ['zoom', String(visualViewport.scale)]]) { if (was[n] !== undefined && was[n] !== v) moved.push(`${n} from ${was[n]} to ${v}`); was[n] = v; } requestAnimationFrame(look); })(); }"""
+SIZES = [(390, 844), (393, 852), (430, 932), (360, 640)]
+
+def drag(page, x, y, dy):
+    cdp = page.context.new_cdp_session(page); point = lambda y: [{"x": x, "y": y}]
+    cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": point(y)})
+    for i in range(1, 7): cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": point(y + dy * i / 6)}); page.wait_for_timeout(16)
+    cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []}); page.wait_for_timeout(150); return page.evaluate("scrollY")
+
+def stands(web, address, name):
+    """All sizes side by side in one browser: a game each, tapped twice at once, now left, now right, until it is over, and once more."""
+    pages, bad = [], []
+    for w, h in SIZES:
+        page = web.new_context(viewport={"width": w, "height": h}, has_touch=True, **({"is_mobile": True} if name == "chromium" else {})).new_page()
+        page.on("pageerror", lambda e: bad.append(f"error: {e}")); page.goto(address); pages.append(page)
+    for page in pages: page.wait_for_function("window.hero?.state === 'ask' && hero.S[0].un === 1", timeout=40000); page.evaluate(WATCH); page.locator("#play").tap()
+    for page in pages: page.wait_for_function("hero.game")
+    end, turn = time.time() + 60, -1
+    while time.time() < end:
+        turn += 1
+        left = [q for q in pages if q.evaluate("hero.game && !hero.game.score().over")]
+        if not left: break
+        for q in left:
+            size = q.viewport_size; x, y = size["width"] * (.12 if turn % 2 else .88), size["height"] * .3
+            if turn == 4: q.evaluate("scrollTo(0, 30)")          # a finger that slips
+            if turn == 6: q.evaluate("scrollTo(0, 0)")
+            if turn == 8 and name == "chromium" and drag(q, x, y, -60): bad.append(f"{size['width']}: a swipe on the tree scrolls the page away")
+            for _ in range(2): q.touchscreen.tap(x, y)
+        left[0].wait_for_timeout(120)
+    for q in pages:
+        size = f"{q.viewport_size['width']}x{q.viewport_size['height']}"; q.wait_for_timeout(900)
+        again = q.locator("#play, #score button").filter(has_text="Again")
+        if not q.evaluate("hero.game"): bad.append(f"{size}: the game was gone before its end")
+        elif not q.evaluate("hero.game.score().over"): bad.append(f"{size}: the game stood still")
+        else:
+            again.tap(); q.wait_for_timeout(300)
+            if q.evaluate("hero.game.score().over"): bad.append(f"{size}: Again doesn't begin")
+        moved, frames = q.evaluate("[moved, frames]")
+        if frames < 60: bad.append(f"{size}: only {frames} frames seen")
+        bad += [f"{size}: {len(moved)} moves, {m}" for m in moved[:2]]
+        if name == "chromium" and not drag(q, 60, q.evaluate("document.querySelector('h1').getBoundingClientRect().y + 20"), -60): bad.append(f"{size}: a swipe beside the tree doesn't scroll")
+        q.context.close()
+    print(f"{name}, a game with double taps:", "good" if not bad else f"{len(bad)} faults", *("\n  " + b for b in bad)); return bad
+
 server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=ROOT))
 threading.Thread(target=server.serve_forever, daemon=True).start()
+faults, asked = [], sys.argv[2:] or ["webkit", "chromium"]
 with sync_playwright() as p:
-    web = p.webkit.launch(); faults = [play(web, f"http://127.0.0.1:{server.server_port}/", *phone) for phone in PHONES]; web.close()
+    for name in asked:
+        web = getattr(p, name).launch(); address = f"http://127.0.0.1:{server.server_port}/"
+        if name == "webkit": faults += [play(web, address, *phone) for phone in PHONES]
+        faults.append(stands(web, address, name)); web.close()
 sys.exit(any(faults))
