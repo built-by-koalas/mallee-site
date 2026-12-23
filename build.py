@@ -200,6 +200,9 @@ def main():
     print(f"mallee {TAG}")
 
 def build(docs):
+    # notes/<tag>/ keeps the docs pages of a release that were corrected after its tag; the next release has its own
+    own = pathlib.Path("notes") / TAG
+    if own.is_dir(): shutil.copytree(own, docs, dirs_exist_ok=True)
     left = {f.stem for f in docs.glob("*.md")} ^ {slug for slug, _ in PAGES}
     assert not left, f"the menu (NAV) and {TAG}'s docs differ: {left}"
     shutil.rmtree(OUT, ignore_errors=True)
