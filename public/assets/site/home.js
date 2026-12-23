@@ -6,7 +6,7 @@ const {shape, bez, dot, leaf, lerp, root, rnd} = Tree, S = shape(), $ = s => doc
 const cv = $('#tree'), app = $('#app'), ask = $('#ask'), choices = [...ask.querySelectorAll('button')], shop = $('#shop'), pause = $('#pause'), words = $('.words'), list = $('#names'), stage = $('#stage'), first = $('#first');
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = t => { t = clamp(t); return t < .5 ? 4*t*t*t : 1-Math.pow(-2*t+2, 3)/2; }, soft = t => { t = clamp(t); return t*t*(3-2*t); }, out = t => 1-Math.pow(1-clamp(t), 3), px = (x, y) => `translate(${Math.round(x)}px,${Math.round(y)}px)`;
 // K: CSS px in one pixel of the drawing. sc: the tree's scale, wide: how much wider than high it is drawn
-let UP /* how far up its stem the koala goes, of 80 */, hangs, K, W, H, sc, wide, rx, ry, small, col, sheet, spots, over, leaves, now = 0, last = 0, drawn = 0, paused = false, asked = Infinity, state = 'work', wipe = 0, focus, hover, led = false, rested = false, again = false, it, round, seat, waved, turn = {p:0, q:0, y:0};
+let UP /* how far up its stem the koala goes, of 80 */, hangs, K, W, H, sc, wide, rx, ry, small, col, sheet, spots, over, leaves, game, now = 0, last = 0, drawn = 0, paused = false, asked = Infinity, state = 'work', wipe = 0, focus, hover, led = false, rested = false, again = false, it, round, seat, waved, turn = {p:0, q:0, y:0};
 const X = x => (rx+x*sc*wide)/K, Y = y => (ry-y*sc)/K;
 
 // The sentence is the one in mallee's screen further down. A stem starts when its part is written
@@ -57,30 +57,31 @@ function colours() { const c = getComputedStyle(document.documentElement); col =
 // ---- drawing
 const age = s => s.state === 'done' && now > s.doneAt ? (now-s.doneAt)/LEAF : 0, g = {set fillStyle(c) { sheet.fillStyle = c; }, fillRect(x, y, w, h) { sheet.fillRect(x, y, w, h); }, clear() { sheet.clear(); }, put() { sheet.put(); }};
 // a window hangs with its stem
-const sink = s => { const [x, y] = s.line[80], [a, b] = Grow.bent(s, x, y); return [Math.round(X(a)-X(x)), Math.round(Y(b)-Y(y))]; }, hung = (s, [x, y, w, h]) => { const [a, b] = sink(s), r = [x+a, y+b, w, h]; r.tip = s.tip[0]+a; return r; };
+const sink = s => { const [x, y] = s.line[80], [a, b] = Grow.bent(s, x, y); return [Math.round(X(a)-X(x))+(s.shake || 0), Math.round(Y(b)-Y(y))]; }, hung = (s, [x, y, w, h]) => { const [a, b] = sink(s), r = [x+a, y+b, w, h]; r.tip = s.tip[0]+a; return r; };
 // the window's frame is a shoot too: it leaves the stem's tip both ways and closes at the top, and goes back the same way
 function frameOf([x, y, w, h], tip, u, c) { if (u <= 0) return; g.fillStyle = c; const b = y+h, side = (dir, wide) => { let left = Math.round(u*(wide+h+w/2+1)); const take = n => { const t = Math.min(left, n); left -= t; return t; }; let n = take(wide); g.fillRect(dir > 0 ? tip : tip-n, b, n+1, 1); if (!left) return; const ex = tip+dir*wide; n = take(h); g.fillRect(ex, b-n, 1, n); if (!left) return; n = take(Math.ceil(w/2)+1+Math.abs(tip-x-w/2)); g.fillRect(dir > 0 ? Math.max(x+Math.round(w/2), ex-n) : ex, y, dir > 0 ? Math.min(n, ex-x-Math.round(w/2))+1 : Math.min(n, Math.round(w/2)), 1); };
   side(-1, tip-x); side(1, x+w-tip); }
 const rowsOf = s => { let n = s.wrote*s.sum; const o = []; for (const b of s.ink) { const l = Math.min(b[2], Math.floor(n)); if (n <= 0) break; if (l > 0) o.push([b[0], b[1], l, b[3], b[4]]); n -= b[2]+1; } return o; };
 // an open window with the keyboard on it has a double frame
 const ring = (s, [x, y, w, h], u, tip, c) => { if (s.button.matches(':focus-visible')) frameOf([x+1, y+1, w-2, h-2], tip, u, c); };
-function windowOf(s) { const back = small && s.un > 0 && age(s) > 0, fold = turn.p > 0 ? clamp(1-turn.p*9) : 1, a = back ? 0 : age(s), big = small ? 0 : ease(s.un), R = big ? hung(s, s.win.map((v, i) => Math.round(lerp(v, s.big[i], big)))) : hung(s, s.win), tip = R.tip, red = !s.n && wipe > .02, c = red ? col.ask : col.ink, [x, y, w, h] = R, P = s.pad;
+function windowOf(s) { const back = small && s.un > 0 && age(s) > 0, fold = turn.p > 0 ? clamp(1-turn.p*9) : 1, a = back ? 0 : age(s), big = small ? 0 : ease(s.un), R = big ? hung(s, s.win.map((v, i) => Math.round(lerp(v, s.big[i], big)))) : hung(s, s.win), tip = R.tip, red = game ? s.left !== undefined : !s.n && wipe > .02, c = red ? col.ask : col.ink, [x, y, w, h] = R, P = s.pad;
   if (a >= .42 || a && big) { if (big) { g.fillStyle = col.ground; if (big > .5) g.fillRect(...R); frameOf(R, tip, big*fold, c); ring(s, R, big, tip, c); } return; } if (s.open <= 0) return; if (!a && s.open >= 1 && (!back || s.un > .5)) { g.fillStyle = col.ground; g.fillRect(x, y, w, h); }
-  frameOf(R, tip, a ? 1-ease((a-.08)/.3) : (back ? s.un : out(s.open))*fold, c); if (s.open < 1 || back && s.un < 1 || fold < 1) return;
+  frameOf(R, tip, a ? 1-ease((a-.08)/.3) : (back ? s.un : out(s.open))*fold*(s.left ?? 1), c); if (s.open < 1 || back && s.un < 1 || fold < 1) return;
   if (!big && (hover === s.n || small && focus === s.n)) frameOf([x+1, y+1, w-2, h-2], tip, a ? 0 : 1, c);
   if (big) ring(s, R, big, tip, c); if (big === 1 && s.panel.dataset.in) return;                                                                                        // the question stands here, in real letters
   const bars = rowsOf(s), end = bars.at(-1), low = end ? end[1]+end[3] : 0, room = h-2*P, want = Math.max(0, low-room); s.roll = want;
   if (s.n === 4 && !a) { g.fillStyle = col.quiet; for (const b of s.ink) g.fillRect(x+P+b[0]+1, y+P+b[1]+1, 1, 1); }
   for (const b of bars) { const t = b[1]-want; if (t < 0 || a && a > lift(b[1]-want, room)) continue; g.fillStyle = red ? col.ask : col[b[4]]; g.fillRect(x+P+b[0], y+P+t, b[2], b[3]); }
   if (!a && end && s.n !== 4 && s.n !== 2) { g.fillStyle = c; if (s.state === 'work' || now%1 < .5) g.fillRect(x+P+Math.min(end[0]+end[2]+1, w-2*P-2), y+P+end[1]-want-1, 2, 4); }
+  if (game) return game.sign(g, s, x, y, w, h, col);
   if (!s.n && state === 'ask' && wipe === 1 && !big) { g.fillStyle = col.ground; g.fillRect(x+1, y+1, w-1, h-1); const cx = x+(w >> 1), cy = y+(h >> 1); g.fillStyle = col.ask; for (let d = -5; d <= 5; d++) g.fillRect(cx-5+Math.abs(d), cy+d, 11-2*Math.abs(d), 1); } }
 // a line leaves the window, the upper ones first
 const lift = (y, room) => .1+.24*clamp(y/room);
 function sources(s) { const [x, y, w, h] = hung(s, s.win), P = s.pad, room = h-2*P, bars = rowsOf(s).map(b => [b[0], b[1]-s.roll, b[2], b[3], b[4]]).filter(b => b[1] >= 0), r = rnd(40+s.n), all = bars.reduce((n, b) => n+b[2], 0);
   s.from = s.leaves.map(() => { let n = r()*all, b = bars[0] || [0, 0, 1, 1, 'ink']; for (const q of bars) { if (n < q[2]) { b = q; break; } n -= q[2]; } return [x+P+b[0]+n%b[2], y+P+b[1], lift(b[1], room)+r()*.12, r()*2-1, col[b[4]]]; }); }
-function draw() { if (turn.p > 0) return bend(); const top = Math.max(0, Y(830)), high = Y(0)+4-top, h = Math.round(high*wipe), y = state === 'ask' ? top : top+high-h; S[0].red = h > 0 ? [Math.round(y), Math.round(y+h)] : undefined; g.clear();
+function draw() { if (turn.p > 0) return bend(); const top = Math.max(0, Y(830)), high = Y(0)+4-top, h = Math.round(high*wipe), y = state === 'ask' ? top : top+high-h; S[0].red = h > 0 ? [Math.round(y), Math.round(y+h)] : undefined; if (game) for (const s of S) s.red = s.left === undefined ? undefined : [0, sheet.H]; g.clear();
   const view = {x:X(0), y:Y(0), sx:sc*wide/K, sy:sc/K, now, ink:col.ink, green:col.leaf, ask:col.ask, wind:calm ? 0 : 1}; for (const part of ['leaves', 'wood']) for (const n of [4, 1, 3, 2, 0]) Grow.paint(sheet, S[n], view, part);
-  g.fillStyle = col.ink; root(g, X(0), Y(0), sc/K); for (const s of [...S].sort((a, b) => a.un-b.un)) windowOf(s); g.put(); }
+  g.fillStyle = col.ink; root(g, X(0), Y(0), sc/K); for (const s of [...S].sort((a, b) => a.un-b.un)) windowOf(s); if (game) game.over(g, col); g.put(); }
 
 const thick = (l, j) => l[2]*(j < 9 ? 1.45-j*.05 : 1), leafLong = len => Math.max(4, len*sc/K*1.25);
 const between = (p, v) => { const j = Math.min(p.length-2, Math.floor(v)), a = p[j], b = p[j+1]; return [lerp(a[0], b[0], v-j), lerp(a[1], b[1], v-j)]; };
@@ -107,19 +108,19 @@ function bend() { const g = sheet, {p, q} = turn, P = parts(), f = sc/K, a = P.l
 // on a phone the open question or window takes the names' place: the other four stand below it, two and two
 const few = () => small && S.some(s => s.un > .02), placeOf = s => { if (!few()) return s.place; const top = S.reduce((a, b) => b.un > a.un ? b : a).n, i = s.n-(s.n > top); return [S[0].place[0]+(i%2)*Math.min(200, (W-48)/2), ry+212+(i >> 1)*28]; };
 const seen = s => { const open = S.filter(s => s.un > .02), [x, y] = s.place, f = spots.fs/13; if (small ? open.includes(s) && s === open.reduce((a, b) => b.un > a.un ? b : a) || !task.hidden : open.some(o => o === s || x+150*f > o.big[0]*K && x-20 < (o.big[0]+o.big[2])*K && y+48*f > o.big[1]*K && y < (o.big[1]+o.big[3])*K+(o.n ? 0 : 30))) return 0; return clamp(s.open*2); };
-function scrolled() { let y = scrollY; if (calm) y = y > H/2 ? Math.max(y, over+2.2*H) : 0; turn = {p:clamp((y-over)/H), q:clamp((y-over-H)/H), y}; const {p, q} = turn, P = parts(), T = spots, lift = px(0, -Math.min(y, over));
-  S.forEach((s, i) => { const R = T.rows[i], [x, y, k] = p < .5 ? [...placeOf(s), 1] : [T.x+(R.sx-.18*R.size)*P.z, P.y+R.sy*P.z, R.size*P.z/T.fs]; s.tag.style.transform = `translate(${x}px,${y}px) scale(${k})`; s.shown = hangs = undefined; if (p) s.tag.style.translate = ''; s.tag.style.opacity = p < .5 ? clamp(1-p*9)*seen(s) : soft((p-.65)/.12); s.tag.lastElementChild.style.display = p < .5 ? '' : 'none'; });
+function scrolled() { let y = scrollY; if (game && y > over+H*.3) stop(); if (calm) y = y > H/2 ? Math.max(y, over+2.2*H) : 0; turn = {p:clamp((y-over)/H), q:clamp((y-over-H)/H), y}; const {p, q} = turn, P = parts(), T = spots, lift = px(0, -Math.min(y, over));
+  S.forEach((s, i) => { const R = T.rows[i], [x, y, k] = p < .5 ? [...placeOf(s), 1] : [T.x+(R.sx-.18*R.size)*P.z, P.y+R.sy*P.z, R.size*P.z/T.fs]; s.tag.style.transform = `translate(${x}px,${y}px) scale(${k})`; s.shown = s.hung = hangs = undefined; if (p) s.tag.style.translate = ''; s.tag.style.opacity = p < .5 ? clamp(1-p*9)*seen(s) : soft((p-.65)/.12); s.tag.lastElementChild.style.display = p < .5 ? '' : 'none'; });
   // the lines go, the frame comes, the names stay; each name is there once, first the diagram's, then mallee's own
   const swapped = P.shown === 1; list.style.visibility = swapped ? 'hidden' : ''; list.style.setProperty('--lit', 100*soft((P.shown-.42)/.1)+'%'); app.classList.toggle('early', !swapped); stage.style.zIndex = q > 0 ? 4 : ''; cv.style.opacity = 1-soft((q-.14)/.16); cv.style.visibility = swapped ? 'hidden' : '';
   cv.style.transform = stage.style.transform = lift; cv.style.zIndex = p > 0 ? 4 : '';
   words.style.transform = px(0, Math.max(0, y-over)); words.style.opacity = shop.style.opacity = clamp(1-p*7); words.style.visibility = p > .15 ? 'hidden' : ''; ask.style.opacity = p ? clamp(1-p*9) : ''; ask.style.display = p > .11 ? 'none' : '';
   app.style.transform = q < 1 ? `translate(0,${P.y-over-T.y}px) scale(${P.z})` : 'none'; app.style.visibility = P.shown ? '' : 'hidden'; app.style.opacity = P.shown; app.style.clipPath = q < 1 ? `inset(${(edgeOf(P)-P.y)/P.z}px 0 0 0)` : '';
-  pause.classList.toggle('up', q === 1); pause.style.visibility = q > 0 && (small || q < 1) || p > 0 && small && over > 0 ? 'hidden' : ''; stage.classList.toggle('off', p > 0); if (p && focus !== undefined) focus = undefined; ride(P); draw(); }
+  pause.classList.toggle('up', q === 1); pause.style.visibility = q > 0 && (small || q < 1) || p > 0 && small && over > 0 ? 'hidden' : ''; stage.classList.toggle('off', p > 0); if (p && focus !== undefined) focus = undefined; ride(P); if (paused && !p) tags(); draw(); }
 
 // ---- the koala: round.js knows how it goes, this page only says where
 const wood = n => S[n].line.map(([x, y]) => { const [a, b] = Grow.bent(S[n], x, y); return [X(a), Y(b)]; }), sideOf = n => n > 2 ? 1 : -1, thickOf = () => Math.max(2, Math.round(12*sc/K));
 // where it belongs when nothing else is said: with the question, else at the root; asleep there before the question and when all is done
-const allDone = () => S.every(s => s.state === 'done'), settle = () => { if (focus !== undefined) round.place(focus, UP); else if (state === 'ask') round.place(0, UP); else round.place(); };
+const allDone = () => S.every(s => s.state === 'done'), settle = () => { if (game) game.place(); else if (focus !== undefined) round.place(focus, UP); else if (state === 'ask') round.place(0, UP); else round.place(); };
 // mallee's upper edge comes up under the koala and carries it to the top
 const edgeOf = P => lerp(P.y+spots.top*P.z, P.y, soft((turn.q-.26)/.36));
 function ride(P) { const {p, q} = turn, T = spots; if (!p) { if (seat) { seat = undefined; settle(); } return it.paint(); }
@@ -137,12 +138,14 @@ function mark(s) { if (s.place) box(s); const t = s.state, sign = {work:'●', a
 // what a window says when one looks into it: the last steps, the one it is at, the result
 function tell(s) { const all = STEPS[s.n].filter(t => !(s.no && /rm -rf|run build/.test(t))), n = Math.min(all.length, 1+Math.floor(s.wrote*all.length)), done = s.state === 'done', o = all.slice(0, n).map((t, i) => done || i < n-1 ? t : t.replace(/^Read/, 'Reading').replace(/^Edited/, 'Editing').replace(/^Ran/, 'Running'));
   const text = [s.sign.textContent, ...o, done && (s.reply || ENDS[s.n])].join('|'); if (text === s.told) return; s.told = text; s.panel.replaceChildren(...[s.name, ...o, done ? s.reply || ENDS[s.n] : ''].filter(Boolean).map((t, i, l) => { const p = document.createElement('p'), last = i === l.length-1; if (!i) { const q = document.createElement('i'); q.textContent = s.sign.textContent; p.append(q); } p.append(t); p.className = !i ? 'h' : last ? 'now' : ''; return p; })); }
-const wants = s => !turn.p && (focus === s.n || focus === undefined && !s.n && state === 'ask');
+const wants = s => !game && !turn.p && (focus === s.n || focus === undefined && !s.n && state === 'ask');
 let set; function tags() { if (turn.p) { set = undefined; ask.classList.remove('in'); return; } const now4 = small && (few() ? S.reduce((a, b) => b.un > a.un ? b : a).n : -1)+'/'+W; if (now4 !== set) { set = now4; list.classList.toggle('few', few()); for (const s of S) s.tag.style.transform = px(...placeOf(s)); } for (const s of S) { const asksHere = !s.n && state === 'ask', o = seen(s), on = s.un >= 1 && wants(s); if (s.shown !== o) s.tag.style.opacity = s.shown = o; if (s.un > 0) tell(s); s.panel.classList.toggle('in', on && !asksHere); s.panel.dataset.in = on ? 1 : ''; s.button.setAttribute('aria-expanded', wants(s)); }
-  const [dx, dy] = sink(S[0]), at = small ? px(...S[0].place) : px((S[0].big[0]+dx)*K+34, (S[0].big[1]+dy)*K+13); if (at+dx+dy !== hangs) { hangs = at+dx+dy; ask.style.transform = at; S[0].button.style.translate = `${dx*K}px ${dy*K}px`; S[0].tag.style.translate = small ? '' : S[0].button.style.translate; } ask.classList.toggle('in', state === 'ask' && S[0].un >= 1 && wants(S[0])); }
+  const [dx, dy] = sink(S[0]), at = small ? px(...S[0].place) : px((S[0].big[0]+dx)*K+34, (S[0].big[1]+dy)*K+13); if (at+dx+dy !== hangs) { hangs = at+dx+dy; ask.style.transform = at; }
+  for (const s of S) { const [x, y] = sink(s), to = `${x*K}px ${y*K}px`, tag = small ? '' : to; if (s.hung !== to+tag) { s.hung = to+tag; s.button.style.translate = to; s.tag.style.translate = tag; } }   // a name and what can be clicked hang with their stem
+  ask.classList.toggle('in', state === 'ask' && S[0].un >= 1 && wants(S[0])); }
 
 // ---- to a branch and back. The windows only know where they want to be, so a new click turns a running move round
-function visit(n) { if (turn.p || n !== undefined && S[n].open < 1) return; led = true; focus = n; if (n !== undefined) $('#live').textContent = `${S[n].button.getAttribute('aria-label')}`;
+function visit(n) { if (game) return game.toward(n); if (turn.p || n !== undefined && S[n].open < 1) return; led = true; focus = n; if (n !== undefined) $('#live').textContent = `${S[n].button.getAttribute('aria-label')}`;
   if (calm || paused) { for (const s of S) s.un = wants(s) ? 1 : 0; settle(); tags(); draw(); return; }
   if (n !== undefined) { rested = false; round.visit(n, UP); } else if (state === 'ask') round.visit(0, UP); else if (!allDone()) round.home(); }
 
@@ -156,7 +159,7 @@ function asks() { const s = S[0]; if (s.state === 'done') { s.goal = 0; Grow.rea
 function answer(n) { const s = S[0]; if (state !== 'ask' || ask.classList.contains('sent') || !turn.p && s.un < 1) return; ask.classList.add('sent'); choices[n].classList.add('on'); s.no = n === 3; s.reply = s.no ? 'Nothing was deleted.' : ENDS[0]; s.go = now+(turn.p ? 0 : .4); if (calm) { s.waits = false; wipe = 0; finish(s); for (const o of S) o.un = wants(o) ? 1 : 0; settle(); if (turn.p) { seat = undefined; } scrolled(); tags(); draw(); } }
 // a turn of writing: half a second or so, then the next one
 function writes(s, dt) { if (!s.writes) return; s.wrote = Math.min(1, s.wrote+dt/WORK[s.n]*(s.quick || 1)); if (now > s.beat) { s.writes = false; s.rest = now; } }
-function step(dt) { now += dt; types(); let live = false;
+function step(dt) { now += dt; if (game) { if (!turn.p) { game.step(dt); round.follow(); } for (const s of S) Grow.tick(s, dt); tags(); return true; } types(); let live = false;
   for (const s of S) { if (now < BORN[s.n]) { live = true; continue; } if (Grow.tick(s, dt)) live = true; if (s.grown === 1 && s.open < 1) { s.open = clamp(s.open+dt/OPEN); live = true; }
     if (s.state === 'done') { if (s.doneAt === Infinity && focus !== s.n && !s.un && now-flew > 1.3) flies(s); if (age(s) < 1) live = true; continue; } live = true; if (s.open < 1 || s.state === 'ask') continue;
     writes(s, dt); if (!s.n && !s.quick && s.wrote >= STOP) asks(); else if (s.wrote >= 1) finish(s); }
@@ -167,7 +170,17 @@ function step(dt) { now += dt; types(); let live = false;
   if (!rested && focus === undefined && !turn.p && S.every(s => s.state === 'done' && age(s) > .8)) { rested = true; round.rest(); }
   if (!turn.p) round.follow(); tags(); return live; }
 // while only the wind moves, thirty pictures a second are enough
-function frame(t) { requestAnimationFrame(frame); const dt = Math.min(.05, (t-last)/1000); last = t; if (document.hidden || paused) return; if ((step(dt) || t-drawn > 30) && turn.q < 1) { drawn = t; draw(); } }
+function frame(t) { if (calm && !game) return; requestAnimationFrame(frame); const dt = Math.min(.05, (t-last)/1000); last = t; if (document.hidden || paused) return; if ((step(dt) || t-drawn > 30) && turn.q < 1) { drawn = t; draw(); } }
+
+// ---- the game (game.js) takes the same tree. It comes when somebody asks for it; afterwards the page stands where its story was
+let coming; const play = $('#play'), sign = (s, c) => { s.sign.textContent = c; s.sign.className = 'st'; s.who.textContent = s.agent; s.tag.classList.toggle('asks', c === '◆'); };
+const go = () => { if (paused) pause.click(); };
+async function start() { if (game) return; if (scrollY) { scrollTo({top:0, behavior:'instant'}); scrolled(); }   /* on a small phone Play lies below the tree */ await (coming ||= new Promise((ok, no) => document.head.append(Object.assign(document.createElement('script'), {src:play.dataset.src, onload:ok, onerror:() => { coming = undefined; no(); }})))); if (game || turn.p) return; go();
+  focus = undefined; task.hidden = true; wipe = 0; S.forEach(s => { s.un = 0; s.from = undefined; }); game = Game({S, it, round, calm, X, Y, win:s => hung(s, s.win), up:() => UP, low:() => ry+176-words.offsetTop, paused:() => paused || !!turn.p, tag:sign, box, go, stop}); play.textContent = 'End'; tags(); if (calm) requestAnimationFrame(t => { last = t; frame(t); }); }
+function stop() { if (!game) return; game.close(); game = undefined; play.textContent = 'Play'; now = Math.max(now, TYPED+1); rested = false;
+  for (const s of S) { s.left = s.lost = s.red = undefined; s.waits = s.writes = false; s.open = 1; s.wrote = 1; s.state = 'done'; s.doneAt = now-LEAF*2; Grow.full(s); mark(s); } if (S[0].reply === undefined) asks(); else if (state !== 'done') { finish(S[0]); S[0].doneAt = now-LEAF*2; }   /* who has answered isn't asked again */
+  if (calm || paused) { wipe = S[0].un = state === 'ask' ? 1 : 0; if (!turn.p) settle(); scrolled(); tags(); draw(); } }
+play.onclick = e => { e.stopPropagation(); if (game) stop(); else start().catch(() => { play.hidden = true; }); };
 
 // ---- hands
 choices.forEach((b, i) => { b.onclick = () => answer(i); });
@@ -182,14 +195,14 @@ $('#copy').onclick = e => navigator.clipboard.writeText($('#cmd').textContent).t
 pause.onclick = () => { paused = !paused; pause.textContent = paused ? 'Go on' : 'Pause'; pause.setAttribute('aria-pressed', paused); document.dispatchEvent(new CustomEvent('mallee:pause', {detail:{on:paused}})); };
 // a stem can be taken anywhere but near the root, where they lie together: the nearest one within 22 px
 function hit(x, y) { y += Math.min(turn.y, over); let m = [22]; for (const s of S) { if (s.open < 1) continue; const [a, b] = placeOf(s); if (x > a-20 && x < a+130 && y > b-4 && y < b+(small ? 24 : 42) && s.tag.style.opacity !== '0') return s.n; for (const l of s.line) if (l[1]*sc > (small ? 60 : 110)) { const d = Math.hypot(X(l[0])*K-x, Y(l[1])*K-y); if (d < m[0]) m = [d, s.n]; } } return m[1]; }
-addEventListener('click', e => { if (turn.p || it.el.contains(e.target) || e.target.closest('a,button,#ask,.look.in,.install,h1')) return; const n = hit(e.clientX, e.clientY); if (n !== undefined || focus !== undefined) visit(n); });
-addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; if (turn.p) { hover = undefined; document.documentElement.style.cursor = ''; return; } const b = e.target.closest?.('.win'), n = e.target.closest?.('a,#ask,.look.in') ? undefined : b ? S.findIndex(s => s.button === b) : hit(e.clientX, e.clientY); if (n === hover) return; hover = n; if (n !== undefined && !calm && S[n].open >= 1 && !S[n].g.runs.length) Grow.send(S[n], 0, 0);   /* the stem answers */ document.documentElement.style.cursor = n === undefined ? '' : 'pointer'; draw(); }, {passive:true});
+addEventListener('click', e => { if (game || turn.p || it.el.contains(e.target) || e.target.closest('a,button,#ask,.look.in,.install,h1')) return; const n = hit(e.clientX, e.clientY); if (n !== undefined || focus !== undefined) visit(n); });
+addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; if (game || turn.p) { hover = undefined; document.documentElement.style.cursor = ''; return; } const b = e.target.closest?.('.win'), n = e.target.closest?.('a,#ask,.look.in') ? undefined : b ? S.findIndex(s => s.button === b) : hit(e.clientX, e.clientY); if (n === hover) return; hover = n; if (n !== undefined && !calm && S[n].open >= 1 && !S[n].g.runs.length) Grow.send(S[n], 0, 0);   /* the stem answers */ document.documentElement.style.cursor = n === undefined ? '' : 'pointer'; draw(); }, {passive:true});
 addEventListener('keydown', e => { if (turn.p) return; const b = S.findIndex(s => s.button === document.activeElement), at = focus ?? (b < 0 ? undefined : b); if (e.key === 'Escape' && focus !== undefined) visit(); else if (/^Arrow(Left|Right)$/.test(e.key) && at !== undefined && !e.metaKey && !e.altKey) { const n = (at+(e.key === 'ArrowLeft' ? 4 : 1))%5; visit(n); S[n].button.focus({preventScroll:true}); e.preventDefault(); } });
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => { colours(); draw(); });
 addEventListener('scroll', scrolled, {passive:true});
-addEventListener('resize', () => { if (small && W === document.documentElement.clientWidth && Math.abs(H-innerHeight) < 140) return; size(); if (!turn.p) settle(); scrolled(); });
+addEventListener('resize', () => { if (small && W === document.documentElement.clientWidth && Math.abs(H-innerHeight) < 140) return; size(); if (!turn.p) settle(); scrolled(); game?.tell(); });
 
-S.forEach(s => { s.panel = extra('div', 'look'); s.button = extra('button', 'win'); s.button.type = 'button'; s.panel.id = 'look'+s.n; s.button.setAttribute('aria-describedby', s.panel.id); s.panel.innerHTML = '<p>x</p>'.repeat(7); s.button.onclick = e => { e.stopPropagation(); visit(s.n); }; mark(s); });
+S.forEach(s => { s.panel = extra('div', 'look'); s.button = extra('button', 'win'); s.button.type = 'button'; s.panel.id = 'look'+s.n; s.button.setAttribute('aria-describedby', s.panel.id); s.panel.innerHTML = '<p>x</p>'.repeat(7); s.button.onclick = e => { e.stopPropagation(); if (!game || !e.detail) visit(s.n); }; mark(s); });
 // it may come late, when the still tree already stands
 $('.still')?.closest('picture').remove(); document.documentElement.classList.add('js'); document.body.dataset.s = calm ? 'ask' : 'work';
 colours(); size();
@@ -199,5 +212,6 @@ if (calm) { now = 100; for (const s of S) { s.open = 1; if (s.n) finish(s); else
 else { round.sleep(); requestAnimationFrame(t => { last = t; frame(t); }); }
 scrolled(); tags(); document.fonts.ready.then(() => { size(); if (!turn.p) settle(); scrolled(); tags(); });
 document.documentElement.classList.add('run');
-window.hero = {draw, S, get state() { return state; }, get now() { return now; }, get koala() { return it.mode; }, tip:() => { const s = S[0], [, d] = sink(s); return [s.tip[0], s.tip[1]+d]; }};
+it.hit.addEventListener('click', e => { if (turn.p) return; e.stopImmediatePropagation(); start().catch(() => {}); }, true);
+window.hero = {draw, get game() { return game; }, S, get state() { return state; }, get now() { return now; }, get koala() { return it.mode; }, tip:() => { const s = S[0], [, d] = sink(s); return [s.tip[0], s.tip[1]+d]; }};
 })();

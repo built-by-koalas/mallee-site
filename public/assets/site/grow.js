@@ -8,6 +8,7 @@
 //                                                      in picture pixels, just as G's sources() makes them. A leaf lands only when its twig is there
 //   S.filter(Grow.busy).length < 2                     may the next step end now? So the stems take turns
 //   Grow.fit(S, room)                                  the largest view.sx at which the whole crown stands in `room` picture pixels, the root in the middle
+//   s.low = 1.8                                        how far it hangs, if not as waits says; undefined: as waits says. The stem in the middle hangs straight down
 //   s.waits = true                                     it stops: growth and leaves stand still, it hangs a little. false: it springs up and goes on where it was
 //   Grow.tick(s, dt)                                   starts the stem at the first call; true while something but the wind moves
 //   Grow.full(s, tips)                                 at once, for reduced motion and after "back"
@@ -42,7 +43,7 @@ function fit(S, room) { const far = Math.max(...S.flatMap(s => s.leaves.map(l =>
 const rhythm = (g, u) => { const w = u+.035*Math.sin(u*6.283*(1.5+g.n*.25))*(1-u)*u*4; return soft(w); };
 function tick(s, dt) { const g = s.g; let moves = false;
   // it hangs on a soft spring: down slowly, up with a little swing
-  const to = s.waits ? 1 : 0, k = s.waits ? 14 : 60, damp = s.waits ? 7 : 7.5; for (let h = dt; h > 0; h -= .008) { const e = Math.min(h, .008); g.v += (k*(to-g.sag)-damp*g.v)*e; g.sag += g.v*e; }
+  const to = s.low ?? (s.waits ? 1 : 0), k = s.waits ? 14 : 60, damp = s.waits ? 7 : 7.5; for (let h = dt; h > 0; h -= .008) { const e = Math.min(h, .008); g.v += (k*(to-g.sag)-damp*g.v)*e; g.sag += g.v*e; }
   if (Math.abs(g.sag-to)+Math.abs(g.v) > .004) moves = g.dirty = true; else { g.sag = to; g.v = 0; }
   g.still = clamp(g.still+(s.waits ? dt : -dt)/.5); if (s.waits) return moves;
   g.t += dt; const long = LONG[g.n], u = clamp(g.t/long);
@@ -59,7 +60,7 @@ function tick(s, dt) { const g = s.g; let moves = false;
 function full(s, tips = s.ends.length) { const g = s.g; s.goal = tips; g.runs = []; g.fly = undefined; g.t = 99; g.tall = g.trunk.long; s.grown = 1; g.sag = +s.waits; g.v = 0; g.still = +s.waits; g.dirty = true; s.need.fill(0); s.at.fill(0); g.tips.fill(undefined); g.front.fill(-1);
   g.order.slice(0, tips).forEach(t => { g.tips[t] = {done:true, open:9, t0:0}; s.at[t] = 1; for (const w of s.ends[t]) { s.need[w] = 1; g.front[w] = 1e9; } }); }
 // the higher, the more it sinks, and to its own side
-function bent(s, x, y, sag = s.g.sag) { const h = Math.max(0, y)/s.line[80][1], b = sag*(h < 1 ? h*h : 1+(h-1)*.6); return [x+Math.sign(s.line[80][0])*b*HANG*.55, y-b*HANG]; }
+function bent(s, x, y, sag = s.g.sag) { const h = Math.max(0, y)/s.line[80][1], b = sag*(h < 1 ? h*h : 1+(h-1)*.6); return [x+(Math.abs(s.line[80][0]) < 100 ? 0 : Math.sign(s.line[80][0]))*b*HANG*.55, y-b*HANG]; }
 // ---- the picture: plain numbers, put down once. Thousands of single rectangles are too slow for Firefox
 const tones = {}, tone = c => tones[c] ??= (() => { const [r, g, b] = c[0] === '#' ? [1, 3, 5].map(i => parseInt(c.slice(i, i+2), 16)) : c.match(/\d+/g).map(Number); return (255 << 24 | b << 16 | g << 8 | r) >>> 0; })();
 const DISC = {}, disc = d => DISC[d] ??= (() => { const o = [], r = d/2; for (let y = 0; y < d; y++) { const l = d < 3 ? 0 : Math.round(r-Math.sqrt(Math.max(0, r*r-(y+.5-r)*(y+.5-r)))); o.push([l, d-2*l]); } return o; })();

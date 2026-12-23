@@ -40,6 +40,11 @@ return {
   async home() { const my = fresh(); pace(24); if (it.mode === 'sleep' && on === undefined) return true; if (!my(await down(my))) return false; pace(10); it.rest('sit'); return true; },
   async rest() { const my = fresh(); pace(24); if (it.mode === 'sleep' && on === undefined) return true; if (!my(await down(my))) return false; pace(12); if (!my(await it.do('sleep', {curled:true}))) return false; it.rest('sleep'); pace(10); return true; },
   place(n, up) { fresh(); if (n === undefined) return lie(); it.drop(); take(n); air = false; way = long[up]; hold(); it.rest('hold'); if (it.calm) it.show('hold', 'wide'); },
+  // the game moves it by its own clock, u 0 .. 1. air: a leap from stem a to stem b; falls: from its branch to the root and up again
+  air(a, b, up, u) { if (on !== b || !air) { fresh(); take(b); air = true; it.loop = undefined; it.held = undefined; it.onStem = false; it.anchor = [23.5, 43]; it.tilt = ''; it.lean = [0, 0]; it.face = b < a ? -1 : 1; }
+    const p = line(a)[up], q = line(b)[up], far = Math.abs(q[0]-p[0]); it.pos = {x:Math.round(p[0]+(q[0]-p[0])*u), y:Math.round(p[1]+(q[1]-p[1])*u-clamp(far*.22, 7, 22)*4*u*(1-u)), space:'world'}; it.step('air', 'open'); },
+  falls(n, up, u) { const [x, y] = bed(), top = line(n)[up]; it.loop = undefined; if (u >= .5) { if (air) { air = false; take(n); } const low = Math.min(foot(), long[up]); way = low+(long[up]-low)*(u-.5)*2; return hold(); }
+    if (!air) { fresh(); air = true; it.held = undefined; it.onStem = false; it.anchor = [23.5, 43]; it.tilt = ''; it.lean = [0, 0]; } const f = Math.min(1, u/.36); it.pos = {x:Math.round(top[0]+(x-top[0])*f), y:Math.round(top[1]+(y-top[1])*f*f), space:'world'}; if (f < 1) it.step('air', 'wide'); else { it.mode = 'sit'; it.step('sitb', 'shut'); } },
   follow() { if (on === undefined || air || !it.held) return; const was = at(way).map(Math.round), is = line(on)[wood.indexOf(at(way))].map(Math.round); if (was.join() === is.join()) return; hold(); if (!it.busy) it.show('hold', 'wide'); },
 };
 };
