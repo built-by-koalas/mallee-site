@@ -28,7 +28,8 @@ SITE = "https://mllee.dev"
 LINE = "Run many coding agents, and see which one needs you."
 
 # the timeline's shorter words for releases whose first line is long
-SHORT = {"v0.4.9": "A Usage page: limits, tokens and what they would cost",
+SHORT = {"v0.5.0": "Enter alone no longer answers, and the desktop app is gone",
+         "v0.4.9": "A Usage page: limits, tokens and what they would cost",
          "v0.4.8": "One panel for agent, model and effort",
          "v0.4.7": "Your old agent stays until the new one is there",
          "v0.4.6": "Stop, answers and switching mended",

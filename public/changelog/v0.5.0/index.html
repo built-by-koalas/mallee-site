@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mallee 0.5.0: without the desktop app — timeline</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=a80958ce" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=bcc06598">
+<meta property="og:title" content="mallee 0.5.0: without the desktop app">
+<meta property="og:description" content="Enter alone no longer answers, and the desktop app is gone.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=4f49023b">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=9130a134">
+</head>
+<body class="page">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=9e2e2e20" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<main class="doc">
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
+<article class="log">
+  <div class="when">Dec 23, 2026<b>v0.5.0</b></div>
+  <h1>Enter alone no longer answers, and the desktop app is gone</h1>
+  <p><strong>The desktop app is gone, and <code>mallee web</code> takes its place.</strong> In the terminal, claude's whole plan is now shown before you can say yes to it, and Enter alone no longer answers a question: you choose first. And a second task given to a helper from the board is no longer lost.</p>
+<h3>Install or update</h3>
+<pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/built-by-koalas/mallee/main/install.sh | sh
+</code></pre>
+<p>If you already have mallee, run <code>mallee update</code>. How that goes from 0.4.9:</p>
+<ul>
+<li><strong>Without the desktop app:</strong> the update works as it always did.</li>
+<li><strong>With the package <code>mallee-desktop</code> on Linux:</strong> the same update takes the desktop app off. apt says that <code>mallee-desktop</code> will be removed, dnf that it is replaced, and each asks you first. If you say no, nothing is updated. You don't have to remove anything beforehand.</li>
+<li><strong>With the desktop app on a Mac:</strong> the update changes only <code>mallee</code>. Delete the app yourself, as said below.</li>
+</ul>
+<p>If you installed mallee as a package on Linux, use <code>mallee update</code> and not the line above: that line would only put a second mallee into <code>~/.local/bin</code>.</p>
+<p><strong>Then close and open mallee once.</strong> If you use mallee in the browser, run <code>mallee web</code> again too.</p>
+<h3>The desktop app is gone</h3>
+<ul>
+<li><strong><code>mallee web</code> shows the same threads in your browser.</strong></li>
+<li><strong>On a Mac, delete the app yourself:</strong> drag Mallee from Applications to the Trash. An update doesn't touch it. Until you delete it, it still opens and can still send a message that waited in it, but it gets no updates and none of the mends below.</li>
+<li><strong>What the app kept stays on your disk,</strong> in the folder <code>~/.config/mallee/desktop-drafts</code>: messages you hadn't sent, also those that waited for an agent to finish, which mallee doesn't send any more, and those on a New thread page, edits to notes you hadn't saved, and what you sent to agents on other machines. Only a desktop app that is still there reads this folder, and mallee never deletes it.</li>
+<li><strong>Before you delete that folder, look through it</strong> with <code>less ~/.config/mallee/desktop-drafts/*</code> (<code>:n</code> goes to the next file). Most files have long names of letters and digits. In each, everything stands on one line, and <code>\n</code> stands where a new line began and <code>\"</code> where there was a quote: change them back if you copy something out.</li>
+</ul>
+<h3>Answering an agent's question</h3>
+<ul>
+<li><strong>Enter alone no longer answers.</strong> Every new question now comes with nothing chosen, from every agent, and so does claude's plan. In a thread, choose with the arrows, then press Enter. A click on an answer sends it at once, there and on the dashboard. So does a number, where you can't write an answer of your own, as when an agent asks for permission. Before, Enter took the answer that the agent itself had marked, which is often Yes: in a thread in the terminal, and for some questions in the Inbox. That is one key more, so that a yes is always meant.</li>
+<li><strong>Why:</strong> a question could come up just as you pressed Enter for something else, and that Enter answered it. You could so allow a command, or start a plan, that you hadn't read. A number held down, or pressed a second time, could answer the next question too, and on the dashboard even another agent's. This is an old fault: 0.4.8 and 0.4.9 have it too.</li>
+<li><strong>Nothing you press in the first 0.7 seconds answers.</strong> In a thread, in the Inbox and on the dashboard, a number, a click, a space or an arrow that comes sooner after a question appears isn't taken. Wait a moment, then press again. If you turn on <strong>Confirm before sending</strong> under Questions in <code>/layout</code>, a number or a click only chooses, and Enter sends.</li>
+</ul>
+<h3>Plans</h3>
+<ul>
+<li><strong>claude's plan stands in the card that asks for your yes,</strong> in the terminal. PageUp and PageDown go through a long one. A yes waits until all of the plan was shown. While mallee can't read the plan, the card offers no yes and leads you to claude's own terminal.</li>
+<li><strong>Start beside a thread waits for that too,</strong> in the terminal. Pressed earlier, it says "Read to the end of the plan first, then Start."</li>
+<li><strong>No list says yes to claude's plan any more.</strong> The Inbox, the dashboard and a helper's card open its thread instead. For a claude on another machine, they open its terminal.</li>
+<li><strong><code>/auto</code> no longer answers claude's plans.</strong> As you switch it on, it says "Plans from claude still wait for you."</li>
+</ul>
+<h3>Mended</h3>
+<ul>
+<li><strong>A second task given to a helper from the board is no longer lost.</strong> If an agent gave a helper a task with <code>mallee sub board give</code> while mallee was still typing the one before it, or while the helper was still starting and then didn't come up, the new task could disappear, though the agent had been told that it was kept. This is an old fault. It didn't happen with <code>mallee sub ask</code>. Now a task from the board waits until that is settled. The agent is told whether its task was sent, is kept, or is neither sent nor kept. Nothing is kept for a helper that has ended.</li>
+<li><strong>Start no longer approves another plan than the one you saw,</strong> also if claude asks about a new one at that very moment. The notes of 0.4.9 still named this as not mended.</li>
+<li><strong>The model you chose for a thread stays with it,</strong> also after you stop its agent, end tmux or restart the computer. This is for claude, codex and pi on this computer, for a model you chose after the thread began, and unless you changed the model in the agent itself since. An effort you chose holds only until the next reply.</li>
+<li><strong>A model chosen for a thread at rest is for that thread alone.</strong> Before, if the thread couldn't be taken up, the next one could start on that model.</li>
+<li><strong>If you change only claude's effort, only the effort is changed.</strong> Before, mallee could also put back a model that you had since changed in claude itself.</li>
+<li><strong>A Start that waits for claude to come up again looks at the plan once more.</strong> If the plan has changed by then, nothing is sent, and mallee says so.</li>
+<li><strong>You can write to agy while it runs a background task.</strong> Before, mallee couldn't read its message box then.</li>
+<li><strong>A helper's last answer isn't told twice</strong> after you change its model or effort on agy, opencode or grok. In one short moment it can still happen.</li>
+<li><strong>What you say as you hand a thread over is shown</strong> in the thread, whichever agent takes over.</li>
+<li><strong>In a window too small for the panel, a click no longer reaches what is behind it.</strong></li>
+<li><strong>Restacking branches stops before its first step</strong> if one that has to move is open in another copy, and says which. Before, it could stop halfway.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li><strong>A Start that waits for claude to come up again goes by the time of the plan's file.</strong> If something changes the plan and sets that time back to exactly what it was, mallee doesn't notice.</li>
+<li><strong>On the phone, Start doesn't wait yet</strong> until you have seen the whole plan. It still approves only the version you saw.</li>
+<li><strong>An agent can still answer the plan of a claude it started,</strong> with <code>mallee sub answer</code>, and so say yes to it. Mallee tells it to leave that to you.</li>
+<li>In the browser you can read a plan, but you approve it in the terminal.</li>
+<li>Everything under "Good to know" in the <a href="/changelog/v0.4.9/">notes of 0.4.9</a> still holds, except what is said above.</li>
+<li><a href="/docs/">Docs</a> · <a href="/docs/troubleshooting/">Troubleshooting</a> · <a href="https://github.com/built-by-koalas/mallee/blob/main/LICENSE">MIT license</a></li>
+</ul>
+  <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.5.0">Download v0.5.0</a></p>
+</article>
+</main>
+<footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
+</body>
+</html>
