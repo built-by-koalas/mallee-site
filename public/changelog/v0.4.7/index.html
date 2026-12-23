@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mallee 0.4.7 — timeline</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=a80958ce" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=bcc06598">
+<meta property="og:title" content="mallee 0.4.7">
+<meta property="og:description" content="Your old agent stays until the new one is there.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=4f49023b">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=9130a134">
+</head>
+<body class="page">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=9e2e2e20" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<main class="doc">
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
+<article class="log">
+  <div class="when">Dec 23, 2026<b>v0.4.7</b></div>
+  <h1>Your old agent stays until the new one is there</h1>
+  <p><strong>Please update.</strong> This version only mends faults. In 0.4.6, mallee could close your old agent for a new one that never came up, and could send a message together with words you were still writing in an agent's own box.</p>
+<h3>Install or update</h3>
+<pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/built-by-koalas/mallee/main/install.sh | sh
+</code></pre>
+<p>If you already have mallee, <code>mallee update</code> works too. On Debian, Ubuntu or Fedora, install the new <code>mallee</code> and <code>mallee-desktop</code> packages together.</p>
+<p><strong>Then close and open mallee once.</strong> If you use mallee in the browser, run <code>mallee web</code> again too.</p>
+<h3>Switching the model or the agent</h3>
+<ul>
+<li><strong>A new agent that doesn't come up no longer costs you the old one.</strong> If you switched the model or the agent and the new one didn't come up, mallee closed the old one all the same after about 30 seconds. Now the old one stays, mallee says so, and your words are back in the box.</li>
+<li><strong>A pi that has begun to work is not closed.</strong> If pi began a turn while the new agent was coming up, mallee could close pi in the middle of it. Now pi stays.</li>
+<li><strong>No agent is left running unseen.</strong> If mallee ended in the middle of a helper's switch, the new agent ran on and stood in no list. Now it is in the list, as a thread of its own, and its row says "from a switch that was cut off".</li>
+</ul>
+<h3>Messages</h3>
+<ul>
+<li><strong>A message keeps away from what you are writing.</strong> If you had begun to write in an agent's own box and mallee couldn't read that box, it could put a message behind your words and send both. This could happen with every agent, also with a message that had waited. Now mallee sends a message only if it is sure that nothing else stands in the agent's box.</li>
+<li><strong>A waiting message doesn't go into pi's running turn.</strong> Mallee could take a pi at work for one at rest. Now the message waits until pi is done.</li>
+<li><strong>The browser doesn't tell an agent twice.</strong> If the connection broke just as the browser sent a message, and you sent the same words from the terminal meanwhile, the browser sent them once more when it was back. Now mallee sees that they went. <strong>Try again</strong> does the same.</li>
+<li><strong>A pi that was stopped is no longer called gone.</strong> Without mallee's hooks, mallee can't always tell which conversation a stopped pi shows, and refuses a message from the browser. It now says that pi is there and that nothing was sent. Send the message in pi's own terminal.</li>
+</ul>
+<h3>Helpers</h3>
+<ul>
+<li><strong>Ctrl+← from a helper that has ended</strong> goes to the main agent. It could go to another helper, or nowhere, and what you typed next woke the ended helper.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li><strong>A new agent has 30 seconds to come up.</strong> On a very slow computer that can be too short, and mallee doesn't know every box an extension can give pi. Then the old agent stays. Try again, or start a new thread with the other agent.</li>
+<li><strong>If mallee can't read an agent's box, it sends no message there</strong> and says so. Write in the agent's own terminal then.</li>
+<li><strong>A codex whose box is filled with a colour, with no line over and under it,</strong> gets no message and no Stop from the browser or the phone, as in 0.4.6. In mallee in the terminal both work, but you can't go from it to another agent there: mallee says that words may stand in its box. Start a new thread with the other agent instead. The same goes for a codex at its effort Ultra.</li>
+<li><strong>At effort Ultra, codex at work can look as if it asks.</strong> Don't answer that card; look in codex's own window.</li>
+<li>Everything under "Good to know" in the <a href="/changelog/v0.4.6/">notes of 0.4.6</a> still holds, except what is mended above.</li>
+<li><a href="/docs/">Docs</a> · <a href="/docs/troubleshooting/">Troubleshooting</a> · <a href="https://github.com/built-by-koalas/mallee/blob/main/LICENSE">MIT license</a></li>
+</ul>
+  <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.4.7">Download v0.4.7</a></p>
+</article>
+</main>
+<footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
+</body>
+</html>
