@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mallee 0.4.6 — timeline</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=a80958ce" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=bcc06598">
+<meta property="og:title" content="mallee 0.4.6">
+<meta property="og:description" content="Stop, answers and switching mended.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=4f49023b">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=9130a134">
+</head>
+<body class="page">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=9e2e2e20" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<main class="doc">
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
+<article class="log">
+  <div class="when">Dec 23, 2026<b>v0.4.6</b></div>
+  <h1>Stop, answers and switching mended</h1>
+  <p><strong>Please update.</strong> This version only mends faults. In 0.4.5, a waiting message could go out although you had pressed Stop, and an old answer could reach a new question.</p>
+<h3>Install or update</h3>
+<pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/built-by-koalas/mallee/main/install.sh | sh
+</code></pre>
+<p>If you already have mallee, <code>mallee update</code> works too. On Debian, Ubuntu or Fedora, install the new <code>mallee</code> and <code>mallee-desktop</code> packages together.</p>
+<p><strong>Then close and open mallee once.</strong> If you use mallee in the browser, run <code>mallee web</code> again too.</p>
+<h3>Stop, answers and messages</h3>
+<ul>
+<li><strong>Stop holds back what waits.</strong> If you pressed Stop in the browser just as the terminal was typing a message to the agent, the next waiting message went out by itself. Now it waits for you.</li>
+<li><strong>An old answer no longer reaches a new question.</strong> If mallee's window in the terminal stood still for a while, a key you had pressed could answer a question that came meanwhile in the same words. Now, after a second or more, mallee sends no answer and says "This window stood still for a while. Look, then choose again."</li>
+<li><strong>Try again doesn't tell an agent twice.</strong> If mallee refused a message from the browser and you sent the same words from the terminal, <strong>Try again</strong> in the browser sent them once more. Now, after such a refusal, mallee sees that they went. <strong>Send it again</strong> still always sends.</li>
+<li><strong>A pi at work is no longer called gone.</strong> Without mallee's hooks, a message from the browser to a working pi was refused with "The saved agent is no longer available in that pane." Now mallee says that pi is working and that nothing was sent.</li>
+</ul>
+<h3>Switching the model or the agent</h3>
+<ul>
+<li><strong>An agent at work is no longer closed.</strong> If you picked another agent with <code>/harness</code>, and claude began to work again before your next message, mallee could close it in the middle of its work. Now claude works on, and your message is back in the box.</li>
+<li><strong>You can leave a claude at its limit.</strong> Pick another agent, for example with <code>/harness codex</code>, and write your next message. It used to be refused while claude asked what to do about its limit. We tried it with a stand-in, not yet with a real claude at its limit.</li>
+<li><strong>Words in an agent's own box stay.</strong> If you have begun to write in the agent's own terminal, mallee doesn't close that agent to switch. It tells you to finish or clear the words there first.</li>
+<li><strong>An agent you started by hand in your own terminal stays open.</strong> Mallee no longer closes it to switch its model or to hand its thread to another agent. It tells you why.</li>
+<li><strong>The mode stays.</strong> agy, grok and opencode keep their mode, such as Plan, when you switch their model. An agent that takes over a thread, or a fork of it, may do no more than the one before it. Only pi can't be held to that.</li>
+<li><strong>pi has to be picked twice</strong> when it takes over from an agent that asks you, or whose mode holds it back in another way. pi never asks: its commands and edits go ahead without you. Mallee says so at the first pick.</li>
+<li><strong>The model shown is the one that runs.</strong> If the new model didn't start, mallee named it all the same.</li>
+</ul>
+<h3>Threads</h3>
+<ul>
+<li><strong>An open agent holds up fewer ended threads.</strong> Without mallee's hooks, an open codex, pi or agy could keep you from going on with another thread in its folder. Now it does so only where mallee can't tell the two apart.</li>
+<li><strong>The file for a hand-over is for you alone.</strong> It holds the conversation, and other users of the same computer could sometimes read it.</li>
+<li><strong>A codex or claude at its limit is no longer shown as at work once you open its thread.</strong> Until then, mallee's list can still say that it works. Afterwards the list says "done", though the agent stopped at its limit. We tried this with made-up files, not yet with a real agent.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li><strong>If the connection breaks just as the browser sends a message,</strong> the browser sends it by itself once the connection is back. If you sent the same words from the terminal meanwhile, the agent gets them twice, as in 0.4.5.</li>
+<li><strong>A pi without mallee's hooks, stopped before it took a message from the browser,</strong> may refuse the next one with "no longer available", though it is still there. Your words stay in the browser as "Not sent". Send them from the terminal.</li>
+<li><strong>F2 while an agent asks you something</strong> switches nothing, and mallee may not say why. Answer the question first.</li>
+<li><strong>A correction to the notes of 0.4.5.</strong> They said that an old answer could reach a new question only with codex and opencode, and only after <code>/clear</code>. With a tmux older than 3.8, as on Ubuntu 24.04, and without mallee's hooks, it could also happen with claude and grok, and without <code>/clear</code>. This version mends it for all of them. Only over a very slow line, look at the question again before you answer.</li>
+<li>Everything else under "Good to know" in the <a href="/changelog/v0.4.5/">notes of 0.4.5</a> still holds, except what is mended above.</li>
+<li><a href="/docs/">Docs</a> · <a href="/docs/troubleshooting/">Troubleshooting</a> · <a href="https://github.com/built-by-koalas/mallee/blob/main/LICENSE">MIT license</a></li>
+</ul>
+  <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.4.6">Download v0.4.6</a></p>
+</article>
+</main>
+<footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
+</body>
+</html>

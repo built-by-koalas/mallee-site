@@ -28,7 +28,8 @@ SITE = "https://mllee.dev"
 LINE = "Run many coding agents, and see which one needs you."
 
 # the timeline's shorter words for releases whose first line is long
-SHORT = {"v0.4.4": "Safer clicks and Enter, and a clearer question card",
+SHORT = {"v0.4.6": "Stop, answers and switching mended",
+         "v0.4.4": "Safer clicks and Enter, and a clearer question card",
          "v0.4.2": "You now see at a glance which worktree needs you",
          "v0.4.0": "The desktop app comes to the Mac and gets the Inbox, notes, designs, machines and factory runs",
          "v0.2.0": "Named agents, every machine in one sidebar, designs, notes, and reviews in reading order"}
@@ -53,6 +54,7 @@ def links(body):
     # Cloudflare hides what looks like an email address, also in a command to copy (relay@relay.example.net)
     body = re.sub(r"<pre>(?:(?!</pre>).)*\w@\w(?:(?!</pre>).)*</pre>", r"<!--email_off-->\g<0><!--/email_off-->", body, flags=re.S)
     body = re.sub(r'href="([a-z-]+)\.md(#[^"]*)?"', lambda m: f'href="{url(m[1])}{m[2] or ""}"', body)
+    body = re.sub(r'href="releases/(v[\d.]+)\.md"', r'href="/changelog/\1/"', body)
     return body.replace('src="screens/', 'src="/assets/screens/')
 
 def head(title, description=LINE):
