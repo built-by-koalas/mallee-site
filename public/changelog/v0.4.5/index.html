@@ -21,38 +21,65 @@
 <article class="log">
   <div class="when">Dec 23, 2026<b>v0.4.5</b></div>
   <h1>Mallee is now in your browser too</h1>
-  <p>Read your threads, write to your agents and answer their questions there, on the same computer and with the same agents as in the terminal.</p>
+  <p>Read your threads, write to your agents and answer their questions there, on the same computer and with the same agents as in the terminal. This version also mends many faults of the terminal app.</p>
 <h3>Install or update</h3>
 <pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/built-by-koalas/mallee/main/install.sh | sh
 </code></pre>
 <p>If you already have mallee, <code>mallee update</code> works too. On Debian, Ubuntu or Fedora, install the new <code>mallee</code> and <code>mallee-desktop</code> packages together.</p>
-<p><strong>Then close and open mallee once.</strong> A mallee still open from before doesn't know what was done in the browser, and could send a waiting message in the middle of an agent's work.</p>
+<p><strong>Then close and open mallee once.</strong> A mallee still open from before doesn't know what was done in the browser, and could send a waiting message in the middle of an agent's work. Update mallee on your other machines too: <strong>Continue on</strong> carries nothing to an older one.</p>
 <h3>Mallee in the browser</h3>
 <p>Run <code>mallee web</code>, or press <strong>Ctrl+Z</strong> then <strong>K</strong> in a thread. <code>mallee web stop</code> closes it, and your agents go on.</p>
 <ul>
 <li><strong>The same threads, live.</strong> You see what each agent says, does and changes, as it happens. <strong>Changes</strong> lists all changed files with their lines. A thread can be open in the terminal and in the browser at once.</li>
-<li><strong>Start work.</strong> Add a folder, press <strong>New thread</strong> and say what you want. The agent works in its own copy, or in the folder itself if you choose that.</li>
+<li><strong>Start work.</strong> Add a folder, press <strong>New thread</strong> and say what you want. The agent works in its own copy, or in the folder itself if you choose that. An agent that nobody has signed in to has "(not signed in)" beside its name.</li>
 <li><strong>Write now or later.</strong> While an agent works, Enter or <strong>Send now</strong> reaches it at once; <strong>Send when done</strong> waits for it.</li>
 <li><strong>Answer questions.</strong> You pick an answer, and only <strong>Send answer</strong> sends it.</li>
-<li><strong>Inbox.</strong> Who asks you something and who ended early.</li>
+<li><strong>Inbox.</strong> Who asks you something, who ended early, and who is done and not looked at yet.</li>
 </ul>
 <p><strong>What you still do in the terminal:</strong> search, rename and archive threads, change the model of a thread that has begun, approve plans, comment on a thread's changes, send pictures, use shells and jobs, and open threads on other machines. <a href="/docs/browser/">Mallee in the browser</a> has the whole list.</p>
-<h3>Fixed</h3>
+<h3>What you will notice in the terminal</h3>
 <ul>
-<li><strong>A question takes one answer.</strong> If you answer the same question twice, for example in the terminal and on your phone, only the first answer is sent. The second no longer reaches the agent's next question.</li>
 <li><strong>A number pressed too early no longer leads to a Yes.</strong> If you pressed a number just before the agent's next question could take it, the Enter after it could send the marked choice. Now you have to choose first.</li>
-<li><strong>The Inbox shows an agent's next question sooner.</strong> After you answered an agent there, its next question could take up to 15 seconds to appear.</li>
-<li><strong>Your words are back after a quick look at a sub.</strong> What you were writing is in the message box again when you return; you no longer need <strong>Ctrl+Z</strong>, then <strong>D</strong>.</li>
-<li><strong>Kept words no longer get lost when you open a list right away.</strong> If you opened a list such as <strong>Ctrl+K</strong> just as a thread opened, the words kept for that thread could disappear.</li>
+<li><strong>A question takes one answer.</strong> If you answer the same question twice, for example in the terminal and on your phone, only the first answer is sent. The second no longer reaches the agent's next question.</li>
+<li><strong>Continue on no longer overwrites a Claude thread.</strong> If the thread went on over there since you last carried it, its new turns could be erased. Now mallee refuses and says "The thread went on over there". <code>mallee thread resume</code> with <code>--in</code> does the same.</li>
+<li><strong>Waiting messages stay when an agent reaches its limit.</strong> They used to go out one after another, and each was refused. Now they wait until you send something. <strong>Alt+↑</strong> takes them back into the message box.</li>
+<li><strong>Shift+Enter no longer sends half a message.</strong> With the <code>@</code> or <code>/</code> menu open, and in the Inbox, it now starts a new line too.</li>
+<li><strong>Your words stay.</strong> They are in the message box again after a quick look at a sub, and they no longer get lost when you open a list such as <strong>Ctrl+K</strong> just as a thread opens. <strong>Ctrl+P</strong> no longer empties the box. What you type while a worktree is being made stands in the new thread's box.</li>
+<li><strong>The Inbox is quicker and shorter.</strong> An agent's next question could take up to 15 seconds to appear after you answered; now it comes sooner. A helper that is done no longer shows there, because the agent that started it reads what it did. One that asks you something still shows.</li>
+<li><strong>Switching the model no longer cuts off agy's work.</strong> While it works, mallee says "agy is at work: esc stops it, then switch its model".</li>
+<li><strong>The help names the right keys</strong>, in <strong>Ctrl+K</strong>, in <strong>F1</strong> and at the foot of the screen.</li>
+<li><strong>The agents panel needs far less of your computer.</strong> While an agent worked, it took about 29% of one processor core; now it takes about 3%. We measured this on a Mac with 300 threads, 20 worktrees and 200 changed files, and counted the <code>git</code> that mallee starts.</li>
+</ul>
+<h3>Also fixed</h3>
+<ul>
+<li><strong>Answers.</strong> A number and <strong>Enter</strong> send that choice, not words you had begun before. The number that opens the field for your own words no longer stands in front of them.</li>
+<li><strong>Reviews.</strong> A comment can begin with a number. A reply stays a reply when you press <strong>Ctrl+E</strong>. The arrow keys work in the file filter. A finding on a line with wide letters, such as Chinese, stays in sight.</li>
+<li><strong>Keys.</strong> Vim's normal mode leaves <strong>Ctrl+X</strong> and <strong>Shift+Enter</strong> alone. <strong>Ctrl+C</strong> after <strong>Ctrl+Z</strong> changes nothing. Searching while you read no longer opens a folded step.</li>
+<li><strong>Helpers.</strong> A message to a helper no longer stays unsent in its box because mallee lost sight of the helper for a moment. A helper that asks something just as it gets its task is given the task once you have answered. Two helpers started at once no longer give their tasks to the same agent. A codex at its limit is no longer shown as at work.</li>
+<li><strong>Threads.</strong> If you began a thread on the phone or in the desktop app and then wrote to it from the list, mallee could start a second agent on the same conversation. It no longer does. If the row you chose in the sidebar goes away, the next key no longer archives the open thread. If you delete two copies of a thread, mallee keeps the files of both, no longer only the last.</li>
+<li><strong>Memory.</strong> If you start plain <code>mallee</code> in a project, <code>/memory</code> shows that project's facts and keeps new ones there.</li>
+<li><strong>Notes.</strong> A note that begins with <code>---</code> keeps its first part. <code>mallee notes sync</code> finds the folder you mapped on the other machine.</li>
+<li><strong>Worktrees and stacks.</strong> Searching the Worktrees page for letters such as İ no longer crashes mallee. <code>mallee stack</code> no longer hangs on a loop.</li>
 </ul>
 <h3>Good to know</h3>
+<p><strong>In the browser</strong></p>
 <ul>
-<li><strong>A waiting message may need you after a Stop, <code>/model</code> or a very short turn.</strong> Press <strong>Send now</strong> beside it in the browser, or Enter in the terminal. After a Stop, it also follows the next message you send. If you don't want it any more, take it back first.</li>
 <li><strong>We recommend Chrome.</strong> In Safari a new mallee tab may stay empty. Load it again.</li>
 <li><strong>Firefox on Ubuntu shows an error first.</strong> Ubuntu's own Firefox is a snap and can't read the file mallee opens it with. Open the address that <code>mallee web</code> prints in the terminal after 20 seconds.</li>
-<li><strong>Two messages at almost the same time:</strong> if another mallee wrote to the same agent less than 3 seconds ago, yours isn't sent. Mallee says "Another message has just gone there. Send it again in a moment." This holds on the phone too.</li>
+<li><strong>For agy, grok and opencode 2, "done" is read from their screen</strong>, and for claude and codex too if mallee's hooks don't run there. If you stop such an agent, it can show as done too. It can also show as done once just after it starts. pi shows it only with mallee's hooks.</li>
+<li><strong>A very short turn may not show as done.</strong> This can happen if it took less than about 2 seconds. Rarely, a message that waits behind such a turn needs <strong>Send now</strong>.</li>
+<li><strong>"(not signed in)" can be wrong</strong> for a claude that gets its key another way. You can choose it all the same.</li>
 <li><strong>Two helpers asking at the same time:</strong> the browser may not be able to tell their questions apart. The card then says "Answer this one in claude's own terminal. It can't be answered here."</li>
+</ul>
+<p><strong>Everywhere</strong></p>
+<ul>
+<li><strong>After a Stop, waiting messages wait for you.</strong> Press <strong>Send now</strong> beside one in the browser, or Enter in the terminal. They also follow the next message you send. If you don't want one any more, take it back first.</li>
+<li><strong>Without mallee's hooks, an open codex can hold up another thread in its folder.</strong> If a thread's codex has ended, and you used that thread after another codex still open in the same folder began, mallee can't go on with it. It says so and sends nothing. Close the other codex, then send again. The same goes for pi. With the hooks running (in codex you must have trusted them), both go on.</li>
+<li><strong>A codex or pi begun in the browser, on the phone or in the desktop app, without mallee's hooks,</strong> stands in the list twice. While it is open, write to it in the row <strong>New thread</strong>. The row with its name sends nothing.</li>
+<li><strong>Two messages at almost the same time:</strong> if another mallee wrote to the same agent less than 3 seconds ago, yours isn't sent. Mallee says "Another message has just gone there. Send it again in a moment." This holds on the phone too.</li>
+<li><strong>Once an agy has used a subagent of its own</strong>, its questions can't be answered in the browser or on the phone. Answer them in the terminal.</li>
 <li><strong>A very long edit</strong> can be allowed only in the agent's own terminal. In the browser and on the phone you can say no.</li>
+<li><strong>Deleted notes come back when you sync.</strong> If the other machine still has the note, <code>mallee notes sync</code> brings it back. Delete it there too before you sync.</li>
 <li><a href="/docs/">Docs</a> · <a href="/docs/troubleshooting/">Troubleshooting</a> · <a href="https://github.com/built-by-koalas/mallee/blob/main/LICENSE">MIT license</a></li>
 </ul>
   <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.4.5">Download v0.4.5</a></p>
