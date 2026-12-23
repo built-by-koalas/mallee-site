@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mallee 0.4.8 — timeline</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=a80958ce" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=bcc06598">
+<meta property="og:title" content="mallee 0.4.8">
+<meta property="og:description" content="One panel for agent, model and effort.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=4f49023b">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=9130a134">
+</head>
+<body class="page">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=9e2e2e20" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<main class="doc">
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
+<article class="log">
+  <div class="when">Dec 23, 2026<b>v0.4.8</b></div>
+  <h1>One panel for agent, model and effort</h1>
+  <p><strong>Ctrl+P now opens one panel for agent, model and effort,</strong> in the terminal and in the browser. This version also mends four faults that could cost you something: a shell of your own that closed with its agent, an edit you hadn't allowed, lines of a secret file in the browser and on the phone, and a codex that took no message from either.</p>
+<h3>Install or update</h3>
+<pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/built-by-koalas/mallee/main/install.sh | sh
+</code></pre>
+<p>If you already have mallee, <code>mallee update</code> works too. On Debian, Ubuntu or Fedora, install the new <code>mallee</code> and <code>mallee-desktop</code> packages together.</p>
+<p><strong>Then close and open mallee once.</strong> If you use mallee in the browser, run <code>mallee web</code> again too.</p>
+<h3>The panel</h3>
+<p>Press <strong>Ctrl+P</strong> in a thread. In the browser you can also press the agent's name under the message box.</p>
+<ul>
+<li><strong>Agent, model and effort in one place.</strong> In the terminal, <strong>↑</strong> <strong>↓</strong> go from row to row, <strong>←</strong> <strong>→</strong> choose, and Enter takes it. In the browser, click what you want, then the button. A line says beforehand what will happen. What you have written stays.</li>
+<li><strong>If the agent is at work, a new model waits</strong> until it is done. You can take the choice back until then.</li>
+<li><strong>Go on with another agent.</strong> If the old one is at work, stop it first. The new one takes over with your next message. A model sums up the conversation for it first, which counts as usage. The old agent is closed only once the new one has your message.</li>
+<li>
+<p><strong>What a model is for</strong> stands under it, where that is known. You can write your own word there, or rule a model out, in <code>~/.config/mallee/models.toml</code>:</p>
+<p><code>toml
+"claude:opus" = "first choice for the shop"
+"*:*fable*" = "never"</code></p>
+<p>A model marked <code>never</code> isn't started or switched to, by you or by an agent that starts helpers. <code>mallee agents</code> lists all models with your rules.
+- <strong>A claude or codex at its limit</strong> can't be chosen until the limit is over, and the panel says when that is. If the agent hasn't said when, you can still choose it.
+- <strong>Compact, New conversation and Fork to a helper</strong> are in the panel too. In the terminal, a new conversation takes the place of this one; in the browser, it is a new thread beside it. A forked helper works in the same folder. In the browser, write its task in the message box first.
+- <strong>If mallee ends in the middle of a switch and leaves two agents,</strong> it asks you which one stays. Until you choose, neither gets a message.</p>
+</li>
+</ul>
+<p><strong>Two keys have changed.</strong> Ctrl+P used to open the menu of commands: type <strong>/</strong> for that. <strong>F2</strong>, the last model you used, is gone. <strong>Ctrl+K</strong> on an empty prompt opens the panel as well; type to find a command, a conversation or a file.</p>
+<h3>Mended</h3>
+<ul>
+<li><strong>Your own shell stays.</strong> If you started an agent by hand in a shell of your own in tmux, ending it from mallee closed the whole shell, with everything else that ran in it. This was so in every version since 0.1.0. Now only the agent is ended, and what it started is asked to end too. If mallee can't tell for sure what to end, it ends nothing and says so.</li>
+<li><strong>Changing claude's mode no longer answers its question.</strong> Since the first version, if you changed claude's mode in mallee in the terminal just as claude asked whether it may make an edit, mallee could answer yes to all edits for that session. Now it presses nothing while claude asks. Where it presses no key, it says why.</li>
+<li><strong>Secret files stay out of the browser and the phone.</strong> If git didn't ignore a file such as <code>.env</code>, <strong>Changes</strong> showed its new and changed lines there. Now you see its name and how many lines changed, but not the lines. The same goes for keys, certificates and files named for credentials or secrets.</li>
+<li><strong>Fewer of your words stand on a command line.</strong> Other programs on your computer can read a command line for as long as its command runs. When you opened <code>/memory</code>, or ran <code>mallee memory suggest</code> or <code>mallee thread search --ask</code>, mallee put conversations on claude's command line, in every version since 0.1.0. What you pasted into a shell inside mallee stood on one for a moment, since 0.4.0. Now none of these does. What still does is under Good to know.</li>
+<li><strong>The notes page keeps to itself.</strong> Its key stayed in the address, and so in your browser's history. If a note had a picture or a page from the web in it, that was loaded as you opened the note, so its owner could see it. Both were so in every version since 0.1.0. Now the key leaves the address at once, and nothing is loaded from the web: such a picture isn't shown any more.</li>
+<li><strong>A codex whose box is filled with a colour</strong> now gets messages and Stop from the browser and the phone, and you can go on from it with another agent. The same goes for a codex at effort Ultra, which also no longer looks as if it asks while it works.</li>
+<li><strong>The same question again from claude</strong> can be answered in the browser as soon as claude has finished with the first one. Before, mallee could go on saying that claude hadn't taken your answer.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li><strong>An agent in your own shell keeps its place.</strong> You can't go from it to another agent, and for agy, grok and opencode not to another model either, for mallee would have to close it. End it there, then go on with the thread in mallee.</li>
+<li><strong>A program the agent started can go on running</strong> if it ignores that it is asked to end. Mallee doesn't say so yet.</li>
+<li><strong>Don't type a password into a shell inside mallee.</strong> Each key you type there stands on a command line for a moment, and other programs on your computer could read them one after another. What you paste there doesn't stand on one any more.</li>
+<li><strong>Nor into a <code>!</code> command to agy, grok, opencode or pi.</strong> Short commands that begin with <code>/</code> or <code>!</code> still stand on a command line for a moment when mallee sends them to these agents.</li>
+<li><strong>A helper's first task stands on the command line of claude or pi if the task names a picture,</strong> for as long as that helper runs. If the helper carries on an earlier thread, that conversation can stand there with it.</li>
+<li><strong>What mallee remembers stands on grok's command line</strong> for as long as grok runs, with the names of your notes and designs. Don't let mallee remember a password.</li>
+<li><strong>If your own status line for claude has a row that begins with ❯, the browser and the phone can't send to that claude.</strong> They ask you to clear a draft that isn't there. Send in the terminal.</li>
+<li><strong>A very long message from the browser or the phone can stay in codex's box without being sent.</strong> Mallee then says that it may or may not have arrived. Look in codex's own terminal, and press Enter there. Don't press <strong>Send it again</strong> after that, or it goes twice.</li>
+<li><strong>While agy runs a background task, mallee can't read its message box and types nothing there.</strong> What you send comes back to the message box in the terminal, and is marked as not sent in the browser. Send it again once the task is over, or write in agy's own terminal meanwhile. A message that was already waiting stays there. This was so in 0.4.7 too.</li>
+<li><strong>With a few status lines of your own, mallee can't change claude's mode:</strong> one of two rows where a row begins with ❯, or one where a row begins with ⏸ or ⏵. Press Shift+Tab in claude's own terminal.</li>
+<li><strong>Some lines of a secret file can still be seen:</strong> if it was renamed and mostly rewritten, if it was copied to a name that doesn't show what it is, if it was made and renamed within the same branch, if a new file has taken its old name since, or if the agent edited or printed it in the thread itself. Mallee goes by the file's name: a password in a file with an ordinary name is shown.</li>
+<li><strong>A new model for claude may also become its default</strong> for new conversations.</li>
+<li><strong>An agent that has ended can come back on another model or effort.</strong> If claude, codex or pi ended by itself and you write to it, mallee starts it again on the model you last switched it to in mallee, but only where it is sure of it. The effort goes along only if no reply has come since. If a rule forbids them by now, or they are no longer offered, it names neither and says so. As before, it names none after you ended the agent in mallee yourself, for an agent you started in your own terminal, for opencode, agy and grok, for a model you chose as the thread began, and where you switched only the effort. Look at the model before you go on, and choose again if needed.</li>
+<li><strong>After you change the model of opencode or grok, a window that opens the thread later can show the model from before</strong> until the next reply. If you fork the thread there, or change only the effort, choose the model as well.</li>
+<li><strong>A helper's last answer can reach the agent that started it a second time</strong> after you change the model or effort of a helper on agy, opencode or grok, for mallee starts it again then. This is an old fault, and not mended yet.</li>
+<li><strong>pi never asks before it does something.</strong> The panel says so and asks you once more before pi takes over.</li>
+<li>Everything under "Good to know" in the <a href="/changelog/v0.4.7/">notes of 0.4.7</a> still holds, except what is mended above.</li>
+<li><a href="/docs/">Docs</a> · <a href="/docs/troubleshooting/">Troubleshooting</a> · <a href="https://github.com/built-by-koalas/mallee/blob/main/LICENSE">MIT license</a></li>
+</ul>
+  <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.4.8">Download v0.4.8</a></p>
+</article>
+</main>
+<footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
+</body>
+</html>

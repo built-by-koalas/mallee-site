@@ -30,7 +30,12 @@
 <li><strong>One agent, here:</strong> run <code>mallee --here</code>, <code>mallee claude</code> or <code>mallee codex</code>, or open <strong>New conversation</strong> and pick the agent with <strong>←</strong> <strong>→</strong>. <code>mallee claude --new</code> always starts a fresh Claude session.</li>
 </ul>
 <p><img alt="New conversation: pick the agent, then say what it should do" src="/assets/screens/new-conversation.png?v=4ecbb413" /></p>
-<p>With an empty prompt, <strong>Tab</strong> opens the agent and model picker. <strong>Tab</strong> and <strong>Shift+Tab</strong> switch agents, <strong>↑</strong> <strong>↓</strong> pick a model, <strong>←</strong> <strong>→</strong> change effort where the model offers it, and typing searches across agents. <strong>Enter</strong> applies it; <strong>Esc</strong> goes back to your draft.</p>
+<p>With an empty prompt, <strong>Tab</strong> opens the panel with agent, model and effort. <strong>↑</strong> <strong>↓</strong> go from row to row, <strong>←</strong> <strong>→</strong> choose, and typing searches the models of every agent, the commands, the conversations and the files. <strong>Enter</strong> applies it; <strong>Esc</strong> goes back to your draft.</p>
+<p>A line under the choices says what a model is for. To have your own word there, write it in <code>~/.config/mallee/models.toml</code>; a model marked <code>never</code> is not started or switched to:</p>
+<pre><code class="language-toml">&quot;claude:opus&quot; = &quot;first choice for the shop&quot;
+&quot;*:*fable*&quot; = &quot;never&quot;
+</code></pre>
+<p>A model at its limit can't be chosen in the panel until the limit is over.</p>
 <h2 id="write-and-send">Write and send</h2>
 <table>
 <thead>
@@ -162,7 +167,7 @@
 <li><strong>Ctrl+Z</strong> then <strong>R</strong> reconnects to an agent that exited.</li>
 <li>What you typed and didn't send is in the prompt again when you open the thread. Queued messages wait there too. If the agent has ended, your next message starts it again in the same conversation.</li>
 <li><strong>Ctrl+Z</strong> then <strong>D</strong> brings back a draft, for example after a crash. It never sends anything. A queued message that may have gone out just as mallee ended is there too, for you to check and send. Drafts are kept in a private file under <code>~/.config/mallee/terminal-drafts</code> until they're sent or cleared.</li>
-<li><strong>Delivery unconfirmed</strong> means mallee couldn't tell whether a message arrived. Check the agent's own screen before sending again.</li>
+<li><strong>Delivery unconfirmed</strong> means mallee couldn't tell whether a message arrived. Check the agent's own screen before sending again. <strong>Enter</strong> sends what you typed since, never the earlier message again.</li>
 </ul>
 <nav class="pager" aria-label="Pages"><a class="prev" href="/docs/work-on-a-server/"><small>Previous</small>Work on a server</a><a class="next" href="/docs/worktrees/"><small>Next</small>Worktrees and stacks</a></nav>
 <p class="fine"><a href="https://github.com/built-by-koalas/mallee/blob/main/docs/conversations.md">Edit this page on GitHub</a></p>

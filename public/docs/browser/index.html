@@ -43,7 +43,8 @@
 <li><strong>Start a thread.</strong> Press <strong>New thread</strong> under a project, say what you want, and choose the agent and its model. An agent that nobody has signed in to says so in the list. <strong>In its own copy</strong> leaves your files as they are. <strong>In the folder itself</strong> changes them right away.</li>
 <li><strong>Add a project.</strong> Press <strong>Add a folder…</strong> and choose its folder.</li>
 <li><strong>Write to an agent.</strong> Enter sends, <strong>Shift+Enter</strong> starts a new line. While the agent works, Enter or <strong>Send now</strong> reaches it at once; <strong>Send when done</strong> (<strong>Alt+Enter</strong>, on a Mac <strong>Option+Enter</strong>) waits for it.</li>
-<li><strong>Read its changes.</strong> Press <strong>Changes</strong> at the top of a thread for all changed files in its folder, with their added and removed lines. It is there once the agent has edited files. In the folder itself it lists only what isn't committed yet. If you opened a <a href="/docs/review/">review</a> in that folder, it is there too, and shows what that review covers. Very long changes are cut short, and the page says so. To take them over from its own copy, ask its agent to commit, then merge its branch with git.</li>
+<li><strong>Switch the agent, model or effort.</strong> Press the agent's name under the message box, or <strong>Ctrl+P</strong>. Choose, then press the button beside the line that says what will happen. If the agent is at work, a new model waits until it is done; for another agent, stop this one first. <strong>Compact</strong>, <strong>New conversation</strong> and <strong>Fork to a helper</strong> are there too. For a fork, write the helper's task in the message box first; it works in the same folder. A helper's own agent and model can't be switched in the browser.</li>
+<li><strong>Read its changes.</strong> Press <strong>Changes</strong> at the top of a thread for all changed files in its folder, with their added and removed lines. It is there once the agent has edited files. In the folder itself it lists only what isn't committed yet. If you opened a <a href="/docs/review/">review</a> in that folder, it is there too, and shows what that review covers. Very long changes are cut short, and the page says so. Of a file that can hold secrets, such as <code>.env</code>, it shows the name and the counts, not the lines. To take them over from its own copy, ask its agent to commit, then merge its branch with git.</li>
 <li><strong>Stop an agent</strong> with the square button beside the message box. What it changed so far is kept.</li>
 <li><strong>Answer questions.</strong> Pick an answer, then press <strong>Send answer</strong>. Picking alone sends nothing.</li>
 <li><strong>See who waits for you.</strong> The <strong>Inbox</strong> lists agents that ask something, ended early, or are done and not looked at yet. A helper that is done isn't listed. For agy, grok and opencode 2, and for claude and codex without mallee's hooks, mallee reads "done" from the agent's screen: if you stop one, it can show as done too. pi shows it only with mallee's hooks. The browser tab's title shows a ◆ when someone waits.</li>
@@ -76,13 +77,12 @@
 <ul>
 <li>Searching your threads, and opening older ones the list doesn't show</li>
 <li>Renaming, pinning and archiving threads</li>
-<li>Changing the model, effort or mode of a thread that has begun</li>
-<li>Mallee's own commands, such as <code>/review</code> or <code>/fork</code>. The browser doesn't send these to the agent: it says so, and you keep your words. A skill of your own with the same name can't be called from the browser either. The agent's own commands, such as <code>/compact</code>, you can type; there is no menu for them.</li>
+<li>Changing the mode of a thread that has begun</li>
+<li>Mallee's own commands, such as <code>/review</code> or <code>/fork</code>. The browser doesn't send these to the agent: it says so, and you keep your words. A skill of your own with the same name can't be called from the browser either. The agent's own commands, such as <code>/compact</code>, you can type; there is no menu for all of them.</li>
 <li>Naming a file with <strong>@</strong> from a menu</li>
 <li>Answering in the Inbox. In the browser it takes you to the thread, and you answer there.</li>
 <li>Worktrees and stacks</li>
 <li>Memory</li>
-<li>Forking a thread, or going on with another agent</li>
 <li>Notifications. In the browser only the tab's title shows that someone waits.</li>
 <li>Commenting on a thread's changes. In the browser you can read them.</li>
 <li>Pictures and attachments</li>
