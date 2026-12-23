@@ -18,6 +18,6 @@ python3 -m http.server -d public  # look at it on http://localhost:8000
 
 After a change to the home page, `python3 check_phone.py` plays it as an iPhone lays it out, with Safari's bars.
 
-The tree is a game too (`game.js`, fetched only when somebody presses Play or the koala). `node check_game.mjs` plays its rules without a browser.
+The tree is a game too (`game.js`, fetched once the page stands). `node check_game.mjs` plays its rules without a browser.
 
 The logo is mallee's koala. `node logo/make.mjs` writes its files again from `logo/`.
