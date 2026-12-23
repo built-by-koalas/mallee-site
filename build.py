@@ -15,7 +15,7 @@ NAV = [
                    ("dev-servers", "Keep a dev server running"), ("pick-up-later", "Pick up where you left off"),
                    ("work-on-a-server", "Work on a server")]),
     ("Guides", [("conversations", "Conversations"), ("worktrees", "Worktrees and stacks"), ("review", "Review"),
-                ("jobs", "Jobs and popups"), ("remote", "Other machines"), ("customize", "Customize")]),
+                ("jobs", "Jobs and popups"), ("browser", "In the browser"), ("remote", "Other machines"), ("customize", "Customize")]),
     ("Reference", [("keys", "Keys"), ("commands", "Commands"), ("files", "Files")]),
     ("Help", [("troubleshooting", "Troubleshooting")]),
 ]

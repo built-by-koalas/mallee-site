@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mallee 0.4.5 — timeline</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=a80958ce" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=bcc06598">
+<meta property="og:title" content="mallee 0.4.5">
+<meta property="og:description" content="Mallee is now in your browser too.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=4f49023b">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=9130a134">
+</head>
+<body class="page">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=9e2e2e20" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<main class="doc">
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
+<article class="log">
+  <div class="when">Dec 22, 2026<b>v0.4.5</b></div>
+  <h1>Mallee is now in your browser too</h1>
+  <p>Read your threads, write to your agents and answer their questions there, on the same computer and with the same agents as in the terminal.</p>
+<h3>Install or update</h3>
+<pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/built-by-koalas/mallee/main/install.sh | sh
+</code></pre>
+<p>If you already have mallee, <code>mallee update</code> works too. On Debian, Ubuntu or Fedora, install the new <code>mallee</code> and <code>mallee-desktop</code> packages together.</p>
+<p><strong>Then close and open mallee once.</strong> A mallee still open from before doesn't know what was done in the browser, and could send a waiting message in the middle of an agent's work.</p>
+<h3>Mallee in the browser</h3>
+<p>Run <code>mallee web</code>, or press <strong>Ctrl+Z</strong> then <strong>K</strong> in a thread. <code>mallee web stop</code> closes it, and your agents go on.</p>
+<ul>
+<li><strong>The same threads, live.</strong> You see what each agent says, does and changes, as it happens. <strong>Changes</strong> lists all changed files with their lines. A thread can be open in the terminal and in the browser at once.</li>
+<li><strong>Start work.</strong> Add a folder, press <strong>New thread</strong> and say what you want. The agent works in its own copy, or in the folder itself if you choose that.</li>
+<li><strong>Write now or later.</strong> While an agent works, Enter or <strong>Send now</strong> reaches it at once; <strong>Send when done</strong> waits for it.</li>
+<li><strong>Answer questions.</strong> You pick an answer, and only <strong>Send answer</strong> sends it.</li>
+<li><strong>Inbox.</strong> Who asks you something, who ended early, and who is done.</li>
+</ul>
+<p><strong>What you still do in the terminal:</strong> search, rename and archive threads, change the model of a thread that has begun, approve plans, comment on a thread's changes, send pictures, use shells and jobs, and open threads on other machines. <a href="/docs/browser/">Mallee in the browser</a> has the whole list.</p>
+<h3>Fixed</h3>
+<ul>
+<li><strong>A question takes one answer.</strong> If you answer the same question twice, for example in the terminal and on your phone, only the first answer is sent. The second no longer reaches the agent's next question.</li>
+<li><strong>A number pressed too early no longer leads to a Yes.</strong> If you pressed a number just before the agent's next question could take it, the Enter after it could send the marked choice. Now you have to choose first.</li>
+<li><strong>The Inbox shows an agent's next question sooner.</strong> After you answered an agent there, its next question could take up to 15 seconds to appear.</li>
+<li><strong>Your words are back after a quick look at a sub.</strong> What you were writing is in the message box again when you return; you no longer need <strong>Ctrl+Z</strong>, then <strong>D</strong>.</li>
+<li><strong>Kept words no longer get lost when you open a list right away.</strong> If you opened a list such as <strong>Ctrl+K</strong> just as a thread opened, the words kept for that thread could disappear.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li><strong>A waiting message may need you after a Stop, <code>/model</code> or a very short turn.</strong> Press <strong>Send now</strong> beside it in the browser, or Enter in the terminal. After a Stop, it also follows the next message you send. If you don't want it any more, take it back first.</li>
+<li><strong>We recommend Chrome.</strong> In Safari a new mallee tab may stay empty. Load it again.</li>
+<li><strong>Firefox on Ubuntu shows an error first.</strong> Ubuntu's own Firefox is a snap and can't read the file mallee opens it with. Open the address that <code>mallee web</code> prints in the terminal after 20 seconds.</li>
+<li><strong>Two messages at almost the same time:</strong> if another mallee wrote to the same agent less than 3 seconds ago, yours isn't sent. Mallee says "Another message has just gone there. Send it again in a moment." This holds on the phone too.</li>
+<li><strong>Two helpers asking at the same time:</strong> the browser may not be able to tell their questions apart. The card then says "Answer this one in claude's own terminal. It can't be answered here."</li>
+<li><strong>A very long edit</strong> can be allowed only in the agent's own terminal. In the browser and on the phone you can say no.</li>
+<li><a href="/docs/">Docs</a> · <a href="/docs/troubleshooting/">Troubleshooting</a> · <a href="https://github.com/built-by-koalas/mallee/blob/main/LICENSE">MIT license</a></li>
+</ul>
+  <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.4.5">Download v0.4.5</a></p>
+</article>
+</main>
+<footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
+</body>
+</html>
