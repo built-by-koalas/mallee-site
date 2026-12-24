@@ -74,7 +74,7 @@ sudo dnf install ./mallee-linux-$(uname -m).rpm    # Fedora
 </code></pre>
 <p>It prints <code>mallee 0.1.0</code> or newer. If it says <code>command not found</code>, <code>~/.local/bin</code> isn't on your PATH yet. If it prints an older version, run <code>mallee version</code>: it lists every copy on your PATH, and the first one wins.</p>
 <h2 id="agent-hooks">Agent hooks</h2>
-<p>The first time mallee starts, it adds small hooks to your agents' settings. They tell mallee when an agent is working, waiting for you, or done, and which conversation it has open. To see what it would change first:</p>
+<p>The first time mallee starts, it adds small hooks to your agents' settings. They tell mallee when an agent is working, waiting for you, or done, and which thread it has open. To see what it would change first:</p>
 <pre><code class="language-sh">mallee hooks on --dry-run
 </code></pre>
 <p>To say no, run <code>mallee hooks off</code> before you start mallee. The same command takes them out later. <code>mallee hooks status</code> shows where they stand.</p>

@@ -30,7 +30,7 @@
 mallee
 </code></pre>
 <p>Mallee opens on <strong>koala's home</strong>: the actions you'll use most, with their keys.</p>
-<p><img alt="koala's home" src="/assets/screens/home.png?v=9daccf6f" /></p>
+<p><img alt="koala's home" src="/assets/screens/home.png?v=17cf46dd" /></p>
 <table>
 <thead>
 <tr>
@@ -46,9 +46,9 @@ mallee
 <td>Hand the task to koala, which runs agents for you</td>
 </tr>
 <tr>
-<td>Resume conversation</td>
+<td>Resume thread</td>
 <td><strong>Ctrl+Z</strong> then <strong>L</strong></td>
-<td>Pick up any earlier conversation in this project</td>
+<td>Pick up any earlier thread in this project</td>
 </tr>
 <tr>
 <td>New worktree</td>
@@ -63,13 +63,13 @@ mallee
 <tr>
 <td>Find commands</td>
 <td><strong>Ctrl+K</strong></td>
-<td>Every command and conversation, searchable</td>
+<td>Every command and thread, searchable</td>
 </tr>
 </tbody>
 </table>
-<h2 id="2-start-a-conversation">2. Start a conversation</h2>
-<p>Type what you want done and press <strong>Enter</strong>. To talk to one agent directly, open <strong>New conversation</strong>: pick the agent along the top with <strong>←</strong> <strong>→</strong> and type the task.</p>
-<p><img alt="New conversation, with claude selected" src="/assets/screens/new-conversation.png?v=5ea698fa" /></p>
+<h2 id="2-start-a-thread">2. Start a thread</h2>
+<p>Type what you want done and press <strong>Enter</strong>. To talk to one agent directly, open <strong>New thread</strong>: pick the agent along the top with <strong>←</strong> <strong>→</strong> and type the task.</p>
+<p><img alt="New thread, with claude selected" src="/assets/screens/new-conversation.png?v=3894578a" /></p>
 <p>While it works, <strong>Enter</strong> sends more and steers it, <strong>Esc</strong> stops its current turn, and <strong>Shift+Enter</strong> (or <strong>Ctrl+J</strong>) adds a new line. <strong>Tab</strong> on an empty prompt picks another agent or model.</p>
 <h2 id="3-give-the-task-a-worktree">3. Give the task a worktree</h2>
 <p>So agents never edit over each other, give each task its own checkout. Press <strong>Ctrl+Z</strong> then <strong>W</strong> for <strong>Worktrees</strong>, then <strong>n</strong>. Type a branch name and press <strong>Enter</strong>; <strong>Enter</strong> again opens it.</p>
@@ -79,13 +79,13 @@ mallee
 <h2 id="4-watch-it-work">4. Watch it work</h2>
 <p><strong>Ctrl+Q</strong> then <strong>V</strong> shows the agent's own terminal: the same session, live. Type there for anything mallee doesn't show. <strong>F12</strong> or <strong>Ctrl+\</strong> comes back.</p>
 <p><img alt="Claude Code's own screen" src="/assets/screens/agent-terminal.png?v=e6261aad" /></p>
-<p>When it needs you, the question appears in the conversation. Pick an answer with the arrows and <strong>Enter</strong>. <strong>Ctrl+L</strong> lists everything waiting on you, across worktrees.</p>
+<p>When it needs you, the question appears in the thread. Pick an answer with the arrows and <strong>Enter</strong>. <strong>Ctrl+L</strong> lists everything waiting on you, across worktrees.</p>
 <h2 id="5-review-what-changed">5. Review what changed</h2>
 <p>Press <strong>Ctrl+R</strong>. Files on one side, the diff on the other; move with the arrows or vim's keys. Type <code>/fix</code> to send what the review found back to the agent.</p>
-<p><img alt="Review beside the conversation" src="/assets/screens/review.png?v=34fbed82" /></p>
+<p><img alt="Review beside the thread" src="/assets/screens/review.png?v=34fbed82" /></p>
 <h2 id="6-leave-and-come-back">6. Leave, and come back</h2>
 <p>Press <strong>Ctrl+C</strong> twice or type <code>/quit</code>. Your agents keep running in tmux. Run <code>mallee</code> again and you're back where you were.</p>
-<p><img alt="A finished conversation" src="/assets/screens/conversation.png?v=86bff593" /></p>
+<p><img alt="A finished thread" src="/assets/screens/conversation.png?v=8adc0811" /></p>
 <h2 id="next-steps">Next steps</h2>
 <ul>
 <li><a href="/docs/concepts/">How mallee works</a>: koala, agents, worktrees and sessions.</li>
@@ -95,7 +95,7 @@ mallee
 <nav class="pager" aria-label="Pages"><a class="prev" href="/docs/install/"><small>Previous</small>Install</a><a class="next" href="/docs/concepts/"><small>Next</small>How mallee works</a></nav>
 <p class="fine"><a href="https://github.com/built-by-koalas/mallee/blob/main/docs/getting-started.md">Edit this page on GitHub</a></p>
 </main>
-<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#1-open-a-project">1. Open a project</a></li><li><a href="#2-start-a-conversation">2. Start a conversation</a></li><li><a href="#3-give-the-task-a-worktree">3. Give the task a worktree</a></li><li><a href="#4-watch-it-work">4. Watch it work</a></li><li><a href="#5-review-what-changed">5. Review what changed</a></li><li><a href="#6-leave-and-come-back">6. Leave, and come back</a></li><li><a href="#next-steps">Next steps</a></li></ul></aside>
+<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#1-open-a-project">1. Open a project</a></li><li><a href="#2-start-a-thread">2. Start a thread</a></li><li><a href="#3-give-the-task-a-worktree">3. Give the task a worktree</a></li><li><a href="#4-watch-it-work">4. Watch it work</a></li><li><a href="#5-review-what-changed">5. Review what changed</a></li><li><a href="#6-leave-and-come-back">6. Leave, and come back</a></li><li><a href="#next-steps">Next steps</a></li></ul></aside>
 </div>
 <script src="/assets/docs.js?v=1a0bf182" defer></script>
 </body>

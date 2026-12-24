@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mallee 0.6.1: live usage, better pickers, and changed pictures — timeline</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=a80958ce" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=bcc06598">
+<meta property="og:title" content="mallee 0.6.1: live usage, better pickers, and changed pictures">
+<meta property="og:description" content="Live usage, better model pickers, and pictures in Changes.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=4f49023b">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=9130a134">
+</head>
+<body class="page">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=9e2e2e20" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<main class="doc">
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
+<article class="log">
+  <div class="when">Dec 24, 2026<b>v0.6.1</b></div>
+  <h1>Live usage, better model pickers, and pictures in Changes</h1>
+  <p><strong>Usage refreshes while open, model pickers show what is left of your plan, Changes displays changed pictures before and after, and everything is now called a thread.</strong></p>
+<h3>Install or update</h3>
+<pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/built-by-koalas/mallee/main/install.sh | sh
+</code></pre>
+<p>If you already have mallee, run <code>mallee update</code>. <strong>Then close and open mallee once, and run <code>mallee web</code> again.</strong></p>
+<h3>Usage</h3>
+<ul>
+<li><strong>The Usage page refreshes every 15 seconds while open,</strong> in both the terminal and the browser, and shows how old its numbers are (<code>updated just now</code>, or <code>N s / min / h / d ago</code>). Closed, it does no work.</li>
+<li><strong>Terminal and browser share the same layout and words:</strong> plan limits on top, days below (<code>Yesterday</code> for the day before today), and rows opening into their threads by Agent, Project, Model, and Day.</li>
+<li><strong>At 80×24 in the terminal,</strong> days and total share a row so all limits still fit.</li>
+<li><strong>Today after midnight</strong> no longer claims it was counted just now before anything is counted, and picking another range reads at once and shows <code>Counting</code>.</li>
+</ul>
+<h3>Model picker and switching</h3>
+<ul>
+<li><strong>New thread in the browser uses the same searchable list as Ctrl-P.</strong> Default stands first, unavailable models stand last with the reason, and typing in either Ctrl-P or New thread ranks exact names, prefixes, and partial names ahead of descriptions.</li>
+<li><strong>What is left of your plan</strong> shows beside models in Ctrl-P, New thread, <code>mallee agents</code>, and MCP. Both Ctrl-P and New thread update their model lists live as agents report in or change.</li>
+<li><strong>Switching uses the same words</strong> in the browser and the terminal.</li>
+</ul>
+<h3>In the browser</h3>
+<ul>
+<li><strong>Changes shows changed pictures before and after</strong> (PNG, JPEG, WebP, GIF, up to 5 MB and 16 million pixels). New, deleted, and renamed files are marked from the start, and a picture you already checked flags if it changes again.</li>
+<li><strong>Pictures pasted or dropped while a thread opens, starts, stops, or reconnects are held instead of lost.</strong> They appear by name, can be removed, and attach as soon as the thread can take files; Send, "Send when done", and Fork wait for them.</li>
+<li><strong>Words, cards, command boxes, code blocks, Changes, and model lists line up</strong> on shared left and right edges, and the phone's Back button stays inside the window.</li>
+<li><strong>Canvas scrolls to the very end of a thread,</strong> so a question's Send button no longer falls below the edge.</li>
+<li><strong>Long threads open faster</strong> in the browser by sharing one tooltip across the page and drawing row menu dots in CSS.</li>
+<li><strong>opencode's <code>ask</code> mode</strong> notes that asking covers commands and edits.</li>
+</ul>
+<h3>Terminal and grok</h3>
+<ul>
+<li><strong>One name everywhere: thread.</strong> <code>New thread</code>, <code>Resume thread</code>, and <code>thread</code> replace <code>conversation</code> in the terminal, browser, and docs.</li>
+<li><strong>Ctrl-K</strong> still finds commands by <code>conversation</code>, adds the sidebar's rows (<code>New thread</code>, <code>Notes</code>, <code>Designs</code>, <code>Machines</code>), and calls <code>/clear</code> <code>Clear this thread</code> so no two rows share a name.</li>
+<li><strong>F1 help and the layout box</strong> clear whole rows so nothing behind them shows at 80 columns.</li>
+<li><strong>Grok Build 2.0.25</strong> works in wide panes with its sidebar, starts with long memory, keeps the model you chose when resumed, answers trust prompts, timestamps what was asked, and records step output, failures, commits, and diffs like claude does.</li>
+<li><strong>opencode in <code>ask</code> or <code>plan</code> mode</strong> refuses to start, resume, fork, or send when opencode's configuration would let tools run without asking or cannot be verified.</li>
+</ul>
+<h3>Mended</h3>
+<ul>
+<li><strong>A second click on Send as Stop appears</strong> no longer stops the work you just started, even when the machine is slow.</li>
+<li><strong>A queued message that Mallee refuses</strong> now shows why at its row instead of only <code>Waits for you</code>.</li>
+<li><strong><code>mallee sub model --now</code> on a working helper</strong> no longer leaves it stopped on its old model when a switch fails.</li>
+<li><strong>Trying to switch another lead's helper</strong> now says who can switch it.</li>
+<li><strong>Clicking the Model button in the browser</strong> closes its list and keeps it closed; Esc returns focus to the button.</li>
+<li><strong>Worktrees created at the same time</strong> no longer pick the same folder.</li>
+</ul>
+<h3>Team page (experimental)</h3>
+<ul>
+<li><strong>A new Team page in the terminal (open from Ctrl-K)</strong> lets you start a team, join one, invite and admit members, and read and write your relay's shared threads under a line showing who can read them.</li>
+<li><strong>Posts held while offline stay listed</strong> and can be confirmed or thrown away (<code>Ctrl-D</code> twice on the Team page, or <code>mallee relay drop</code>). If the readers change before you send, Mallee names who was added and asks for a second Enter.</li>
+<li><strong>In <code>mallee relay</code>,</strong> <code>post</code> and <code>queue</code> show readers by name and check their review code before sending, and taking a grant away says who can still read by another grant.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li><strong>While your recovery kit is on the screen,</strong> any program that may read your terminal can read it, agents too. Start a team while none is at work.</li>
+<li><strong>A team thread is made and shared by command so far;</strong> posts carry no time yet.</li>
+<li><strong>The browser starts in Canvas</strong> unless you chose Chat. <strong>The terminal still starts in Chat</strong> unless you chose Canvas.</li>
+<li><strong>Only claude takes files</strong> so far. For other agents mallee says so and sends nothing.</li>
+<li><strong>A fork takes no file.</strong></li>
+<li><strong>Deleting a thread doesn't delete its pictures at once.</strong></li>
+<li><strong>Automatic refresh on Usage</strong> reads local and already-fetched numbers; agy and grok limits are fetched only when you ask.</li>
+<li><strong>opencode's <code>ask</code> mode</strong> asks before commands and edits; web access, reads outside the project, MCP tools, and plugins follow opencode's own defaults.</li>
+</ul>
+  <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.6.1">Download v0.6.1</a></p>
+</article>
+</main>
+<footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
+</body>
+</html>

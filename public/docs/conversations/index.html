@@ -23,14 +23,14 @@
 <nav><p class="nav-group">Getting started</p><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/install/">Install</a></li><li><a href="/docs/getting-started/">Your first change</a></li></ul><p class="nav-group">Concepts</p><ul><li><a href="/docs/concepts/">How mallee works</a></li></ul><p class="nav-group">Use cases</p><ul><li><a href="/docs/fix-a-bug/">Fix a bug</a></li><li><a href="/docs/parallel-work/">Several things at once</a></li><li><a href="/docs/compare-agents/">Compare two agents</a></li><li><a href="/docs/stacked-changes/">Stacked changes</a></li><li><a href="/docs/review-a-pull-request/">Review a pull request</a></li><li><a href="/docs/dev-servers/">Keep a dev server running</a></li><li><a href="/docs/pick-up-later/">Pick up where you left off</a></li><li><a href="/docs/work-on-a-server/">Work on a server</a></li></ul><p class="nav-group">Guides</p><ul><li><a href="/docs/conversations/" aria-current=page>Conversations</a></li><li><a href="/docs/worktrees/">Worktrees and stacks</a></li><li><a href="/docs/review/">Review</a></li><li><a href="/docs/jobs/">Jobs and popups</a></li><li><a href="/docs/browser/">In the browser</a></li><li><a href="/docs/remote/">Other machines</a></li><li><a href="/docs/customize/">Customize</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="/docs/keys/">Keys</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/files/">Files</a></li></ul><p class="nav-group">Help</p><ul><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></nav>
 </aside>
 <main class="docs-body">
-<h1 id="conversations">Conversations</h1>
+<h1 id="threads">Threads</h1>
 <h2 id="start-one">Start one</h2>
 <ul>
 <li><strong>Talk to koala:</strong> run <code>mallee</code> and type. koala runs other agents for you, across projects.</li>
-<li><strong>One agent, here:</strong> run <code>mallee --here</code>, <code>mallee claude</code> or <code>mallee codex</code>, or open <strong>New conversation</strong> and pick the agent with <strong>←</strong> <strong>→</strong>. <code>mallee claude --new</code> always starts a fresh Claude session.</li>
+<li><strong>One agent, here:</strong> run <code>mallee --here</code>, <code>mallee claude</code> or <code>mallee codex</code>, or open <strong>New thread</strong> and pick the agent with <strong>←</strong> <strong>→</strong>. <code>mallee claude --new</code> always starts a fresh Claude session.</li>
 </ul>
-<p><img alt="New conversation: pick the agent, then say what it should do" src="/assets/screens/new-conversation.png?v=5ea698fa" /></p>
-<p>With an empty prompt, <strong>Tab</strong> opens the panel with agent, model and effort. <strong>↑</strong> <strong>↓</strong> go from row to row, <strong>←</strong> <strong>→</strong> choose, and typing searches the models of every agent, the commands, the conversations and the files. <strong>Enter</strong> applies it; <strong>Esc</strong> goes back to your draft.</p>
+<p><img alt="New thread: pick the agent, then say what it should do" src="/assets/screens/new-conversation.png?v=3894578a" /></p>
+<p>With an empty prompt, <strong>Tab</strong> opens the panel with agent, model and effort. <strong>↑</strong> <strong>↓</strong> go from row to row, <strong>←</strong> <strong>→</strong> choose, and typing searches the models of every agent, the commands, the threads and the files. <strong>Enter</strong> applies it; <strong>Esc</strong> goes back to your draft.</p>
 <p>A line under the choices says what a model is for. To have your own word there, write it in <code>~/.config/mallee/models.toml</code>; a model marked <code>never</code> is not started or switched to:</p>
 <pre><code class="language-toml">&quot;claude:opus&quot; = &quot;first choice for the shop&quot;
 &quot;*:*fable*&quot; = &quot;never&quot;
@@ -84,9 +84,9 @@
 </tbody>
 </table>
 <p><strong>Ctrl+N</strong> switches between two layouts without touching your draft: <strong>Canvas</strong> reads like a page, with your next line under the last reply; <strong>Chat</strong> labels each message with who said it and keeps the composer at the bottom.</p>
-<p><img alt="The same conversation in Chat" src="/assets/screens/chat.png?v=40e3da1b" /></p>
+<p><img alt="The same thread in Chat" src="/assets/screens/chat.png?v=40e3da1b" /></p>
 <h2 id="answer-questions">Answer questions</h2>
-<p>When an agent asks something, the question appears in the conversation with its choices.</p>
+<p>When an agent asks something, the question appears in the thread with its choices.</p>
 <ul>
 <li>A new question comes with nothing chosen, and <strong>Enter</strong> alone doesn't answer it. <strong>↑</strong> <strong>↓</strong> choose, then <strong>Enter</strong> sends. A click answers at once, and so does a number, but only when the question has stood there for a moment. Where you can also type your own answer, the number marks the choice and <strong>Enter</strong> sends it; type on ("10 minutes") and it is your answer.</li>
 <li>On a checklist, <strong>Space</strong> ticks options, then <strong>Enter</strong> continues. At least one has to be ticked. <strong>Backspace</strong> resets them.</li>
@@ -146,34 +146,34 @@
 <h2 id="read-the-agents-own-screen">Read the agent's own screen</h2>
 <p><strong>Ctrl+Q</strong> then <strong>V</strong> (or <strong>Ctrl+\</strong>) shows the agent's own terminal, live; type there for anything mallee doesn't show. <strong>F12</strong>, <strong>Ctrl+\</strong> or a click on <strong>Back to Mallee</strong> returns. The agent keeps running either way. Where an agent may be asking something, <strong>Enter</strong> doesn't open its terminal: a second Enter could answer there. The note says to press <strong>Ctrl+\</strong>.</p>
 <p><img alt="Claude Code's own screen" src="/assets/screens/agent-terminal.png?v=e6261aad" /></p>
-<p><strong>Ctrl+O</strong> shows or hides tool calls and <strong>Ctrl+T</strong> the agent's thinking. <strong>Ctrl+G</strong> reads the conversation: <strong>v</strong> to select, <strong>y</strong> to copy, <strong>c</strong> to comment, <strong>m</strong> to remember.</p>
-<h2 id="find-an-old-conversation">Find an old conversation</h2>
+<p><strong>Ctrl+O</strong> shows or hides tool calls and <strong>Ctrl+T</strong> the agent's thinking. <strong>Ctrl+G</strong> reads the thread: <strong>v</strong> to select, <strong>y</strong> to copy, <strong>c</strong> to comment, <strong>m</strong> to remember.</p>
+<h2 id="find-an-old-thread">Find an old thread</h2>
 <ul>
-<li><strong>Ctrl+Z</strong> then <strong>L</strong> lists this project's conversations, across worktrees and agents.</li>
+<li><strong>Ctrl+Z</strong> then <strong>L</strong> lists this project's threads, across worktrees and agents.</li>
 </ul>
-<p><img alt="This project's conversations" src="/assets/screens/conversations.png?v=7a9d3100" /></p>
+<p><img alt="This project's threads" src="/assets/screens/conversations.png?v=12fdf0d3" /></p>
 <ul>
-<li><strong>Ctrl+K</strong> on an empty prompt searches commands and conversations together.</li>
+<li><strong>Ctrl+K</strong> on an empty prompt searches commands and threads together.</li>
 <li><strong>↑</strong> on an empty home prompt walks back through recent ones.</li>
 <li>From a shell: <code>mallee thread search &lt;words&gt;</code>, then <code>mallee thread show &lt;id&gt;</code>.</li>
 </ul>
-<p>To archive one, focus the sidebar (<strong>Ctrl+Z</strong> then <strong>E</strong>), select it and press <strong>a</strong>. Archived conversations fold into <strong>Archived</strong>; <strong>Restore</strong> brings one back. Archiving never stops an agent.</p>
-<p><strong>Delete…</strong> in the menu of a conversation (<strong>.</strong>) moves its file to <code>~/.local/share/mallee/deleted</code>, and search forgets it. mallee refuses while an agent has the conversation open, or may have it open, and when something was written to it after you were asked. An agent that runs outside tmux isn't seen: mallee notices it only by what it writes, so close it before you delete.</p>
+<p>To archive one, focus the sidebar (<strong>Ctrl+Z</strong> then <strong>E</strong>), select it and press <strong>a</strong>. Archived threads fold into <strong>Archived</strong>; <strong>Restore</strong> brings one back. Archiving never stops an agent.</p>
+<p><strong>Delete…</strong> in the menu of a thread (<strong>.</strong>) moves its file to <code>~/.local/share/mallee/deleted</code>, and search forgets it. mallee refuses while an agent has the thread open, or may have it open, and when something was written to it after you were asked. An agent that runs outside tmux isn't seen: mallee notices it only by what it writes, so close it before you delete.</p>
 <h2 id="subagents">Subagents</h2>
 <p>koala, or any agent with a shell, can start other agents as its <strong>subs</strong> with <code>mallee sub start &lt;agent&gt; "&lt;task&gt;"</code>. <strong>Ctrl+S</strong> shows them, <strong>Ctrl+F</strong> forks the current thread to a new sub, and <strong>Ctrl+←</strong> <strong>→</strong> moves between an agent and its subs. See <code>mallee sub</code> in <a href="/docs/commands/#subagents">Commands</a>.</p>
 <h2 id="memory">Memory</h2>
-<p>Facts that should outlast a conversation, such as a convention or a decision, can be kept with <code>mallee memory add "&lt;one sentence&gt;"</code>. Every agent mallee starts here is given them. Never keep secrets there.</p>
+<p>Facts that should outlast a thread, such as a convention or a decision, can be kept with <code>mallee memory add "&lt;one sentence&gt;"</code>. Every agent mallee starts here is given them. Never keep secrets there.</p>
 <h2 id="recover">Recover</h2>
 <ul>
 <li><strong>Ctrl+Z</strong> then <strong>R</strong> reconnects to an agent that exited.</li>
-<li>What you typed and didn't send is in the prompt again when you open the thread. Queued messages wait there too. If the agent has ended, your next message starts it again in the same conversation.</li>
+<li>What you typed and didn't send is in the prompt again when you open the thread. Queued messages wait there too. If the agent has ended, your next message starts it again in the same thread.</li>
 <li><strong>Ctrl+Z</strong> then <strong>D</strong> brings back a draft, for example after a crash. It never sends anything. A queued message that may have gone out just as mallee ended is there too, for you to check and send. Drafts are kept in a private file under <code>~/.config/mallee/terminal-drafts</code> until they're sent or cleared.</li>
 <li><strong>Delivery unconfirmed</strong> means mallee couldn't tell whether a message arrived. Check the agent's own screen before sending again. <strong>Enter</strong> sends what you typed since, never the earlier message again.</li>
 </ul>
 <nav class="pager" aria-label="Pages"><a class="prev" href="/docs/work-on-a-server/"><small>Previous</small>Work on a server</a><a class="next" href="/docs/worktrees/"><small>Next</small>Worktrees and stacks</a></nav>
 <p class="fine"><a href="https://github.com/built-by-koalas/mallee/blob/main/docs/conversations.md">Edit this page on GitHub</a></p>
 </main>
-<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#start-one">Start one</a></li><li><a href="#write-and-send">Write and send</a></li><li><a href="#answer-questions">Answer questions</a></li><li><a href="#read-the-projects-notes">Read the project's notes</a></li><li><a href="#read-the-agents-own-screen">Read the agent's own screen</a></li><li><a href="#find-an-old-conversation">Find an old conversation</a></li><li><a href="#subagents">Subagents</a></li><li><a href="#memory">Memory</a></li><li><a href="#recover">Recover</a></li></ul></aside>
+<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#start-one">Start one</a></li><li><a href="#write-and-send">Write and send</a></li><li><a href="#answer-questions">Answer questions</a></li><li><a href="#read-the-projects-notes">Read the project's notes</a></li><li><a href="#read-the-agents-own-screen">Read the agent's own screen</a></li><li><a href="#find-an-old-thread">Find an old thread</a></li><li><a href="#subagents">Subagents</a></li><li><a href="#memory">Memory</a></li><li><a href="#recover">Recover</a></li></ul></aside>
 </div>
 <script src="/assets/docs.js?v=1a0bf182" defer></script>
 </body>

@@ -30,14 +30,14 @@
 <pre><code class="language-sh">mallee sub start claude,codex --name search &quot;why does an empty search return every product? Don't change anything; explain and propose a fix&quot;
 mallee sub wait search-claude search-codex
 </code></pre>
-<p>Each gets the same task, in its own conversation. <code>wait</code> prints what each said. For code changes, give each its own worktree so they don't edit the same files:</p>
+<p>Each gets the same task, in its own thread. <code>wait</code> prints what each said. For code changes, give each its own worktree so they don't edit the same files:</p>
 <pre><code class="language-sh">mallee sub start claude --worktree empty-search-claude &quot;make an empty search return nothing, and test it&quot;
 mallee sub start codex --worktree empty-search-codex &quot;make an empty search return nothing, and test it&quot;
 </code></pre>
 <p>Then review each worktree with <strong>Ctrl+R</strong> and keep the better one.</p>
-<h2 id="switch-agent-or-model-for-one-conversation">Switch agent or model for one conversation</h2>
-<p>Press <strong>Ctrl+P</strong>, or <strong>Tab</strong> with an empty prompt: agent, model and effort. <strong>↑</strong> <strong>↓</strong> go from row to row, <strong>←</strong> <strong>→</strong> choose; type to find a model, a command, a conversation or a file. A line says what will happen before you press Enter.</p>
-<p><img alt="The model picker" src="/assets/screens/models.png?v=ae52faad" /></p>
+<h2 id="switch-agent-or-model-for-one-thread">Switch agent or model for one thread</h2>
+<p>Press <strong>Ctrl+P</strong>, or <strong>Tab</strong> with an empty prompt: agent, model and effort. <strong>↑</strong> <strong>↓</strong> go from row to row, <strong>←</strong> <strong>→</strong> choose; type to find a model, a command, a thread or a file. A line says what will happen before you press Enter.</p>
+<p><img alt="The model picker" src="/assets/screens/models.png?v=3f2676f2" /></p>
 <h2 id="a-second-opinion-on-a-change">A second opinion on a change</h2>
 <p>Hand one agent's result to another for review:</p>
 <pre><code class="language-sh">mallee sub pass search-claude search-codex &quot;review this change; list anything wrong with file and line&quot;
@@ -46,7 +46,7 @@ mallee sub start codex --worktree empty-search-codex &quot;make an empty search 
 <nav class="pager" aria-label="Pages"><a class="prev" href="/docs/parallel-work/"><small>Previous</small>Several things at once</a><a class="next" href="/docs/stacked-changes/"><small>Next</small>Stacked changes</a></nav>
 <p class="fine"><a href="https://github.com/built-by-koalas/mallee/blob/main/docs/compare-agents.md">Edit this page on GitHub</a></p>
 </main>
-<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#ask-both">Ask both</a></li><li><a href="#switch-agent-or-model-for-one-conversation">Switch agent or model for one conversation</a></li><li><a href="#a-second-opinion-on-a-change">A second opinion on a change</a></li></ul></aside>
+<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#ask-both">Ask both</a></li><li><a href="#switch-agent-or-model-for-one-thread">Switch agent or model for one thread</a></li><li><a href="#a-second-opinion-on-a-change">A second opinion on a change</a></li></ul></aside>
 </div>
 <script src="/assets/docs.js?v=1a0bf182" defer></script>
 </body>

@@ -26,21 +26,21 @@
 <h1 id="pick-up-where-you-left-off">Pick up where you left off</h1>
 <p>Mallee runs your agents in tmux, so closing the terminal stops nothing. Coming back tomorrow, everything is where it was.</p>
 <h2 id="come-back">Come back</h2>
-<p>Run <code>mallee</code> in the project. koala's home has <strong>Resume conversation</strong> at the top: <strong>Ctrl+Z</strong> then <strong>L</strong>.</p>
-<p><img alt="This project's conversations" src="/assets/screens/conversations.png?v=7a9d3100" /></p>
-<p><strong>Enter</strong> takes a conversation up again with its agent. <strong>Tab</strong> hands it to a different agent.</p>
-<h2 id="find-an-old-conversation">Find an old conversation</h2>
+<p>Run <code>mallee</code> in the project. koala's home has <strong>Resume thread</strong> at the top: <strong>Ctrl+Z</strong> then <strong>L</strong>.</p>
+<p><img alt="This project's threads" src="/assets/screens/conversations.png?v=12fdf0d3" /></p>
+<p><strong>Enter</strong> takes a thread up again with its agent. <strong>Tab</strong> hands it to a different agent.</p>
+<h2 id="find-an-old-thread">Find an old thread</h2>
 <ul>
-<li><strong>Ctrl+K</strong> on an empty prompt searches commands and conversations together.</li>
-<li><strong>Ctrl+Z</strong> then <strong>P</strong> lists your projects, each with its conversations.</li>
-<li>From a shell, <code>mallee thread search &lt;words&gt;</code> finds the turns that said them, in every agent's conversations.</li>
+<li><strong>Ctrl+K</strong> on an empty prompt searches commands and threads together.</li>
+<li><strong>Ctrl+Z</strong> then <strong>P</strong> lists your projects, each with its threads.</li>
+<li>From a shell, <code>mallee thread search &lt;words&gt;</code> finds the turns that said them, in every agent's threads.</li>
 </ul>
-<p><img alt="Projects, and the conversations of the selected one" src="/assets/screens/projects.png?v=761b30ca" /></p>
-<p><img alt="Ctrl+K: commands and conversations" src="/assets/screens/find.png?v=6831e6e1" /></p>
+<p><img alt="Projects, and the threads of the selected one" src="/assets/screens/projects.png?v=761b30ca" /></p>
+<p><img alt="Ctrl+K: commands and threads" src="/assets/screens/find.png?v=6831e6e1" /></p>
 <h2 id="ask-why">Ask why</h2>
-<p><code>mallee thread why src/search.js:5</code> finds the conversation that made the commit that changed that line, and what was asked. It works with a commit too: <code>mallee thread why a1b2c3d</code>.</p>
+<p><code>mallee thread why src/search.js:5</code> finds the thread that made the commit that changed that line, and what was asked. It works with a commit too: <code>mallee thread why a1b2c3d</code>.</p>
 <h2 id="keep-what-matters">Keep what matters</h2>
-<p>Decisions that should outlast a conversation, such as <em>"tests use node --test, not jest"</em>, go in memory:</p>
+<p>Decisions that should outlast a thread, such as <em>"tests use node --test, not jest"</em>, go in memory:</p>
 <pre><code class="language-sh">mallee memory add &quot;Tests use node --test, not jest&quot;
 </code></pre>
 <p>Every agent mallee starts here is told them. Agents can add to it too when you settle something.</p>
@@ -49,7 +49,7 @@
 <nav class="pager" aria-label="Pages"><a class="prev" href="/docs/dev-servers/"><small>Previous</small>Keep a dev server running</a><a class="next" href="/docs/work-on-a-server/"><small>Next</small>Work on a server</a></nav>
 <p class="fine"><a href="https://github.com/built-by-koalas/mallee/blob/main/docs/pick-up-later.md">Edit this page on GitHub</a></p>
 </main>
-<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#come-back">Come back</a></li><li><a href="#find-an-old-conversation">Find an old conversation</a></li><li><a href="#ask-why">Ask why</a></li><li><a href="#keep-what-matters">Keep what matters</a></li><li><a href="#lost-a-draft">Lost a draft?</a></li></ul></aside>
+<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#come-back">Come back</a></li><li><a href="#find-an-old-thread">Find an old thread</a></li><li><a href="#ask-why">Ask why</a></li><li><a href="#keep-what-matters">Keep what matters</a></li><li><a href="#lost-a-draft">Lost a draft?</a></li></ul></aside>
 </div>
 <script src="/assets/docs.js?v=1a0bf182" defer></script>
 </body>

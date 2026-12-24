@@ -48,7 +48,7 @@
 </tr>
 <tr>
 <td><code>mallee &lt;agent&gt; --new</code></td>
-<td>A fresh conversation with it</td>
+<td>A fresh thread with it</td>
 </tr>
 <tr>
 <td><code>mallee --model &lt;m&gt; --effort &lt;e&gt; --say "&lt;task&gt;"</code></td>
@@ -100,9 +100,9 @@
 </tr>
 </tbody>
 </table>
-<p>After a restart of your computer or of tmux, <code>mallee</code> asks once in your terminal, before it opens: <strong>These were working. Go on?</strong> It lists the agents that were at work or asking something, and their leads. Only <strong>y</strong> starts them again, on their conversations, in plan mode if they were in it and else asking for leave, also where they didn’t before. Nothing is sent to them. Anything else starts nothing, and <code>mallee sub resume</code> lists them (for one with no name, give the conversation’s id at the end of its row). Not offered: an agent that you ended through mallee, one on another machine, a headless one, and agy and grok.</p>
+<p>After a restart of your computer or of tmux, <code>mallee</code> asks once in your terminal, before it opens: <strong>These were working. Go on?</strong> It lists the agents that were at work or asking something, and their leads. Only <strong>y</strong> starts them again, on their threads, in plan mode if they were in it and else asking for leave, also where they didn’t before. Nothing is sent to them. Anything else starts nothing, and <code>mallee sub resume</code> lists them (for one with no name, give the thread’s id at the end of its row). Not offered: an agent that you ended through mallee, one on another machine, a headless one, and agy and grok.</p>
 <h3 id="your-own-prices-and-what-your-plans-cost">Your own prices, and what your plans cost</h3>
-<p><code>mallee usage</code> and the usage page work with the makers' public API prices. For a model that has none, or another price for you, write yours into <code>~/.config/mallee/prices.toml</code>, in dollars for a million tokens. Without <code>cached</code> and <code>cache_write</code> those tokens count as <code>input</code>. Write what you pay for a plan in a month under <code>[plans]</code>, for all your accounts with that agent together, and 30 days are compared with it: "claude about 1.5x its plan". Mallee guesses no plan's price.</p>
+<p><code>mallee usage</code> and the usage page work with the makers' public API prices. For a model that has none, or another price for you, write yours into <code>~/.config/mallee/prices.toml</code>, in dollars for a million tokens. Without <code>cached</code> and <code>cache_write</code> those tokens count as <code>input</code>. Write what you pay for a plan in a month under <code>[plans]</code>, for all your accounts with that agent together, and 30 days are compared with it: "claude about 1.5× its plan". Mallee guesses no plan's price.</p>
 <pre><code class="language-toml">[prices.&quot;glm-6&quot;]
 input = 1
 cached = 0.25
@@ -214,7 +214,7 @@ claude = 100
 <p><strong>What Mallee can't make sure.</strong> An agent runs as you, on your computer. Mallee refuses an answer that comes from a command, and that stops mistakes and shortcuts. It doesn't stop an agent that sets out to get around it. Such an agent can press keys in Mallee's own terminal through tmux, ask Mallee for a browser address, change the files a run is kept in, or do without Mallee and merge by itself.</p>
 <p>Mallee knows a plan's own question from claude, codex and grok. If opencode, agy or pi asks whether to start on a plan, Mallee takes it for any other question, and the agent that started it can answer. <code>mallee connect</code> and <code>mallee serve</code> started by an agent give only the answers a command may give; a browser address that an agent asked for is not held back.</p>
 <p>If that must not happen, the lock has to be somewhere the agent can't reach. Run agents as another user or on another machine, or protect the branch where it is hosted, with an approval whose login isn't on this computer.</p>
-<h2 id="conversations">Conversations</h2>
+<h2 id="threads">Threads</h2>
 <table>
 <thead>
 <tr>
@@ -225,7 +225,7 @@ claude = 100
 <tbody>
 <tr>
 <td><code>mallee thread list [--agent a]</code></td>
-<td>This repository's conversations, every agent's</td>
+<td>This repository's threads, every agent's</td>
 </tr>
 <tr>
 <td><code>mallee thread search &lt;words&gt; [--all]</code></td>
@@ -245,7 +245,7 @@ claude = 100
 </tr>
 <tr>
 <td><code>mallee thread why &lt;file:line \| commit&gt;</code></td>
-<td>The conversation that made that change</td>
+<td>The thread that made that change</td>
 </tr>
 <tr>
 <td><code>mallee memory list \| add "&lt;fact&gt;" \| rm &lt;n&gt;</code></td>
@@ -262,12 +262,12 @@ claude = 100
 </tbody>
 </table>
 <h3 id="a-chat-over-ssh">A chat over SSH</h3>
-<p>Run <code>mallee connect --koala --sessions</code> over SSH to browse the host’s running koalas. The first line must include <code>"connect":1</code>, <code>"koala":1</code> and <code>"sessions":true</code>. The stream includes <code>agents</code> with mallee’s installed flags, model IDs, labels and efforts, and <code>koalas</code> with the current desktop marker, agent, activity and waiting state. Each <code>agents</code> event replaces the catalog. Installed agents appear with their defaults while providers return their model lists independently. One that is not installed says so in <code>missing</code>, with the machine’s name, here and in <code>places</code>. Only top-level orchestrators in the shared koala directory appear. Each has a <code>target</code> with pane, process ID, agent and conversation ID. Treat <code>title</code> as display text only. It comes from the thread title or the first real request and can be empty, changed or reused.</p>
+<p>Run <code>mallee connect --koala --sessions</code> over SSH to browse the host’s running koalas. The first line must include <code>"connect":1</code>, <code>"koala":1</code> and <code>"sessions":true</code>. The stream includes <code>agents</code> with mallee’s installed flags, model IDs, labels and efforts, and <code>koalas</code> with the current desktop marker, agent, activity and waiting state. Each <code>agents</code> event replaces the catalog. Installed agents appear with their defaults while providers return their model lists independently. One that is not installed says so in <code>missing</code>, with the machine’s name, here and in <code>places</code>. Only top-level orchestrators in the shared koala directory appear. Each has a <code>target</code> with pane, process ID, agent and thread ID. Treat <code>title</code> as display text only. It comes from the thread title or the first real request and can be empty, changed or reused.</p>
 <ul>
 <li>Send <code>{"id":2,"method":"select","params":{"target":{"pane":"%3","pid":401,"agent":"claude","conv":"example"}}}</code> with the exact target from the list. This observes a desktop koala without taking its follower or sending any input. The iPhone selects the foreground desktop koala on the first list only.</li>
 <li>Send <code>{"id":3,"method":"new","params":{"agent":"claude","model":"opus","effort":"medium"}}</code> to start a separate koala in the default checkout supplied by the SSH command. Use the IDs the host sent. An empty model or effort uses the agent’s default.</li>
 <li>Send <code>say</code>, <code>answer</code> and <code>interrupt</code> with the <strong>current</strong> <code>state.target</code> in <code>params.target</code>. Wait for state after a selection. A successful <code>say</code> returns <code>{"through":9}</code> with the last live turn number before submission, or zero for a new chat. Match only newer live requests to confirm delivery, including during the initial replay. An answer also needs the entire displayed <code>question</code>, including its <code>request</code>. Without a request ID the question needs the desktop, or is still being drawn: the ID follows once its screen has stood still for 0.3 seconds. Input is serialized with the desktop. <code>interrupt</code> answers <code>true</code> once its stop key went to a working agent, else an error with the reason; when the agent works on, a <code>note</code> says after 6 seconds that the stop was not confirmed. Close a direct Terminal attachment before typing on the phone.</li>
-<li>Send <code>{"id":4,"method":"home"}</code> to stop following without ending the conversation. A second phone receives <code>occupied</code> until the first lets go. Use the ping and retry rules below.</li>
+<li>Send <code>{"id":4,"method":"home"}</code> to stop following without ending the thread. A second phone receives <code>occupied</code> until the first lets go. Use the ping and retry rules below.</li>
 </ul>
 <h4 id="every-thread">Every thread</h4>
 <p>A first line with <code>"home":1</code> can also list every thread, not only koalas. <code>host</code> is that computer’s own name. Without <code>home</code> the host is older: use the koala list. Nothing below costs the host anything until it is asked for, and a client that never asks sees the stream above unchanged.</p>
@@ -281,20 +281,20 @@ claude = 100
 </li>
 <li><code>state.jobs</code> lists the background commands (<code>mallee run</code>) that run in the open thread’s checkout: <code>name</code>, <code>program</code> (without its arguments, which mallee does not keep), <code>status</code> (<code>running</code> or <code>ready</code>) and <code>started</code>, in seconds. It is empty when none runs and missing when that is not known. <code>state.context</code> has <code>held</code> and <code>most</code>, in tokens, for an agent that says how much it can hold: codex, except from when it has compacted until its next reply. Do not guess it for the others.</li>
 <li>Send <code>{"id":12,"method":"agents","params":{"thread":"…"}}</code> for the agents on the open thread’s machine: <code>machine</code> and <code>agents</code>, each as in the <code>agents</code> event with its whole list of models. An installed one also has its <code>commands</code>: <code>name</code>, <code>about</code> and the <code>text</code> to say for it. Those that open a screen in the agent’s terminal are left out. agy and grok have none, as their commands cannot be listed. It can take some seconds. For a thread whose agent runs on another machine from a pane here the answer is <code>"code":"unsupported"</code>.</li>
-<li>Send <code>say</code>, <code>answer</code> and <code>interrupt</code> with <code>thread</code> beside <code>target</code>. Both must be the open thread’s now, otherwise the answer is <code>"code":"gone"</code> and nothing is sent. At rest a thread has no <code>target</code>: <code>say</code> with only <code>thread</code> takes up that conversation and says the words once its agent is ready. If that fails, <code>send_failed</code> names the thread.</li>
+<li>Send <code>say</code>, <code>answer</code> and <code>interrupt</code> with <code>thread</code> beside <code>target</code>. Both must be the open thread’s now, otherwise the answer is <code>"code":"gone"</code> and nothing is sent. At rest a thread has no <code>target</code>: <code>say</code> with only <code>thread</code> takes up that thread and says the words once its agent is ready. If that fails, <code>send_failed</code> names the thread.</li>
 <li>Add <code>"steer":true</code> to <code>say</code> to type while the agent works. Without it a working agent refuses. A question, a permission, a sign-in or a draft in the agent’s box still refuses. If one comes up after the words were pasted, Enter is not pressed and the draft stays in the terminal.</li>
-<li>Known limit: an agent whose hooks report no session (opencode, and pi or codex without mallee’s hook) is matched to its conversation by its screen. While it works and your last message has scrolled off, <code>say</code> with <code>steer</code> is refused, while <code>interrupt</code> is not unless the screen shows another conversation. <code>say</code> is accepted again once the reply is complete.</li>
+<li>Known limit: an agent whose hooks report no session (opencode, and pi or codex without mallee’s hook) is matched to its thread by its screen. While it works and your last message has scrolled off, <code>say</code> with <code>steer</code> is refused, while <code>interrupt</code> is not unless the screen shows another thread. <code>say</code> is accepted again once the reply is complete.</li>
 <li><code>state.asks</code> of an open thread says who asks (<code>asked_by</code>, <code>machine</code>, <code>cwd</code>) and its <code>kind</code>, <code>permission</code> or <code>question</code>. A permission has <code>command</code>, the text it would run, and <code>whole</code>: true only when all of it is known from the agent’s transcript or its own request, not just from its screen. <code>once</code> and <code>deny</code> are the one-based options that allow only this run and refuse it. They are missing when mallee does not know the agent’s words for sure. A request that only the agent’s own terminal shows whole has <code>deny</code> without <code>once</code>: its no is sent as Escape alone. Do not offer to approve when <code>whole</code> is false or <code>request</code> is missing.</li>
 <li>An <code>answer</code> in an open thread goes only to the question it echoes. If that changed, closed or was asked again, the answer is <code>"code":"changed"</code> and nothing is sent.</li>
 <li>An answered question is not told again while its box goes from the agent’s screen. One still there after three seconds is, as its key did not arrive.</li>
-<li><code>"transcript":false</code> in <code>state</code> means the agent runs on another machine from a pane here. Its conversation is there: open it on <code>machine</code>. Its state, questions and input work as usual.</li>
+<li><code>"transcript":false</code> in <code>state</code> means the agent runs on another machine from a pane here. Its thread is there: open it on <code>machine</code>. Its state, questions and input work as usual.</li>
 <li>Add <code>"changes":true</code> to the <code>params</code> of <code>watch</code> to be sent the whole list once and then only what changed: new and different rows in <code>threads</code>, IDs no longer listed in <code>gone</code>.</li>
 </ul>
 <p>When <code>state.plan</code> is true the open thread gave a plan that waits for you. A question beside it is any question, unless <code>state.asks.plan</code> is true: then it is the agent’s own approval of that plan, which <code>plan-start</code> and <code>plan-comment</code> answer. Without the field show an ordinary question.</p>
 <ul>
 <li>Send <code>{"id":7,"method":"plan","params":{"thread":"…"}}</code> for its <code>markdown</code>, <code>title</code>, <code>agent</code>, <code>started</code> and <code>version</code>, and its <code>steps</code>: <code>n</code>, the exact <code>line</code> in the plan and the <code>text</code> to show. Without numbered headings, numbered items or bullets there are no steps.</li>
 <li>Send <code>{"id":8,"method":"plan-comment","params":{"thread":"…","version":"…","line":"…","text":"…"}}</code> to comment on one of the plan’s lines, a step or any other, also while the agent works on an earlier comment.</li>
-<li>Send <code>{"id":9,"method":"plan-start","params":{"thread":"…","version":"…"}}</code> to start it. At the agent’s own approval this chooses the option that still asks before each edit. At rest the conversation is taken up first.</li>
+<li>Send <code>{"id":9,"method":"plan-start","params":{"thread":"…","version":"…"}}</code> to start it. At the agent’s own approval this chooses the option that still asks before each edit. At rest the thread is taken up first.</li>
 <li>Both are for the <code>version</code> you were given. If the plan changed since, the answer is <code>"code":"changed"</code> and nothing is sent: read it again. The turn and <code>pending</code> that follow hold only what you said, without what mallee tells the agent with it. A change of the file alone sends no event.</li>
 </ul>
 <p>When <code>state.review</code> is true the open thread has changes to read, its own edits or a review kept of its checkout:</p>
@@ -310,15 +310,15 @@ claude = 100
 <li>Send <code>{"id":6,"method":"start","params":{"machine":"…","project":"…","worktree":"…","agent":"claude","model":"","effort":"","text":"…","key":"…"}}</code> with names and IDs from <code>places</code>; any other is refused. A null <code>project</code> starts a koala, and only there <code>agent</code> may be empty: the one koala last ran as, else claude. A null <code>worktree</code> makes a new one, on <code>branch</code> or one named after the first words. The answer is <code>{"thread":"…"}</code>, ready to open. If the words could not be said, <code>send_failed</code> follows with that thread.</li>
 <li>Give each new thread its own <code>key</code> (8 to 64 letters, digits or <code>-</code>) and repeat it when you try again, on any connection. The host keeps keys for a day and starts one agent for each.</li>
 </ul>
-<p>The host reaches your <a href="/docs/remote/">other machines</a> itself, with the SSH setup it already has, by running this same command there. One that is away or older says so in <code>machines</code> and holds nothing up. Away, it keeps the threads it had: show them as last seen. A thread’s ID can change once, from its pane’s to its conversation’s when the agent names that. Its row then has the earlier one as <code>was</code>, to move what you kept under it. Requests take either.</p>
+<p>The host reaches your <a href="/docs/remote/">other machines</a> itself, with the SSH setup it already has, by running this same command there. One that is away or older says so in <code>machines</code> and holds nothing up. Away, it keeps the threads it had: show them as last seen. A thread’s ID can change once, from its pane’s to its thread’s when the agent names that. Its row then has the earlier one as <code>was</code>, to move what you kept under it. Requests take either.</p>
 <p>The list holds every thread that runs, asks, failed or is unread, and what started it, plus the latest 100 at rest on each machine, at most 60 of one folder. <code>more</code> on a machine counts the ones left out; <code>open</code> takes them too.</p>
 <p>The sessions stream excludes project windows and inbox actions. On earlier streams, a window’s <code>name</code> and legacy ID (such as <code>s42</code> for <code>%42</code>) can both identify the machine for a transcript step. Treat that match as local display metadata. An answer always needs the original pane and displayed prompt.</p>
-<p>For the single-conversation protocol run <code>mallee connect --koala</code> in a project. It prefers that checkout’s active desktop koala, including older panes without a project tag. With no desktop it can join a free pane or start on first input. Each koala gets a default checkout in <code>MALLEE_KOALA_PROJECT</code>. Add <code>--new</code> for a fresh chat or before an exact <code>reconnect</code> by conversation ID and pane. As with <code>mallee serve</code>, you can pass <code>--agent</code>, <code>--model</code> and <code>--effort</code>.</p>
-<p>Keep stdin open. The first JSON line includes <code>"connect":1</code>, <code>"koala":1</code>, configured machine names (excluding this host) and local project paths. Check both versions before sending anything. Subsequent lines mix the same worktree arrays as <code>mallee connect .</code> with <a href="https://github.com/built-by-koalas/mallee/blob/v0.6.0/src/serve.rs">session events and replies</a>. A <code>reset</code> replaces history with the next <code>count</code> turns. Later turns update by number. Closing stdin leaves the agent running.</p>
+<p>For the single-conversation protocol run <code>mallee connect --koala</code> in a project. It prefers that checkout’s active desktop koala, including older panes without a project tag. With no desktop it can join a free pane or start on first input. Each koala gets a default checkout in <code>MALLEE_KOALA_PROJECT</code>. Add <code>--new</code> for a fresh chat or before an exact <code>reconnect</code> by thread ID and pane. As with <code>mallee serve</code>, you can pass <code>--agent</code>, <code>--model</code> and <code>--effort</code>.</p>
+<p>Keep stdin open. The first JSON line includes <code>"connect":1</code>, <code>"koala":1</code>, configured machine names (excluding this host) and local project paths. Check both versions before sending anything. Subsequent lines mix the same worktree arrays as <code>mallee connect .</code> with <a href="https://github.com/built-by-koalas/mallee/blob/v0.6.1/src/serve.rs">session events and replies</a>. A <code>reset</code> replaces history with the next <code>count</code> turns. Later turns update by number. Closing stdin leaves the agent running.</p>
 <p>The phone sends <code>{"id":1,"method":"ping"}</code> immediately and every 15 seconds with a fresh ID. The first ping opts this connection into a 45-second timeout. Missing pings release the pane even if SSH never reports a disconnect. Other clients can omit pings.</p>
-<p>After <code>--new</code>, send <code>{"id":2,"method":"reconnect","params":{"id":"conversation-id","pane":"%3"}}</code> to rejoin only that conversation. The desktop <code>open</code> and <code>attach</code> methods are unavailable on this stream. An error with <code>"code":"occupied"</code> means another connection owns the pane. Retry on the same link with backoff and keep sending pings. With <code>"code":"gone"</code>, discard the saved pair and offer a new chat. Never replay a pending message automatically.</p>
+<p>After <code>--new</code>, send <code>{"id":2,"method":"reconnect","params":{"id":"conversation-id","pane":"%3"}}</code> to rejoin only that thread. The desktop <code>open</code> and <code>attach</code> methods are unavailable on this stream. An error with <code>"code":"occupied"</code> means another connection owns the pane. Retry on the same link with backoff and keep sending pings. With <code>"code":"gone"</code>, discard the saved pair and offer a new chat. Never replay a pending message automatically.</p>
 <p>Send one JSON object per line, for example <code>{"id":1,"method":"say","params":{"prompt":true,"text":"Where are we?"}}</code>. Use <code>interrupt</code> to stop. For koala’s own questions use <code>answer</code> with the original <code>state.asks</code> as <code>question</code> and one-based choices in <code>n</code>. For a simple worktree question use <code>inbox-answer</code> with <code>worktree</code> (its name), <code>pane</code>, the original <code>inbox.prompt</code> as <code>prompt</code> and a single one-based <code>n</code>. A changed question is refused.</p>
-<p>A successful <code>say</code> means Mallee queued the message. If the terminal becomes idle without a transcript receipt, <code>state.unconfirmed</code> becomes true. Keep <code>state.pending</code> available as a draft and check the conversation before resending.</p>
+<p>A successful <code>say</code> means Mallee queued the message. If the terminal becomes idle without a transcript receipt, <code>state.unconfirmed</code> becomes true. Keep <code>state.pending</code> available as a draft and check the thread before resending.</p>
 <p>A sub’s window can include <code>since</code> (Unix seconds) and <code>machine</code> (the name given to <code>--on</code>). A remote sub appears in the checkout that owns its SSH pane. Only offer quick replies when <code>inbox.prompt</code> is present and skip the <code>inbox.write_in</code> choice, which needs the terminal.</p>
 <p>For koala’s own write-in option, send <code>answer</code> with <code>question</code> and <code>text</code> instead of <code>n</code>. Include <code>ticked</code> for a multi-select write-in, one boolean per option in display order. Mallee adds the write-in option to the checked choices.</p>
 <h2 id="subagents">Subagents</h2>
@@ -368,15 +368,15 @@ claude = 100
 </tr>
 <tr>
 <td><code>mallee sub close &lt;name&gt; [--with-helpers]</code></td>
-<td>End a sub but keep its worktree and conversation. It must be at rest, and have no helpers of its own unless you add <code>--with-helpers</code>, which closes those too. All of them must be at rest, or nothing is closed. A sub on another machine, or a headless one, can’t be closed yet</td>
+<td>End a sub but keep its worktree and thread. It must be at rest, and have no helpers of its own unless you add <code>--with-helpers</code>, which closes those too. All of them must be at rest, or nothing is closed. A sub on another machine, or a headless one, can’t be closed yet</td>
 </tr>
 <tr>
 <td><code>mallee sub resume [&lt;name&gt;] [--with-helpers]</code></td>
-<td>Take a closed sub up again on its conversation; without a name, list them. With <code>--with-helpers</code>, those closed under it come back too. Nothing is sent to it. An agent sees and resumes only its own</td>
+<td>Take a closed sub up again on its thread; without a name, list them. With <code>--with-helpers</code>, those closed under it come back too. Nothing is sent to it. An agent sees and resumes only its own</td>
 </tr>
 <tr>
 <td><code>mallee sub model &lt;agent:model&gt; &lt;name&gt;… \| --all \| --from &lt;agent:model&gt; [--now] [--and-new] [--json]</code></td>
-<td>Switch subs of that kind to the model; each keeps its conversation. Where claude then asks "Switch model?", mallee answers yes for you; not while all agents are stopped. One at work changes after its turn; with <code>--now</code> its turn is cut off and it is told to go on. <code>--and-new</code> holds subs started from here on to the model (<code>&lt;agent&gt;:any --and-new</code> lifts that). <code>--json</code> is for programs</td>
+<td>Switch subs of that kind to the model; each keeps its thread. Where claude then asks "Switch model?", mallee answers yes for you; not while all agents are stopped. One at work changes after its turn; with <code>--now</code> its turn is cut off and it is told to go on. <code>--and-new</code> holds subs started from here on to the model (<code>&lt;agent&gt;:any --and-new</code> lifts that). <code>--json</code> is for programs</td>
 </tr>
 <tr>
 <td><code>mallee sub pass &lt;from&gt; &lt;to&gt; "&lt;note&gt;"</code></td>
@@ -390,7 +390,7 @@ claude = 100
 </table>
 <p>Pick a short task name such as <code>relay-tests</code>. Otherwise Mallee uses the last part of the requested branch, then the first few words of the task, then the agent kind. Names are 1–16 lowercase ASCII letters, digits and single internal hyphens, starting with a letter. <code>koala</code> and ID spellings are reserved. A compare such as <code>mallee sub start claude,codex --name save "Check retries"</code> starts <code>save-claude</code> and <code>save-codex</code>.</p>
 <p>For two models of the same agent, omit <code>--name</code> or start them separately. On Herdr, <code>t&lt;hex&gt;</code> and <code>st&lt;hex&gt;</code> also identify terminals.</p>
-<p>Use the full name from any checkout on the same server, including for nested subs. Automatic duplicates get <code>-2</code>, <code>-3</code> and so on. A taken explicit name is an error. A new task in a reused conversation keeps its name. Stopping or renaming releases the old name.</p>
+<p>Use the full name from any checkout on the same server, including for nested subs. Automatic duplicates get <code>-2</code>, <code>-3</code> and so on. A taken explicit name is an error. A new task in a reused thread keeps its name. Stopping or renaming releases the old name.</p>
 <p>For scripts, <code>mallee sub list --json</code> includes both <code>name</code> and <code>id</code>. Every command still accepts the pane ID, such as <code>mallee sub wait s124</code>. The ID lasts for that pane. A harness switch or model restart keeps the name and open board tasks. Refresh the list for the new pane ID. For history use the thread's session ID or a unique prefix. Thread titles can repeat.</p>
 <p>Add <code>--worktree &lt;branch&gt;</code> to <code>sub start</code> to give the sub its own worktree, and <code>--on &lt;machine&gt;</code> to run it on another machine. With <code>--on</code>, the worktree is made only on that machine, in its own checkout. A branch you have not pushed goes there over SSH, not through GitHub. See <a href="/docs/remote/#start-a-sub-there">Other machines</a>.</p>
 <h2 id="review">Review</h2>
@@ -502,7 +502,7 @@ claude = 100
 </tr>
 <tr>
 <td><code>mallee context connect [machine]</code></td>
-<td>See its conversations and memory</td>
+<td>See its threads and memory</td>
 </tr>
 <tr>
 <td><code>mallee context list \| show \| open \| pull …</code></td>
@@ -948,11 +948,11 @@ a database. Use a stable, unique ID for each post. The CLI reserves
 <tbody>
 <tr>
 <td><code>mallee relay post &lt;log&gt;</code></td>
-<td>Encrypt and sign up to 44 KiB of plaintext from stdin for the pinned epoch with a fresh 128-bit random hex ID, save only ciphertext locally, and print the ID.</td>
+<td>Shows who would read stdin, by name, and sends nothing. Pipe the same text to <code>post &lt;log&gt; --review &lt;code&gt;</code> to encrypt and sign it (up to 44 KiB) for the pinned epoch with a fresh 128-bit random hex ID, save only ciphertext locally, and print the ID.</td>
 </tr>
 <tr>
-<td><code>mallee relay queue &lt;log&gt; [&lt;id&gt;]</code></td>
-<td>Encrypt, sign and save stdin locally, even when offline (generates a fresh 128-bit ID if omitted). Reuse an explicit ID only to retry the exact same plaintext.</td>
+<td><code>mallee relay queue &lt;log&gt; [&lt;id&gt;] [--review &lt;code&gt;]</code></td>
+<td>The same with your own ID; works offline. Reuse an ID only to retry the exact same plaintext.</td>
 </tr>
 <tr>
 <td><code>mallee relay sync &lt;log&gt; [--stdio]</code></td>
@@ -1063,7 +1063,9 @@ Client status goes to stderr in this mode.</p>
   relay_exchange org create lab
   relay_exchange thread create lab demo
   relay_exchange membership init lab demo
-  printf demo | mallee relay post lab/demo
+  printf demo | mallee relay review lab/demo   # who reads it, and a code
+  read -r code
+  printf demo | mallee relay post lab/demo --review &quot;$code&quot;
   relay_exchange sync lab/demo
   mallee relay read lab/demo
   relay_exchange logout --forget-device
@@ -1115,8 +1117,8 @@ Add <code>--json</code> for the same as JSON (<code>mallee::relay::ui</code>).</
 </tbody>
 </table>
 <p>An embedding client that delivers a handoff calls <code>Handoff::check</code> with the agent's
-current conversation and whether a question or permission prompt is waiting, right before
-delivery. It refuses while a prompt is waiting and when the conversation changed since the
+current thread and whether a question or permission prompt is waiting, right before
+delivery. It refuses while a prompt is waiting and when the thread changed since the
 excerpt was prepared. Deliver the excerpt as literal pasted text, never as keystrokes.</p>
 <h3 id="self-hosted-operations-and-restore-drill">Self-hosted operations and restore drill</h3>
 <p>Run <code>mallee relay ops ...</code> on the host that owns the server store (<code>$XDG_DATA_HOME/mallee/relay/relay.db</code>). Every command validates arguments before touching disk and prints a JSON summary to stdout. Commands that open the local store (<code>backup</code>, <code>export</code>, <code>delete</code>, <code>migrate export</code>, <code>migrate import</code>, <code>stats</code>) require a non-symlinked user-owned <code>mallee/</code> parent (<code>mode &amp; 0o022 == 0</code>), a <code>0700</code> <code>relay/</code> directory, and a regular <code>relay.db</code> file. Output-writing commands (<code>backup</code>, <code>export</code>, <code>migrate export</code>) refuse existing destinations, symlinks, and group/world-writable parent directories, and write <code>0600</code> files. <code>restore</code> validates that <code>&lt;src&gt;</code> is a regular non-symlinked non-WAL snapshot without a sibling <code>-wal</code> file before touching the fresh <code>0700</code> target directory. <code>migrate verify</code> runs offline without opening a local relay store and refuses symlinked bundle files.</p>
@@ -1188,7 +1190,7 @@ excerpt was prepared. Deliver the excerpt as literal pasted text, never as keyst
 <nav class="pager" aria-label="Pages"><a class="prev" href="/docs/keys/"><small>Previous</small>Keys</a><a class="next" href="/docs/files/"><small>Next</small>Files</a></nav>
 <p class="fine"><a href="https://github.com/built-by-koalas/mallee/blob/main/docs/commands.md">Edit this page on GitHub</a></p>
 </main>
-<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#start-and-stop">Start and stop</a></li><li><a href="#worktrees-and-stacks">Worktrees and stacks</a></li><li><a href="#factory">Factory</a></li><li><a href="#conversations">Conversations</a></li><li><a href="#subagents">Subagents</a></li><li><a href="#review">Review</a></li><li><a href="#jobs-and-popups">Jobs and popups</a></li><li><a href="#other-machines">Other machines</a></li><li><a href="#relay">Relay</a></li><li><a href="#settings">Settings</a></li></ul></aside>
+<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#start-and-stop">Start and stop</a></li><li><a href="#worktrees-and-stacks">Worktrees and stacks</a></li><li><a href="#factory">Factory</a></li><li><a href="#threads">Threads</a></li><li><a href="#subagents">Subagents</a></li><li><a href="#review">Review</a></li><li><a href="#jobs-and-popups">Jobs and popups</a></li><li><a href="#other-machines">Other machines</a></li><li><a href="#relay">Relay</a></li><li><a href="#settings">Settings</a></li></ul></aside>
 </div>
 <script src="/assets/docs.js?v=1a0bf182" defer></script>
 </body>

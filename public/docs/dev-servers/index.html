@@ -24,7 +24,7 @@
 </aside>
 <main class="docs-body">
 <h1 id="keep-a-dev-server-running">Keep a dev server running</h1>
-<p>Run the things you leave running, such as a dev server, a watcher or a long test, as <strong>jobs</strong>. They keep going when you close mallee, and you can see their output from any conversation.</p>
+<p>Run the things you leave running, such as a dev server, a watcher or a long test, as <strong>jobs</strong>. They keep going when you close mallee, and you can see their output from any thread.</p>
 <h2 id="start-it">Start it</h2>
 <p>In the checkout:</p>
 <pre><code class="language-sh">mallee run web --ready &quot;listening&quot; -- npm run dev
@@ -35,7 +35,7 @@
 <p>Your agents use the same command for servers, because mallee's hooks tell them to. That way a server an agent starts doesn't die with its turn, and you can see it too.</p>
 <h2 id="watch-it">Watch it</h2>
 <p>Press <strong>Ctrl+Z</strong> then <strong>J</strong> for <strong>Jobs</strong>: what's running in this checkout and its latest output. <strong>Enter</strong> opens a job's terminal; <strong>Ctrl+\</strong> comes back with it still running.</p>
-<p><img alt="Jobs: a passed test run and a ready web server" src="/assets/screens/jobs.png?v=2c8994e2" /></p>
+<p><img alt="Jobs: a passed test run and a ready web server" src="/assets/screens/jobs.png?v=ceea8f40" /></p>
 <p>From a shell:</p>
 <pre><code class="language-sh">mallee jobs                  # what's running
 mallee logs web --lines 40   # its output

@@ -24,7 +24,7 @@
 </aside>
 <main class="docs-body">
 <h1 id="other-machines">Other machines</h1>
-<p>Mallee can reach another computer over SSH, such as a build server, to start worktrees there, see its agents from here, and move a conversation and its work back and forth.</p>
+<p>Mallee can reach another computer over SSH, such as a build server, to start worktrees there, see its agents from here, and move a thread and its work back and forth.</p>
 <h2 id="what-you-need">What you need</h2>
 <p>On the other machine: Git, tmux, the <strong>same version of mallee</strong> (an older one there keeps its old faults until you update it), the agents you want to run, and a clone of the repository with shared history. The SSH host must already work without a password prompt (keys, or an alias in <code>~/.ssh/config</code>, including Tailscale hosts). Only add machines you trust.</p>
 <h2 id="add-a-machine">Add a machine</h2>
@@ -42,7 +42,7 @@ mallee machine list
 </code></pre>
 <p>The worktree is made in the checkout on <code>lab</code>, and nothing is checked out here. If you already have the branch, its commits go to <code>lab</code> over SSH, without a push to GitHub. Uncommitted changes stay here. If <code>lab</code> has no folder for the repository yet, Mallee makes one from your commits. The agent must be installed and signed in on <code>lab</code>.</p>
 <h2 id="take-your-work-there-and-back">Take your work there, and back</h2>
-<p>From a local worktree on a named branch, with an empty prompt, press <strong>Ctrl+K</strong> and choose <strong>Continue on lab</strong>. Mallee copies the conversation, commits, uncommitted changes and untracked files (not ignored ones) to the same branch there, and opens the session. Check <code>git status --short</code> for secrets first, and don't keep working on both copies.</p>
+<p>From a local worktree on a named branch, with an empty prompt, press <strong>Ctrl+K</strong> and choose <strong>Continue on lab</strong>. Mallee copies the thread, commits, uncommitted changes and untracked files (not ignored ones) to the same branch there, and opens the session. Check <code>git status --short</code> for secrets first, and don't keep working on both copies.</p>
 <p>To bring the result back:</p>
 <pre><code class="language-sh">mallee context connect lab
 mallee context list @lab                 # find the thread; copy its key
@@ -51,7 +51,7 @@ mallee context pull lab KEY --with-files
 <h2 id="join-a-session-there">Join a session there</h2>
 <p><code>mallee go &lt;worktree&gt;@lab</code> puts this terminal on that worktree's session on the other machine.</p>
 <h2 id="shared-context">Shared context</h2>
-<p><code>mallee context connect lab</code> lets this project see the other machine's conversations and memory. In <strong>Ctrl+K</strong>, type <code>@lab</code> and words to search them: <strong>Open</strong> joins the original over SSH, <strong>Continue here</strong> puts an excerpt in your draft. Nothing copies files except <code>pull --with-files</code>.</p>
+<p><code>mallee context connect lab</code> lets this project see the other machine's threads and memory. In <strong>Ctrl+K</strong>, type <code>@lab</code> and words to search them: <strong>Open</strong> joins the original over SSH, <strong>Continue here</strong> puts an excerpt in your draft. Nothing copies files except <code>pull --with-files</code>.</p>
 <p>Mallee checks about every 30 seconds and keeps the last snapshot readable if the machine goes offline. The cache, under mallee's config folder, can hold sensitive text. <code>mallee context disconnect lab</code> clears it.</p>
 <nav class="pager" aria-label="Pages"><a class="prev" href="/docs/browser/"><small>Previous</small>In the browser</a><a class="next" href="/docs/customize/"><small>Next</small>Customize</a></nav>
 <p class="fine"><a href="https://github.com/built-by-koalas/mallee/blob/main/docs/remote.md">Edit this page on GitHub</a></p>

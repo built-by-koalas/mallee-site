@@ -24,10 +24,10 @@
 </aside>
 <main class="docs-body">
 <h1 id="review">Review</h1>
-<p>Mallee has code review built in: the files, the diff and findings, next to the conversation that made them.</p>
+<p>Mallee has code review built in: the files, the diff and findings, next to the thread that made them.</p>
 <h2 id="open-a-review">Open a review</h2>
 <p>Press <strong>Ctrl+R</strong>. It reviews the uncommitted changes in this checkout. <strong>O</strong> picks another review or a pull request.</p>
-<p><img alt="Review beside the conversation" src="/assets/screens/review.png?v=34fbed82" /></p>
+<p><img alt="Review beside the thread" src="/assets/screens/review.png?v=34fbed82" /></p>
 <p>From a shell:</p>
 <pre><code class="language-sh">mallee review open                 # uncommitted changes
 mallee review open -r main..HEAD   # a range of commits
@@ -106,8 +106,8 @@ mallee review open --pr 42         # a pull request (needs gh signed in)
 </tr>
 </tbody>
 </table>
-<p><strong>Ctrl+Alt+H</strong> goes to the conversation and <strong>Ctrl+Alt+L</strong> back to the review. Below 96 columns the review takes the whole width.</p>
-<p>Drag the line between the conversation and the review, or between files and diff, to resize them.</p>
+<p><strong>Ctrl+Alt+H</strong> goes to the thread and <strong>Ctrl+Alt+L</strong> back to the review. Below 96 columns the review takes the whole width.</p>
+<p>Drag the line between the thread and the review, or between files and diff, to resize them.</p>
 <h3 id="the-files">The files</h3>
 <p>Changed files stand in their folders, each with its added and removed lines. Folders that hold only one folder are joined in one row. Where the review has a reading path, each file's stops stand under it, each with why it is one; a click goes there. The right sidebar's <strong>Changes</strong> shows the same tree, once for what is not committed and once for what is.</p>
 <table>
@@ -138,7 +138,7 @@ mallee review open --pr 42         # a pull request (needs gh signed in)
 </table>
 <p><strong>←</strong> <strong>→</strong>, <strong>z</strong> and <strong>/</strong> work while the files have the keys; <strong>Tab</strong> goes there.</p>
 <h2 id="comment-and-send-it-back">Comment and send it back</h2>
-<p>Select a line and press <strong>c</strong> to comment. <strong>Esc</strong> puts it aside, and <strong>c</strong> goes on with it. A reply put aside waits on its finding the same way. Then type <code>/fix</code> in the conversation to send what the review found to the agent.</p>
+<p>Select a line and press <strong>c</strong> to comment. <strong>Esc</strong> puts it aside, and <strong>c</strong> goes on with it. A reply put aside waits on its finding the same way. Then type <code>/fix</code> in the thread to send what the review found to the agent.</p>
 <p>Agents file and answer findings themselves with <code>mallee review</code> (<code>mallee review help</code> lists every verb): an agent can <strong>add</strong> a finding, <strong>reply</strong> to one, or mark it <strong>addressed</strong>. Resolving findings and giving the verdict stay yours:</p>
 <pre><code class="language-sh">mallee review resolve &lt;id&gt;
 mallee review verdict approve      # or: changes, comment
