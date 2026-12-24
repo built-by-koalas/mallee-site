@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mallee 0.5.2: your agents come back after a restart — timeline</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=a80958ce" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=bcc06598">
+<meta property="og:title" content="mallee 0.5.2: your agents come back after a restart">
+<meta property="og:description" content="Your agents come back after a restart.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=4f49023b">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=9130a134">
+</head>
+<body class="page">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=9e2e2e20" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<main class="doc">
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
+<article class="log">
+  <div class="when">Dec 23, 2026<b>v0.5.2</b></div>
+  <h1>Your agents come back after a restart</h1>
+  <p><strong>After a restart of your computer or of tmux, mallee asks whether the agents that were at work should go on.</strong> The browser opens on a new start page, and you can stop all agents from it.</p>
+<h3>Install or update</h3>
+<pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/built-by-koalas/mallee/main/install.sh | sh
+</code></pre>
+<p>If you already have mallee, run <code>mallee update</code>. <strong>Then close and open mallee once, and run <code>mallee web</code> again.</strong> If you still have the desktop app, read the <a href="/changelog/v0.5.0/">notes of 0.5.0</a> first: it is gone since then.</p>
+<h3>After a restart</h3>
+<ul>
+<li><strong>One question, before mallee opens:</strong> <em>These were working. Go on?</em> It lists the agents that were at work or asking something, and their leads. Only <strong>y</strong> starts them again, on their conversations. Nothing is sent to them. They ask for leave again, also where they didn't before; only pi asks for nothing. The browser asks the same, with <strong>Go on</strong> and <strong>Not now</strong>.</li>
+<li><strong>Not offered:</strong> agy and grok, an agent that you ended through mallee, one on another machine, and a headless one. <code>mallee sub resume</code> lists what you said no to.</li>
+<li><strong>Close or resume a lead with its helpers:</strong> <code>mallee sub close &lt;name&gt; --with-helpers</code> and <code>mallee sub resume &lt;name&gt; --with-helpers</code>.</li>
+</ul>
+<h3>New in the browser</h3>
+<ul>
+<li><strong>A start page.</strong> The box for a new thread is on top, and under it what waits for you, what ended early, who works and what is finished. Press <strong>n</strong> to write in the box.</li>
+<li><strong>Stop all agents</strong> from the list, and lift the stop there. A thread that is held shows it.</li>
+<li><strong>Changes beside the thread</strong> in a wide window.</li>
+<li><strong>Esc twice stops the agent,</strong> as in the terminal.</li>
+<li><strong><code>/</code> in the message box lists the agent's commands, and <code>@</code> lists files.</strong></li>
+<li><strong>New thread</strong> can start in any copy of the project, name the branch of a new copy, or start a koala.</li>
+<li><strong>Copy</strong> a whole reply or a block of code with one press.</li>
+<li>A thread's head names its branch, news from a helper leads to its thread, an idle thread has its own sign, and <strong>Delete</strong> is red.</li>
+</ul>
+<h3>New in the terminal</h3>
+<ul>
+<li><strong><code>mallee sub model</code> has <code>--now</code>, <code>--and-new</code> and <code>--json</code>.</strong> <code>--now</code> cuts off a helper's turn and tells it to go on. It presses no key where words you typed stand unsent in the helper's box. <code>--and-new</code> holds helpers started from then on to the model.</li>
+</ul>
+<h3>Mended</h3>
+<ul>
+<li><strong>A claude that compacts by itself while it rests stays at rest</strong> in the list.</li>
+<li><strong><code>mallee sub list</code> and <code>--from</code> go by the model claude replies with.</strong></li>
+<li><strong>A switch that was cut off no longer leaves a second agent running out of sight</strong> on the same conversation.</li>
+<li><strong>An agent can't change a helper's model while all agents are stopped.</strong></li>
+<li><strong><code>mallee layout test</code></strong> passes again.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li><strong><code>mallee thread resume</code> can start a thread without the model you chose for it.</strong> The notes of 0.5.1 said it keeps it. It doesn't yet: name the model when you resume.</li>
+<li><strong>An Enter pressed within a second after a switch isn't taken.</strong> Your words stay in the box; press it again.</li>
+<li><strong>Pictures and files</strong> can't be added to a message in the browser yet.</li>
+<li><strong>On the phone, Start still doesn't wait</strong> until you have seen the whole plan. It approves only the version you saw.</li>
+</ul>
+  <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.5.2">Download v0.5.2</a></p>
+</article>
+</main>
+<footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
+</body>
+</html>
