@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mallee 0.6.3: canvas in the terminal, and more care before words or keys go out — timeline</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=a80958ce" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=bcc06598">
+<meta property="og:title" content="mallee 0.6.3: canvas in the terminal, and more care before words or keys go out">
+<meta property="og:description" content="The terminal starts in Canvas, and no words go into an agent that is still loading.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=4f49023b">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=9130a134">
+</head>
+<body class="page">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=9e2e2e20" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<main class="doc">
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
+<article class="log">
+  <div class="when">Dec 24, 2026<b>v0.6.3</b></div>
+  <h1>The terminal starts in Canvas, and no words go into an agent that is still loading</h1>
+  <p><strong>The terminal now starts in Canvas, a question stands still above the writing line, and words are no longer typed into an agent that is still loading.</strong></p>
+<h3>Install or update</h3>
+<pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/built-by-koalas/mallee/main/install.sh | sh
+</code></pre>
+<p>If you already have mallee, run <code>mallee update</code>. <strong>Then close and open mallee once, and run <code>mallee web</code> again.</strong></p>
+<h3>In the terminal</h3>
+<ul>
+<li><strong>Canvas is the default layout</strong>, as it already is in the browser. If you chose Chat, you keep Chat. If you never chose, you get Canvas after updating, also on a machine that has run mallee before. <code>Ctrl-Z</code>, then <code>C</code> switches between the two.</li>
+<li><strong>A question stands still above the writing line</strong> in Canvas, while the thread scrolls above it.<ul>
+<li>With several waiting, one card shows at a time, the one asked first, marked like <code>1 of 3 · tab next</code>. A new question goes to the back of the line.</li>
+<li>Where the choices don't fit, the card becomes one line that opens the thread.</li>
+</ul>
+</li>
+<li><strong>Worktrees go by one name:</strong> the tab line says a worktree's name and machine as Chat does, with its branch in grey where there is room.</li>
+</ul>
+<h3>Mended</h3>
+<ul>
+<li><strong>Words are no longer typed into an agent that is still loading.</strong> A screen that only stands still is not taken for an agent that is ready.<ul>
+<li>When an agent shows a first screen mallee doesn't know (an update, a sign-in, a trust question), the thread says so and names the key to its terminal, <code>⌃\</code>. Your words stay in the box.</li>
+<li>A lead's first task for such an agent is kept, and given once when the agent is ready for it.</li>
+</ul>
+</li>
+<li><strong>A question takes a key or a click 0.7 s after it is on screen</strong>, counted from when it was actually drawn, also when a card comes back.</li>
+<li><strong><code>/plan</code> takes plan mode</strong> where the agent has no command of its own for it, and says so where there is no plan mode.</li>
+<li><strong>Enter takes a model only when what you typed begins a word of its name</strong>, so <code>/opus</code> works and <code>/plan</code> no longer picks a model with "plan" inside its name. The arrows still take any row.</li>
+<li><strong>A crash after switching threads hands your terminal back</strong> reading lines, not raw.</li>
+</ul>
+<h3>In the browser</h3>
+<ul>
+<li><strong>Send counts once it has stood still</strong>: 0.7 s after it stops moving with the conversation, and not while it moves.</li>
+<li><strong>A new question holds back only the controls that answer it.</strong> The link from the Inbox to its thread and <code>Show the whole command</code> work at once.</li>
+<li><strong>The start page has its heading at once</strong>, also before the list is there.</li>
+<li><strong>A long thread opened while a reply is still coming</strong> shows its end and follows it.</li>
+</ul>
+  <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.6.3">Download v0.6.3</a></p>
+</article>
+</main>
+<footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
+</body>
+</html>

@@ -28,7 +28,7 @@
 <h2 id="koala-and-agents">koala and agents</h2>
 <p>An <strong>agent</strong> is a coding tool you already use: Claude Code, Codex, agy, grok, opencode or pi. Mallee doesn't replace them; it runs them, with your account and your settings.</p>
 <p><strong>koala</strong> is the main orchestrator. Run <code>mallee</code> and you talk to koala. It can start other agents as its <strong>subs</strong> (subagents), give each a task, answer their questions when your request settles them, and bring their results back. Its own working folder is <code>~/.config/mallee/agent</code>, so it works <em>across</em> your projects.</p>
-<p><img alt="koala splitting one request between two agents" src="/assets/screens/koala.png?v=45a1cb3a" /></p>
+<p><img alt="koala splitting one request between two agents" src="/assets/screens/koala.png?v=f43aa383" /></p>
 <p>To talk to one agent in this checkout instead, run <code>mallee --here</code>, <code>mallee claude</code> or <code>mallee codex</code>, or pick it from <strong>New thread</strong>.</p>
 <h2 id="projects-and-worktrees">Projects and worktrees</h2>
 <p>A <strong>project</strong> is a Git repository you've opened mallee in. A <strong>worktree</strong> is one more checkout of it, in its own folder and on its own branch, made with <code>git worktree</code>. Mallee gives each task a worktree so two agents never edit the same files.</p>
