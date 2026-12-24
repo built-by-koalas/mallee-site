@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mallee 0.6.0: a new look in the browser — timeline</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=a80958ce" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=bcc06598">
+<meta property="og:title" content="mallee 0.6.0: a new look in the browser">
+<meta property="og:description" content="The browser is redrawn and reads as one document.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=4f49023b">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=9130a134">
+</head>
+<body class="page">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=9e2e2e20" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<main class="doc">
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
+<article class="log">
+  <div class="when">Dec 24, 2026<b>v0.6.0</b></div>
+  <h1>The browser is redrawn and reads as one document</h1>
+  <p><strong>The browser is redrawn: Canvas reads as one document you and the agent write, in IBM Plex.</strong></p>
+<h3>Install or update</h3>
+<pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/built-by-koalas/mallee/main/install.sh | sh
+</code></pre>
+<p>If you already have mallee, run <code>mallee update</code>. <strong>Then close and open mallee once, and run <code>mallee web</code> again.</strong></p>
+<h3>The new look</h3>
+<ul>
+<li><strong>Canvas shows a thread as a document.</strong> Your words are headings, the reply follows, and finished steps between them fold into one line. <strong>Chat is one press away</strong> in the thread's head (on a phone, in the thread's … menu), or Ctrl+N on a Mac (Alt+N elsewhere).</li>
+<li><strong>IBM Plex comes with mallee.</strong> The page fetches no font from anywhere else.</li>
+<li><strong>Many buttons are now icons.</strong> Point at one to read its words.</li>
+<li><strong>Changes is laid out anew:</strong> one card a file, a list that leads to each, changed words marked, one column or two, and a note to the agent from the line you mean.</li>
+<li><strong>New thread is as quiet as the start page.</strong> The agent it shows stays as shown; one that can't be started any more is said, not swapped for another.</li>
+<li><strong>A new thread takes files by paste or drop.</strong> A wide window has no + for it; a phone has Add a photo.</li>
+</ul>
+<h3>In the terminal</h3>
+<ul>
+<li><strong>A thread woken from the list shows your words at once,</strong> before its agent is up. With a stand-in agent that takes 3 seconds to start, they appeared after 129 ms instead of 3774 ms (release builds, tmux 3.8, load 1 to 3, one run each).</li>
+<li><strong><code>/model</code>, <code>/agent</code> and <code>/effort</code> are refused while a thread wakes,</strong> and mallee says so.</li>
+</ul>
+<h3>Mended</h3>
+<ul>
+<li><strong>Ctrl+P, Cmd-K, <code>n</code> and Esc twice in the browser now count from the moment the page is drawn.</strong></li>
+<li><strong>Coming back to the start page no longer leaves a question's answers grey.</strong></li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li><strong>The browser starts in Canvas</strong> unless you chose Chat. <strong>The terminal still starts in Chat</strong> unless you chose Canvas.</li>
+<li><strong>Only claude takes files</strong> so far. For other agents mallee says so and sends nothing.</li>
+<li><strong>A fork takes no file.</strong></li>
+<li><strong>A grok thread taken up again can start without the model you chose for it:</strong> pick the model again.</li>
+<li><strong>Deleting a thread doesn't delete its pictures at once.</strong></li>
+</ul>
+  <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.6.0">Download v0.6.0</a></p>
+</article>
+</main>
+<footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
+</body>
+</html>
