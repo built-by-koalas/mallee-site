@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mallee 0.5.4: a new thread can start with a picture — timeline</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=a80958ce" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=bcc06598">
+<meta property="og:title" content="mallee 0.5.4: a new thread can start with a picture">
+<meta property="og:description" content="A new thread can start with a picture.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=4f49023b">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=9130a134">
+</head>
+<body class="page">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=9e2e2e20" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<main class="doc">
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
+<article class="log">
+  <div class="when">Dec 23, 2026<b>v0.5.4</b></div>
+  <h1>A new thread can start with a picture</h1>
+  <p><strong>In the browser, New thread takes pictures and files for claude, with your first words or on their own.</strong></p>
+<h3>Install or update</h3>
+<pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/built-by-koalas/mallee/main/install.sh | sh
+</code></pre>
+<p>If you already have mallee, run <code>mallee update</code>. <strong>Then close and open mallee once, and run <code>mallee web</code> again.</strong></p>
+<h3>New in the browser</h3>
+<ul>
+<li><strong>Paste or drop a picture or a file onto New thread,</strong> with claude chosen. It goes with your first words, or alone.</li>
+</ul>
+<h3>Mended</h3>
+<ul>
+<li><strong>A picture pasted or dropped while an agent's question stands</strong> is now answered with a line: answer the question first.</li>
+<li><strong>A message of only a file no longer leaves an empty bubble</strong> after you reload the page before the turn begins.</li>
+<li><strong>A thread begun with only a file is named by the file,</strong> not by where mallee keeps it.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li><strong>Only claude takes files</strong> so far. For other agents mallee says so and sends nothing.</li>
+<li><strong>A fork takes no file.</strong></li>
+<li><strong><code>mallee thread resume</code> can start a grok thread without the model you chose for it:</strong> name the model when you resume. The notes of 0.5.2 said this of every agent. In our tests, with stand-ins for the agents, all the others keep it.</li>
+<li><strong>Deleting a thread doesn't delete its pictures at once.</strong></li>
+</ul>
+  <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.5.4">Download v0.5.4</a></p>
+</article>
+</main>
+<footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
+</body>
+</html>
