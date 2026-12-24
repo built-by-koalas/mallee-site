@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mallee 0.6.2: file finder in the browser and a tidier terminal — timeline</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=a80958ce" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=bcc06598">
+<meta property="og:title" content="mallee 0.6.2: file finder in the browser and a tidier terminal">
+<meta property="og:description" content="Find files in the browser, a tidier terminal, and Enter sends right after a new thread opens.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=4f49023b">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=9130a134">
+</head>
+<body class="page">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=9e2e2e20" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<main class="doc">
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
+<article class="log">
+  <div class="when">Dec 24, 2026<b>v0.6.2</b></div>
+  <h1>Find files in the browser, a tidier terminal, and Enter sends right after a new thread opens</h1>
+  <p><strong>Find in the browser now finds files in your checkout, the terminal's keys, edges, and italics are tidied up, and starting a team works with <code>CODEX_HOME</code> set.</strong></p>
+<h3>Install or update</h3>
+<pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/built-by-koalas/mallee/main/install.sh | sh
+</code></pre>
+<p>If you already have mallee, run <code>mallee update</code>. <strong>Then close and open mallee once, and run <code>mallee web</code> again.</strong></p>
+<h3>In the browser</h3>
+<ul>
+<li><strong>Find (<code>Ctrl-K</code> / <code>Cmd-K</code>) finds files in your checkout.</strong> Typing matches file names in the open thread's folder (exact names first, matching terminal <code>Ctrl-K</code>) and opens the file read-only in Changes or the Work pane. Secret files stay hidden.</li>
+</ul>
+<h3>In the terminal</h3>
+<ul>
+<li><strong>Consistent key spellings across every screen:</strong> <code>Space</code>, <code>⌥↑</code>, <code>Enter closes this</code>, <code>F6 I</code>, and the Team page's <code>Enter Send</code> use one spelling everywhere.</li>
+<li><strong>Tidier edges and layout:</strong><ul>
+<li>Threads line up on one left edge and one right edge, diff signs hang only in the reply gutter, and question option details align in one column (or stack cleanly on narrow screens).</li>
+<li>With a review open, a thread keeps at least 72 columns; otherwise the review takes the full width, and the left sidebar docks only where the thread still keeps 72.</li>
+<li>Narrow home screens show <code>"What should … work on?"</code> without clipping.</li>
+<li>Ctrl-P shows what is left of your plan directly under Model instead of under Effort.</li>
+</ul>
+</li>
+<li><strong>Markdown italics render as slanted words</strong> instead of raw stars, while keeping every star in globs, sums, and command-like text.</li>
+</ul>
+<h3>Mended</h3>
+<ul>
+<li><strong>Starting a team and posting to shared threads work with <code>CODEX_HOME</code> set</strong> (and Codex's other documented personal settings). For the recovery kit and posting, any shell with an unknown <code>CODEX_*</code> variable or an agent marker is still refused, naming the variable and how to unset it or run Mallee outside an agent.</li>
+<li><strong>Enter right after opening a thread in another worktree sends again.</strong> Typed in the first moments, it could become a new line and leave your words in the box.</li>
+<li><strong>A question's hint in a narrow terminal keeps its keys</strong> instead of being cut off.</li>
+<li><strong>A long line in a review keeps its code readable:</strong> where there is little room, a finding's mark moves to the row below.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li><strong>The browser starts in Canvas</strong> unless you chose Chat. <strong>The terminal still starts in Chat</strong> unless you chose Canvas.</li>
+<li><strong>Secret files in the browser:</strong> Mallee knows secret files by name and by git's renames: contents still show for a copied secret, a file git never tracked, and, in the main folder, a rename that is already committed.</li>
+<li><strong>Browser Find matches file names</strong> in the open thread's checkout, not file contents; files opened from Find are read-only.</li>
+<li><strong>An agent that is slow to start</strong> can be given its first words while it is still loading. This is not new; a mend is being worked on.</li>
+</ul>
+  <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.6.2">Download v0.6.2</a></p>
+</article>
+</main>
+<footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
+</body>
+</html>
