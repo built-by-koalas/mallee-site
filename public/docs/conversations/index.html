@@ -29,7 +29,7 @@
 <li><strong>Talk to koala:</strong> run <code>mallee</code> and type. koala runs other agents for you, across projects.</li>
 <li><strong>One agent, here:</strong> run <code>mallee --here</code>, <code>mallee claude</code> or <code>mallee codex</code>, or open <strong>New conversation</strong> and pick the agent with <strong>←</strong> <strong>→</strong>. <code>mallee claude --new</code> always starts a fresh Claude session.</li>
 </ul>
-<p><img alt="New conversation: pick the agent, then say what it should do" src="/assets/screens/new-conversation.png?v=4ecbb413" /></p>
+<p><img alt="New conversation: pick the agent, then say what it should do" src="/assets/screens/new-conversation.png?v=5ea698fa" /></p>
 <p>With an empty prompt, <strong>Tab</strong> opens the panel with agent, model and effort. <strong>↑</strong> <strong>↓</strong> go from row to row, <strong>←</strong> <strong>→</strong> choose, and typing searches the models of every agent, the commands, the conversations and the files. <strong>Enter</strong> applies it; <strong>Esc</strong> goes back to your draft.</p>
 <p>A line under the choices says what a model is for. To have your own word there, write it in <code>~/.config/mallee/models.toml</code>; a model marked <code>never</code> is not started or switched to:</p>
 <pre><code class="language-toml">&quot;claude:opus&quot; = &quot;first choice for the shop&quot;
@@ -151,13 +151,14 @@
 <ul>
 <li><strong>Ctrl+Z</strong> then <strong>L</strong> lists this project's conversations, across worktrees and agents.</li>
 </ul>
-<p><img alt="This project's conversations" src="/assets/screens/conversations.png?v=d3e489b1" /></p>
+<p><img alt="This project's conversations" src="/assets/screens/conversations.png?v=7a9d3100" /></p>
 <ul>
 <li><strong>Ctrl+K</strong> on an empty prompt searches commands and conversations together.</li>
 <li><strong>↑</strong> on an empty home prompt walks back through recent ones.</li>
 <li>From a shell: <code>mallee thread search &lt;words&gt;</code>, then <code>mallee thread show &lt;id&gt;</code>.</li>
 </ul>
 <p>To archive one, focus the sidebar (<strong>Ctrl+Z</strong> then <strong>E</strong>), select it and press <strong>a</strong>. Archived conversations fold into <strong>Archived</strong>; <strong>Restore</strong> brings one back. Archiving never stops an agent.</p>
+<p><strong>Delete…</strong> in the menu of a conversation (<strong>.</strong>) moves its file to <code>~/.local/share/mallee/deleted</code>, and search forgets it. mallee refuses while an agent has the conversation open, or may have it open, and when something was written to it after you were asked. An agent that runs outside tmux isn't seen: mallee notices it only by what it writes, so close it before you delete.</p>
 <h2 id="subagents">Subagents</h2>
 <p>koala, or any agent with a shell, can start other agents as its <strong>subs</strong> with <code>mallee sub start &lt;agent&gt; "&lt;task&gt;"</code>. <strong>Ctrl+S</strong> shows them, <strong>Ctrl+F</strong> forks the current thread to a new sub, and <strong>Ctrl+←</strong> <strong>→</strong> moves between an agent and its subs. See <code>mallee sub</code> in <a href="/docs/commands/#subagents">Commands</a>.</p>
 <h2 id="memory">Memory</h2>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mallee 0.5.1: more of your work in the browser — timeline</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=a80958ce" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=bcc06598">
+<meta property="og:title" content="mallee 0.5.1: more of your work in the browser">
+<meta property="og:description" content="Find threads, start plans and answer the Inbox in the browser.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=4f49023b">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=9130a134">
+</head>
+<body class="page">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=9e2e2e20" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<main class="doc">
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
+<article class="log">
+  <div class="when">Dec 23, 2026<b>v0.5.1</b></div>
+  <h1>Find threads, start plans and answer the Inbox in the browser</h1>
+  <p><strong>In the browser you can now find your threads, start a plan, answer in the Inbox, change an agent's mode, end an agent, and delete a thread.</strong> Until now you needed the terminal for these.</p>
+<h3>Install or update</h3>
+<pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/built-by-koalas/mallee/main/install.sh | sh
+</code></pre>
+<p>If you already have mallee, run <code>mallee update</code>. <strong>Then close and open mallee once, and run <code>mallee web</code> again.</strong> If you still have the desktop app, read the <a href="/changelog/v0.5.0/">notes of 0.5.0</a> first: it is gone since then.</p>
+<h3>New in the browser</h3>
+<ul>
+<li><strong>Start a plan.</strong> When an agent's plan waits for you, <strong>Start the plan</strong> stands under it. If claude asks about its plan, you answer in the same place. Either counts only once you have seen all of the plan. If the plan has changed since, nothing is sent, and mallee says so.</li>
+<li><strong>Comment on a plan.</strong> Press a line and write. All your comments go to the agent as one message, and it makes the plan again.</li>
+<li><strong>Find a thread.</strong> <strong>Ctrl+K</strong>, on a Mac <strong>Cmd+K</strong>, looks through the names of your threads and through what was said in them. Older, archived and hidden threads are there too.</li>
+<li><strong>A menu for each thread,</strong> at the <strong>…</strong> you see when you point at its row: rename it, pin it to the top, mute it, hide it until it replies, or archive it.</li>
+<li><strong>End an agent</strong> from that menu. Mallee first looks at what runs, and tells you what ends with it, such as its helpers. The thread stays, and you can go on with it later.</li>
+<li><strong>Delete a thread</strong> whose agent doesn't run. Its file moves to mallee's own bin on this computer, and the files the agent changed stay as they are. If something was written to the thread since you looked, nothing is deleted. Threads of agy, and most of grok, can't be deleted: archive them.</li>
+<li><strong>Answer in the Inbox.</strong> The question opens in its row, and after your answer the next one opens. A helper's question opens its thread instead. <strong>Go on</strong> stands beside a thread that ended early, and <strong>Mark all read</strong> clears what is done.</li>
+<li><strong>Change the mode</strong> of claude, agy, grok or opencode while it rests: press the mode at the message box. A mode that lets the agent do more without asking needs a second yes. It is for this thread only.</li>
+<li><strong>Be told when an agent asks or ended early,</strong> by your browser's notifications. They are off until you turn them on with the bell at the foot of the list. If you also want to hear when one is done, switch that on there. It works only while a mallee page is open, and a muted thread never tells.</li>
+<li><strong>Keys:</strong> press <strong>?</strong> for the list. If you speak to your computer, you can turn the one-letter keys off there.</li>
+</ul>
+<h3>Stop all agents</h3>
+<ul>
+<li><strong><code>mallee stop --work</code> stops the work of all agents of a project,</strong> in all its worktrees. Their threads stay open. Until you run <code>mallee lift</code>, mallee starts and sends nothing by itself there: no waiting message, no task for a helper, no new helper, no next step of a factory run. It stays so after a restart. With <code>--everywhere</code> it stops all projects on this computer.</li>
+<li><strong>Your other machines are stopped with it,</strong> and each one that wasn't is named. So is each agent that is still at work.</li>
+<li><strong>It answers no question,</strong> and servers and tests started with <code>mallee run</code> go on. A factory run finishes the step it is in. An agent that you write to goes on alone. claude can also go on by itself when a command it left running ends; it isn't stopped again, and the list shows it at work. An agent can't lift the stop: that guards against mistakes, not against an agent that sets out to get around it.</li>
+</ul>
+<h3>New in the terminal</h3>
+<ul>
+<li><strong>A theme for light terminals:</strong> <code>mallee layout set theme light</code>. <code>theme dark</code> brings the old one back. Mallee doesn't look by itself which one your terminal is.</li>
+<li><strong>Change the model of many helpers at once:</strong> <code>mallee sub model claude:sonnet --all</code>, or names in place of <code>--all</code>, or <code>--from claude:opus</code> for all that run on that model. Each keeps its conversation. If claude then asks "Switch model?", mallee answers yes for you. It works within one kind of agent, for example from one claude model to another.</li>
+<li><strong>Close a helper and take it up again:</strong> <code>mallee sub close &lt;name&gt;</code> and <code>mallee sub resume &lt;name&gt;</code>. It must be at rest and have no helpers of its own. Its worktree and its conversation stay, and nothing is sent to it when it comes back.</li>
+<li><strong>In a review, each stop stands under its file with why it is one.</strong> Click it to go there.</li>
+</ul>
+<h3>Mended</h3>
+<ul>
+<li><strong><code>mallee notes sync</code> no longer brings back a note you deleted,</strong> unless it was changed on the other machine since. Both machines need this version for it.</li>
+<li><strong>A task from the board that couldn't be given is free again.</strong> Before, it went on counting as that helper's.</li>
+<li><strong>Only you say yes to a plan.</strong> Before, an agent could say yes to the plan of a helper it had started, with <code>mallee sub answer</code>. That is now refused for claude, codex and grok, and the plan waits for you in the Inbox. The agent can still send a plan back.</li>
+<li><strong>What a factory run asks, only you answer:</strong> open the Inbox with <strong>Ctrl+L</strong> and press <strong>Enter</strong> on the run. Its page shows all that you say yes to. <code>mallee factory answer</code> is gone, so a script that used it stops working, and <code>/auto</code> leaves the agents of a run to you.</li>
+<li><strong>An agy at its limit says so everywhere:</strong> the list, its thread and <code>mallee sub list</code> show "at its limit until Sun 18:40", or that the end isn't known. Before, it looked at rest there. A message from another agent is refused with that reason. While agy's menu about the limit is open, mallee presses no key in it: not for a message or a Stop of yours, and not for <code>mallee sub interrupt</code>. For claude and codex the same words stand there now.</li>
+<li><strong>If you change only codex's effort, only the effort is changed.</strong> Before, mallee named the model again too, and could so put back one that you had since changed in codex itself. We tried it with a stand-in, not yet with a real codex.</li>
+<li><strong>The model you chose stays with its thread in two more cases:</strong> for agy, grok and opencode, as it does for the others since 0.5.0, and when you chose it in New thread. Before, a thread begun that way could go on with the agent's own model after its agent had ended. <code>mallee thread resume</code> now starts a thread on the model you chose for it, unless you name another.</li>
+<li><strong>On the phone, a yes to claude's plan goes through only if mallee can read the plan claude asks about.</strong> Before, it could also go through beside a plan you had sent back earlier.</li>
+<li><strong>A longer comment on claude's plan is sent.</strong> When claude asks about its plan, a comment that took three rows or more in claude's own field stayed there unsent, and mallee said that the question had changed. One too long for claude's window can still stay there: finish it in claude's own terminal.</li>
+<li><strong>Before the terminal deletes a thread of opencode, it asks opencode what is in it.</strong> If no answer comes in 20 seconds, nothing is deleted, and mallee says so.</li>
+<li><strong>Easier to read and to press, in the browser:</strong> signs that were too pale in a light window are darker, a name or command that is cut off shows whole under the pointer, and in a narrow window the buttons are larger.</li>
+<li><strong>claude's name is easier to read in the terminal,</strong> above all on the chosen row in a light window.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li><strong>An agent that sets out to can still say yes to a plan for you,</strong> because it runs as you on your computer. For opencode, agy and pi, mallee doesn't tell a plan's question from any other. <a href="/docs/commands/">What Mallee can't make sure</a> says what helps.</li>
+<li><strong>Delete doesn't see an agent that runs outside tmux.</strong> Mallee notices it only by what it writes, so close it first.</li>
+<li><strong>The mode of codex and pi</strong> is changed in the terminal, and so is a helper's.</li>
+<li><strong>Pictures and files</strong> can't be added to a message in the browser yet.</li>
+<li><strong>On the phone, Start still doesn't wait</strong> until you have seen the whole plan. It approves only the version you saw.</li>
+<li>Everything else under "Good to know" in the <a href="/changelog/v0.5.0/">notes of 0.5.0</a> still holds, except that you can now approve a plan in the browser, and that an agent's yes to the plan of a claude it started is now refused.</li>
+<li><a href="/docs/">Docs</a> · <a href="/docs/browser/">Mallee in the browser</a> · <a href="/docs/troubleshooting/">Troubleshooting</a> · <a href="https://github.com/built-by-koalas/mallee/blob/main/LICENSE">MIT license</a></li>
+</ul>
+  <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.5.1">Download v0.5.1</a></p>
+</article>
+</main>
+<footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
+</body>
+</html>

@@ -71,6 +71,14 @@
 <td>End every agent mallee runs here</td>
 </tr>
 <tr>
+<td><code>mallee stop --work</code></td>
+<td>Stop the work of all agents of this project, in all its worktrees. They stay open, and mallee starts and sends nothing by itself there until you lift it, also after a restart. Questions stay open; servers and tests go on. With <code>--everywhere</code>: of all projects on this computer. Your other machines are stopped with it, and it names each one that wasn't</td>
+</tr>
+<tr>
+<td><code>mallee lift</code></td>
+<td>Lift that: what waited goes. The agents that were stopped rest until you write to them. With <code>--everywhere</code>: the stop of all projects. On your other machines too; one that isn't reached is named, and the same command lifts it later. An agent can't lift it</td>
+</tr>
+<tr>
 <td><code>mallee version</code></td>
 <td>Which mallee is running, and any others on your PATH</td>
 </tr>
@@ -196,15 +204,15 @@ claude = 100
 <td>Show it, and carry it on if its process died</td>
 </tr>
 <tr>
-<td><code>mallee factory answer &lt;key&gt; &lt;option&gt; [--reason &lt;words&gt;]</code></td>
-<td>Answer the question it asks, by the key <code>show</code> prints. Refused when what it is about changed</td>
-</tr>
-<tr>
 <td><code>mallee factory stop &lt;run&gt;</code></td>
 <td>Stop it. Its worktree and commits stay</td>
 </tr>
 </tbody>
 </table>
+<p>What a run asks, only you answer, in Mallee in the terminal: <strong>Ctrl+L</strong> opens the Inbox, <strong>Enter</strong> opens the run, a number chooses, and <strong>Enter</strong> sends. No command answers it. If what the question is about has changed, nothing is sent and you see the new question.</p>
+<p><strong>What Mallee can't make sure.</strong> An agent runs as you, on your computer. Mallee refuses an answer that comes from a command, and that stops mistakes and shortcuts. It doesn't stop an agent that sets out to get around it. Such an agent can press keys in Mallee's own terminal through tmux, ask Mallee for a browser address, change the files a run is kept in, or do without Mallee and merge by itself.</p>
+<p>Mallee knows a plan's own question from claude, codex and grok. If opencode, agy or pi asks whether to start on a plan, Mallee takes it for any other question, and the agent that started it can answer. <code>mallee connect</code> and <code>mallee serve</code> started by an agent give only the answers a command may give; a browser address that an agent asked for is not held back.</p>
+<p>If that must not happen, the lock has to be somewhere the agent can't reach. Run agents as another user or on another machine, or protect the branch where it is hosted, with an approval whose login isn't on this computer.</p>
 <h2 id="conversations">Conversations</h2>
 <table>
 <thead>
@@ -305,7 +313,7 @@ claude = 100
 <p>The list holds every thread that runs, asks, failed or is unread, and what started it, plus the latest 100 at rest on each machine, at most 60 of one folder. <code>more</code> on a machine counts the ones left out; <code>open</code> takes them too.</p>
 <p>The sessions stream excludes project windows and inbox actions. On earlier streams, a window’s <code>name</code> and legacy ID (such as <code>s42</code> for <code>%42</code>) can both identify the machine for a transcript step. Treat that match as local display metadata. An answer always needs the original pane and displayed prompt.</p>
 <p>For the single-conversation protocol run <code>mallee connect --koala</code> in a project. It prefers that checkout’s active desktop koala, including older panes without a project tag. With no desktop it can join a free pane or start on first input. Each koala gets a default checkout in <code>MALLEE_KOALA_PROJECT</code>. Add <code>--new</code> for a fresh chat or before an exact <code>reconnect</code> by conversation ID and pane. As with <code>mallee serve</code>, you can pass <code>--agent</code>, <code>--model</code> and <code>--effort</code>.</p>
-<p>Keep stdin open. The first JSON line includes <code>"connect":1</code>, <code>"koala":1</code>, configured machine names (excluding this host) and local project paths. Check both versions before sending anything. Subsequent lines mix the same worktree arrays as <code>mallee connect .</code> with <a href="https://github.com/built-by-koalas/mallee/blob/v0.5.0/src/serve.rs">session events and replies</a>. A <code>reset</code> replaces history with the next <code>count</code> turns. Later turns update by number. Closing stdin leaves the agent running.</p>
+<p>Keep stdin open. The first JSON line includes <code>"connect":1</code>, <code>"koala":1</code>, configured machine names (excluding this host) and local project paths. Check both versions before sending anything. Subsequent lines mix the same worktree arrays as <code>mallee connect .</code> with <a href="https://github.com/built-by-koalas/mallee/blob/v0.5.1/src/serve.rs">session events and replies</a>. A <code>reset</code> replaces history with the next <code>count</code> turns. Later turns update by number. Closing stdin leaves the agent running.</p>
 <p>The phone sends <code>{"id":1,"method":"ping"}</code> immediately and every 15 seconds with a fresh ID. The first ping opts this connection into a 45-second timeout. Missing pings release the pane even if SSH never reports a disconnect. Other clients can omit pings.</p>
 <p>After <code>--new</code>, send <code>{"id":2,"method":"reconnect","params":{"id":"conversation-id","pane":"%3"}}</code> to rejoin only that conversation. The desktop <code>open</code> and <code>attach</code> methods are unavailable on this stream. An error with <code>"code":"occupied"</code> means another connection owns the pane. Retry on the same link with backoff and keep sending pings. With <code>"code":"gone"</code>, discard the saved pair and offer a new chat. Never replay a pending message automatically.</p>
 <p>Send one JSON object per line, for example <code>{"id":1,"method":"say","params":{"prompt":true,"text":"Where are we?"}}</code>. Use <code>interrupt</code> to stop. For koala’s own questions use <code>answer</code> with the original <code>state.asks</code> as <code>question</code> and one-based choices in <code>n</code>. For a simple worktree question use <code>inbox-answer</code> with <code>worktree</code> (its name), <code>pane</code>, the original <code>inbox.prompt</code> as <code>prompt</code> and a single one-based <code>n</code>. A changed question is refused.</p>
@@ -343,7 +351,7 @@ claude = 100
 </tr>
 <tr>
 <td><code>mallee sub answer &lt;name&gt; --ask &lt;id&gt; &lt;n \| words&gt;</code></td>
-<td>Answer its question; the id is printed with it</td>
+<td>Answer its question; the id is printed with it. A yes to a plan is refused, and so is any answer to an agent of a factory run: those are yours, in the Inbox</td>
 </tr>
 <tr>
 <td><code>mallee sub reply &lt;name&gt;</code></td>
@@ -356,6 +364,10 @@ claude = 100
 <tr>
 <td><code>mallee sub interrupt &lt;name&gt;</code> · <code>mallee sub stop &lt;name&gt;</code></td>
 <td>Cancel the current turn or end the sub</td>
+</tr>
+<tr>
+<td><code>mallee sub model &lt;agent:model&gt; &lt;name&gt;… \| --all \| --from &lt;agent:model&gt;</code></td>
+<td>Switch subs of that kind to the model; each keeps its conversation. Where claude then asks "Switch model?", mallee answers yes for you; not while all agents are stopped</td>
 </tr>
 <tr>
 <td><code>mallee sub pass &lt;from&gt; &lt;to&gt; "&lt;note&gt;"</code></td>
