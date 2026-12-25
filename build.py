@@ -28,22 +28,32 @@ SITE = "https://mllee.dev"
 LINE = "Run many coding agents, and see which one needs you."
 
 # the timeline's shorter words for releases whose first line is long
-SHORT = {"v0.6.4": "Safety fixes for permissions and repeated clicks", "v0.6.3": "The terminal starts in Canvas, and no words go into an agent that is still loading", "v0.6.2": "Find files in the browser, a tidier terminal, and Enter sends right after a new thread opens",
-         "v0.6.1": "Live usage, better model pickers, and pictures in Changes",
-         "v0.6.0": "The browser is redrawn and reads as one document",
-         "v0.5.4": "A new thread can start with a picture",
-         "v0.5.3": "Paste a picture into a claude thread in the browser",
-         "v0.5.2": "Your agents come back after a restart",
-         "v0.5.1": "Find threads, start plans and answer the Inbox in the browser",
-         "v0.5.0": "Enter alone no longer answers, and the desktop app is gone",
-         "v0.4.9": "A Usage page: limits, tokens and what they would cost",
-         "v0.4.8": "One panel for agent, model and effort",
-         "v0.4.7": "Your old agent stays until the new one is there",
-         "v0.4.6": "Stop, answers and switching mended",
-         "v0.4.4": "Safer clicks and Enter, and a clearer question card",
-         "v0.4.2": "You now see at a glance which worktree needs you",
-         "v0.4.0": "The desktop app comes to the Mac and gets the Inbox, notes, designs, machines and factory runs",
-         "v0.2.0": "Named agents, every machine in one sidebar, designs, notes, and reviews in reading order"}
+SHORT = {
+    "v0.6.4": "A second click can’t approve the next question",
+    "v0.6.3": "The terminal opens in Canvas unless you picked Chat",
+    "v0.6.2": "Press Ctrl-K to find a project file in the browser",
+    "v0.6.1": "See how much of your plan is left as you pick a model",
+    "v0.6.0": "Read a whole thread as one document in Canvas",
+    "v0.5.4": "Start a thread with a picture",
+    "v0.5.3": "Paste a picture into Claude from the browser",
+    "v0.5.2": "Your agents come back after a restart",
+    "v0.5.1": "Answer the Inbox from your browser",
+    "v0.5.0": "Mallee web replaces the desktop app",
+    "v0.4.9": "Check your limits and token usage",
+    "v0.4.8": "Choose the agent, model and effort in one place",
+    "v0.4.7": "Your current agent stays open until its replacement starts",
+    "v0.4.6": "Stop cancels messages waiting to send",
+    "v0.4.5": "Mallee comes to the browser",
+    "v0.4.4": "Holding Enter won’t approve a request",
+    "v0.4.3": "Press Tab to jump to an agent’s question",
+    "v0.4.2": "The terminal groups threads by worktree",
+    "v0.4.1": "A late answer can’t go to a new question",
+    "v0.4.0": "The desktop app comes to the Mac",
+    "v0.3.1": "Closing Mallee leaves your agents running",
+    "v0.3.0": "A desktop app for Linux",
+    "v0.2.0": "Agents on different machines share a sidebar",
+    "v0.1.0": "The first Mallee terminal release",
+}
 
 # the day a release came out, where that is not the day of its last commit
 DAY = {"v0.4.5": "2026-12-23"}

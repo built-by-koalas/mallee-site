@@ -10,13 +10,17 @@
 .intro,.rel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(var(--gap)*2)}
 .intro{padding-top:min(60svh,560px);padding-bottom:40px}:is(.intro,.lost) h1{font-size:44px}.intro h1,.v{text-align:right}.intro>div{padding-top:7px}.intro h2{font-size:20px;line-height:1.35;letter-spacing:-.01em;font-weight:500}.intro ol{margin-top:12px;display:grid;gap:8px}
 .plan{display:grid;grid-template-columns:48px 1fr;column-gap:16px;font-size:15px;color:var(--quiet);text-wrap:balance}
-.rel{padding:64px 0 72px}.rel.big{padding-top:190px}.rel>div{max-width:500px;padding-top:9px}.rel.big>div{padding-top:18px}
-.rel .v{color:var(--quiet);font-size:15px}.rel .v b{display:block;font-size:32px;line-height:1.2;letter-spacing:-.02em;font-weight:500;color:var(--ink)}.rel.big .v b{font-size:64px;line-height:1.1;letter-spacing:-.03em}
-.rel h2{font-size:20px;line-height:1.35;letter-spacing:-.01em;font-weight:500;text-wrap:pretty}.rel.big h2{font-size:26px;line-height:1.25}
+.rel{padding:42px 0 54px}.rel.big{padding-top:164px}.rel>div{max-width:35em}
+.rel .v{color:var(--quiet);font:13px/1.6 var(--mono)}
+.rel .v b{display:block;font-size:17px;font-weight:700;color:var(--askt)}
+.rel.big .v b{font-size:24px}
+.rel h2{font:400 21px/1.38 Georgia,serif;letter-spacing:0;text-wrap:pretty}
+.rel.big h2{font-size:30px;line-height:1.2}
+.rel a:hover{color:var(--askt)}
 .foot{padding:56px var(--gut) 64px;display:flex;flex-wrap:wrap;gap:20px 64px;align-items:center;justify-content:center}.foot .install{margin:0;width:440px;max-width:100%}.foot nav{display:flex;gap:32px}.sub .install button{flex:none;font-weight:600;font-size:15px;min-height:44px}
 @media (min-width:1700px){.rel>div{max-width:640px}.rel h2{font-size:24px}.rel.big h2{font-size:32px}:is(.intro,.lost) h1{font-size:58px}.intro h2{font-size:24px}.plan{font-size:18px;grid-template-columns:60px 1fr}.foot .install{width:560px}}
 @media (max-width:1000px) and (min-width:761px){.time{--gap:64px}.rel,.intro{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}}
-@media (max-width:760px){.time{padding-right:130px}.intro,.rel{display:block}:is(.intro,.lost) h1{font-size:32px}.intro{padding:290px 0 20px}.intro>div{padding-top:20px}.intro h1,.v{text-align:left}.rel{padding:36px 0}.rel.big{padding:64px 0 36px}.rel .v{display:flex;align-items:baseline;gap:16px}.rel>div,.rel.big>div{padding-top:8px}.rel.big .v b{font-size:44px}.rel.big h2{font-size:22px}.foot{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch}.foot .install{width:auto}}
+@media (max-width:760px){.time{padding-right:116px}.intro,.rel{display:block}:is(.intro,.lost) h1{font-size:32px}.intro{padding:290px 0 20px}.intro>div{padding-top:20px}.intro h1,.v{text-align:left}.rel{padding:26px 0}.rel.big{padding:62px 0 26px}.rel .v{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;font-size:12px}.rel>div,.rel.big>div{padding-top:8px}.rel h2{font-size:19px}.rel.big h2{font-size:24px}.foot{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch}.foot .install{width:auto}}
 /* pages of text: the contents list is a stem, the place you are at is the coloured fork */
 .docs{display:grid;grid-template-columns:272px minmax(0,680px);gap:88px;padding:176px var(--gut) 80px}
 aside{position:sticky;top:0;align-self:start;max-height:100vh;display:flex;flex-direction:column;padding-top:72px;margin-top:-72px}.contents{min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 25%,transparent) transparent;padding-bottom:32px}
