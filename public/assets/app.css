@@ -1,7 +1,7 @@
-/* mllee.dev: black, quiet, one accent. The look of the mallee app, without the terminal's density. */
+@font-face { font-family: Geologica; src: url(site/fonts/geologica.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
-  --bg: #000; --side: #000; --panel: #111; --sel: #13262a; --chip: #1a1a1a;
-  --fg: #e8e8e8; --dim: #a3a3a3; --faint: #7d7d7d; --line: #222;
+  --bg: #0d1020; --side: #0d1020; --panel: #171b30; --sel: #173137; --chip: #232942;
+  --fg: #f7f3e9; --dim: #bbc2d6; --faint: #969fba; --line: #2b324b;
   --acc: #74c0ae; --blue: #8ab9ea; --warn: #e5c76b; --add: #9fd07f; --del: #e08a8a; --koala: #e8a07f;
   --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -20,13 +20,14 @@ kbd { font-size: 12px; color: var(--fg); background: var(--chip); padding: 1px 6
 ::selection { background: var(--sel); }
 
 /* the top line, the same on every page */
-.top { padding: 0 24px; position: sticky; top: 0; background: rgba(0,0,0,.82); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); z-index: 2; }
-.menu { height: 52px; gap: 26px; font-size: 14px; max-width: 1120px; margin: 0 auto; }
-.menu .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; color: var(--fg); }
+.top { padding: 0 24px; position: sticky; top: 0; background: rgba(13,16,32,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); z-index: 2; }
+.menu { height: 52px; gap: 26px; font: 500 14px Geologica, var(--sans); max-width: 1120px; margin: 0 auto; }
+.menu .brand { display: flex; align-items: center; gap: 7px; font-size: 1.2em; letter-spacing: -.04em; font-weight: 600; color: var(--fg); }
 .menu a, .menu button { color: var(--dim); text-decoration: none; }
 .menu .brand, .menu a[aria-current="page"] { color: var(--fg); }
 .menu a:hover { color: var(--fg); }
-.av-k { width: 24px; height: 24px; }
+.av-k { width: 30px; height: 30px; }
+.docs-body :is(h1,h2,h3), .big { font-family: Geologica, var(--sans); letter-spacing: -.025em; }
 
 /* home */
 .home { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
@@ -159,10 +160,11 @@ body.docs { display: block; }
 .pager .next { text-align: right; }
 .pager small { display: block; color: var(--faint); font-size: 11px; }
 @media (max-width: 1100px) { .docs-grid { grid-template-columns: 220px minmax(0, 1fr); } .docs-toc { display: none; } }
+@media (max-width: 355px) { .menu .av-k { display: none; } }
 @media (max-width: 760px) {
   .docs-grid { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 18px; }
-  .docs .top { padding: 0 16px; }
-  .docs .menu { gap: clamp(10px, 4vw, 22px); font-size: 13px; }
+  .top { padding: 0 16px; }
+  .top .menu { gap: clamp(10px, 4vw, 22px); font-size: 13px; }
   .docs-nav { position: static; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; max-height: none; padding: 16px 0 0; }
   .docs .docs-search { font-size: 16px; min-width: 0; }
   .docs .topics { display: block; grid-area: 1 / 2; color: var(--acc); padding: 0 8px; min-height: 44px; font-weight: 500; }
