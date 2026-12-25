@@ -2,7 +2,7 @@
 screen may still change its height while the page loads. A plain test browser has neither. In mallee's screen the koala must sit on its
 upper edge as long as the light band above it is seen, and the question must not be cut.
 
-Then the game with quick double taps: from Play through the last leap to Again, tree, title, rules and button stand on the same pixel in every
+Then the game with quick double taps: from Play through the last leap to Again, tree, About link and button stand on the same pixel in every
 frame, also when a finger slips; beside the tree a finger still scrolls. In WebKit and Chromium.
 
   python3 check_phone.py [folder, default public] [webkit or chromium, default both]      (needs: pip install playwright, playwright install webkit chromium)
@@ -81,6 +81,7 @@ def keyboard_game(web, address):
 def copy_command(web, address):
     page = web.new_page(viewport={"width": 390, "height": 844})
     page.goto(address)
+    assert page.locator("#first :is(button,a):visible").all_text_contents() == ["Play", "About Mallee"]
     assert page.locator("#play").bounding_box()["y"] < 800
     assert page.locator(".install").bounding_box()["y"] >= 844
     page.locator(".discover").click()
@@ -121,7 +122,7 @@ def play(web, address, w, h, vh, late):
 # every frame: where the four stand, and whether the page was zoomed
 WATCH = """() => { const at = q => { const r = document.querySelector(q).getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(v => Math.round(v*100)/100).join(' '); }, was = {}; window.moved = []; window.frames = 0;
   let from; addEventListener('touchstart', e => { from = e.touches[0].clientY; }, {passive:true}); addEventListener('touchend', e => { if (!e.defaultPrevented && Math.abs(e.changedTouches[0].clientY-from) < 10) moved.push('a tap is left to Safari, which zooms at the second one'); });
-  (function look() { frames++; for (const [n, v] of [...['#tree', 'h1', '.intro', '#play'].map(q => [q, at(q)]), ['zoom', String(visualViewport.scale)]]) { if (was[n] !== undefined && was[n] !== v) moved.push(`${n} from ${was[n]} to ${v}`); was[n] = v; } requestAnimationFrame(look); })(); }"""
+  (function look() { frames++; for (const [n, v] of [...['#tree', '.discover', '#play'].map(q => [q, at(q)]), ['zoom', String(visualViewport.scale)]]) { if (was[n] !== undefined && was[n] !== v) moved.push(`${n} from ${was[n]} to ${v}`); was[n] = v; } requestAnimationFrame(look); })(); }"""
 SIZES = [(390, 844), (393, 852), (430, 932), (360, 640)]
 
 def drag(page, x, y, dy):
@@ -161,7 +162,7 @@ def stands(web, address, name):
         moved, frames = q.evaluate("[moved, frames]")
         if frames < 60: bad.append(f"{size}: only {frames} frames seen")
         bad += [f"{size}: {len(moved)} moves, {m}" for m in moved[:2]]
-        if name == "chromium" and not drag(q, 60, q.evaluate("document.querySelector('h1').getBoundingClientRect().y + 20"), -60): bad.append(f"{size}: a swipe beside the tree doesn't scroll")
+        if name == "chromium" and not drag(q, 60, q.evaluate("document.querySelector('#play').getBoundingClientRect().y + 20"), -60): bad.append(f"{size}: a swipe beside the tree doesn't scroll")
         q.context.close()
     print(f"{name}, a game with double taps:", "good" if not bad else f"{len(bad)} faults", *("\n  " + b for b in bad)); return bad
 
