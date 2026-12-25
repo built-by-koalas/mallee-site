@@ -193,7 +193,18 @@ opts.forEach((o, i) => { o.tabIndex = -1; o.onclick = () => { if (picked === i) 
 card.onkeydown = e => { const k = e.key; if (k === 'Enter') send(); else if (k === 'ArrowDown') pick(Math.min(picked+1, 3)); else if (k === 'ArrowUp') pick(Math.max(picked-1, 0)); else if (/^[1-4]$/.test(k)) pick(k-1); else if (k === 'Escape') { pick(-1); card.blur(); } else return; e.preventDefault(); };
 $('#once').onclick = () => { asks(); card.focus({preventScroll:true}); };
 addEventListener('keydown', e => { if (!turn.p && /^[1-4]$/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) answer(e.key-1); });
-$('#copy').onclick = e => navigator.clipboard.writeText($('#cmd').textContent).then(() => { e.target.textContent = 'Copied'; setTimeout(() => { e.target.textContent = 'Copy'; }, 1500); });
+$('#copy').onclick = async e => {
+  const button = e.currentTarget, cmd = $('#cmd');
+  try {
+    await navigator.clipboard.writeText(cmd.textContent);
+    button.textContent = 'Copied';
+  } catch {
+    getSelection().selectAllChildren(cmd);
+    $('#live').textContent = 'Copy unavailable. The install command is selected for manual copying.';
+    return;
+  }
+  setTimeout(() => { button.textContent = 'Copy'; }, 1500);
+};
 pause.onclick = () => { paused = !paused; pause.setAttribute('aria-pressed', paused); document.dispatchEvent(new CustomEvent('mallee:pause', {detail:{on:paused}})); };
 // Safari on an iPhone zooms and jumps at two quick taps, whatever touch-action says. So a short tap that stayed in its place is kept from it and handed on as a click; pinching, scrolling, a long press and links stay Safari's
 let tap; addEventListener('touchstart', e => { const t = e.touches[0]; tap = e.touches.length > 1 || e.target.closest?.('a') ? undefined : {x:t.clientX, y:t.clientY, at:e.timeStamp}; }, {passive:true});

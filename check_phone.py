@@ -19,6 +19,20 @@ LOOK = """() => { const a = document.querySelector('#app'), r = a.getBoundingCli
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 
+def homepage(web, address):
+    page = web.new_page(viewport={"width": 390, "height": 844})
+    page.goto(address)
+    command = page.locator("#cmd").text_content()
+    page.evaluate("() => { navigator.clipboard.writeText = async () => { throw new Error('denied') } }")
+    page.locator("#copy").click()
+    page.wait_for_function("cmd => getSelection().toString() === cmd", arg=command)
+    page.evaluate("() => { navigator.clipboard.writeText = async text => { window.copied = text } }")
+    page.locator("#copy").click()
+    page.wait_for_function("cmd => window.copied === cmd && document.querySelector('#copy').textContent === 'Copied'", arg=command)
+    page.locator('header a[href="#demo"]').click()
+    page.wait_for_function("document.querySelector('#app').style.transform === 'none'")
+    page.close()
+
 def play(web, address, w, h, vh, late):
     bad, page = [], web.new_page(viewport={"width": w, "height": h - late}, has_touch=True)
     def css(route):
@@ -97,6 +111,7 @@ faults, asked = [], sys.argv[2:] or ["webkit", "chromium"]
 with sync_playwright() as p:
     for name in asked:
         web = getattr(p, name).launch(); address = f"http://127.0.0.1:{server.server_port}/"
+        homepage(web, address)
         if name == "webkit": faults += [play(web, address, *phone) for phone in PHONES]
         faults.append(stands(web, address, name)); web.close()
 sys.exit(any(faults))
