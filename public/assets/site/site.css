@@ -27,7 +27,11 @@ footer{position:relative;z-index:3;display:flex;gap:32px;padding:40px var(--gut)
 .home #copy{min-width:72px;text-align:center;font-size:14px;border-left:1px solid color-mix(in srgb,currentColor 25%,transparent)}
 .home #copy:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
 .home #copy:focus-visible{outline-color:currentColor;outline-offset:-5px}
-#demo{bottom:100vh}
+.intro span{color:var(--askt)}
+html:not(.play) #play{background:var(--ink);color:var(--ground);border-radius:7px;font-size:16px;font-weight:600;width:112px;text-align:center}
+@media(min-width:981px){
+  .play .intro{visibility:hidden}
+}
 #play::before{content:"";display:inline-block;border:5px solid transparent;border-right:0;border-left:8px solid currentColor;margin-right:7px}
 .over #play::before{display:none}
 #play:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
@@ -46,11 +50,11 @@ footer{position:relative;z-index:3;display:flex;gap:32px;padding:40px var(--gut)
 #turn{position:relative;z-index:3}.js #turn{height:230vh}.pin{position:sticky;top:0;height:100vh;overflow:hidden;overflow:clip}html:not(.js) .pin{position:relative}
 #app{position:absolute;left:var(--gut);right:var(--gut);top:112px;height:calc(100vh - 152px);min-height:560px;transform-origin:0 0;overflow:hidden}
 /* Play, the leaves and Again have one place; pause and the end of a game are one small sign */
-#go{display:contents}#play{position:absolute;right:92px;bottom:0;font-size:13px;color:var(--quiet);min-height:44px}
+#go{height:60px}#play{min-height:44px}
 .sign{position:fixed;z-index:6;right:22px;bottom:32px;width:44px;height:44px;color:var(--quiet)}.sign svg{display:block;width:14px;margin:auto;fill:none;stroke:currentColor;stroke-width:2}
 #pause[aria-pressed=true] .on,#pause:not([aria-pressed=true]) .off,html:not(.play) #stop,.play:not(.over) #pause,.over #pause{display:none}
 #score{position:absolute;left:0;right:0;top:0;text-align:center;font-size:44px;line-height:1.2;letter-spacing:-.02em;font-weight:500}#score:empty{display:none}#score i{font-style:normal;color:var(--ask);letter-spacing:.12em;margin-left:.5em;font-size:.8em}#score small{font-size:17px;font-weight:400;letter-spacing:0;color:var(--quiet);margin-left:14px}
-.play:not(.over) #play{visibility:hidden}.over #go{position:absolute;inset:0 0 auto;display:flex;justify-content:center;align-items:center;gap:28px}.over :is(#score,#play){position:static}.over #play{border:2px solid var(--ink);color:var(--ink);font-size:17px;font-weight:600;text-align:center;width:112px}
+.play:not(.over) #play{visibility:hidden}.over #go{position:relative;display:flex;justify-content:center;align-items:center;gap:28px}.over :is(#score,#play){position:static}.over #play{border:2px solid var(--ink);color:var(--ink);font-size:17px;font-weight:600;text-align:center;width:112px}
 #row{position:absolute;left:50%;bottom:86%;transform:translateX(-50%);font:700 17px/1 var(--mono);color:var(--askt);background:var(--ground);padding:2px 4px}#row:empty{display:none}
 /* a tap on the tree is the game's: it neither scrolls nor marks nor zooms; two fingers still zoom, and beside the tree a finger scrolls */
 #stage,#first{-webkit-tap-highlight-color:transparent;touch-action:manipulation}#ground{position:absolute;left:0;right:0;bottom:100%;height:100vh}.fits.play:not(.over) :is(#ground,#stage .win,#koala,#koala *){touch-action:pinch-zoom}
@@ -82,7 +86,7 @@ footer{position:relative;z-index:3;display:flex;gap:32px;padding:40px var(--gut)
 @media (min-width:981px) and (max-width:1180px){.app{grid-template-columns:288px minmax(0,1fr)}.agents{display:none}}
 @media (max-width:980px){:root{--gut:24px;--tree:clamp(230px,100svh - 292px,min(130vw,760px))}html{font-size:16px}header{top:8px;gap:20px}h1{font-size:min(33px,7.6vw)}#first{height:auto;min-height:100svh;padding-top:var(--tree)}.words{position:relative;bottom:auto;padding:14px var(--gut) 20px}.fits .words{position:fixed;top:var(--tree)}.words :is(h1,.install){max-width:552px;margin-inline:auto}.words .install{width:auto;margin-top:18px}.install code{font-size:11px}
 #ask,#task,#shop,.look{display:none!important}#names span{display:inline}
-#go,.over #go{position:static;display:grid;grid-template-rows:44px 44px;gap:6px;justify-content:stretch;justify-items:center;align-items:center;margin-bottom:8px}#score,.over #score{position:static;font-size:17px;line-height:44px;grid-row:1;letter-spacing:0}#score:empty{display:block}.over #score{font-size:32px;letter-spacing:-.02em}
+#go,.over #go{height:auto;position:static;display:grid;grid-template-rows:44px 44px;gap:6px;justify-content:stretch;justify-items:center;align-items:center;margin-bottom:8px}#score,.over #score{position:static;font-size:17px;line-height:44px;grid-row:1;letter-spacing:0}#score:empty{display:block}.over #score{font-size:32px;letter-spacing:-.02em}
 #play,.over #play{position:static;grid-row:2;width:112px;border:2px solid var(--ink);color:var(--ink);font-size:17px;font-weight:600;text-align:center}.sign{top:calc(var(--tree) + 64px);right:9px;bottom:auto}.over #stop{display:none}.over #pause{display:block}
 #app{--top:clamp(64px,100vh - 700px,112px);left:0;right:0;top:var(--top);height:calc(100vh - var(--top));min-height:0;font-size:13px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
 .app .agents,.side .r:first-child,.side .rest,.side .rest~.r,.thread .tab,.thread .me,.thread .me+.r,.box,.thread .last{display:none}.app .side{padding:6px 0;border-bottom:1px solid #38413C}.app>.thread{border-left:0;padding-top:12px}.thread .body{padding:0 16px}.body>.in,.slot{padding-left:0!important}.slot .r{white-space:pre-wrap}.slot .r.opt{white-space:pre;padding-right:calc(6ch + 12px)}}
@@ -100,6 +104,5 @@ footer{position:relative;z-index:3;display:flex;gap:32px;padding:40px var(--gut)
   .home #cmd{font-size:clamp(10px,calc((100vw - 124px)/26.5),14px);white-space:normal;text-wrap:balance;padding-right:4px}
   .intro{font-size:14px;line-height:1.4;max-width:36ch}
   .home h1{font-size:min(36px,7vw)}
-  html:not(.play) #play{border-color:transparent;font-size:14px;color:var(--quiet)}
 }
 @media(max-width:389px){.home #cmd{font-size:12px;overflow-wrap:anywhere}}
