@@ -1,0 +1,9 @@
+:root{color-scheme:dark;background:#0e2630;color:#d7ecdf;font:18px/1.6 system-ui}
+main{max-width:36rem;margin:auto;padding:3rem 5vw}
+h1{font:italic clamp(2.4rem,8vw,4rem)/1.1 Georgia,serif;margin:.3em 0 .8em;color:#fff3d9}
+h2{font-size:1.1rem;color:#fff3d9;margin:2em 0 .25em}
+p{margin:.3em 0 1em}
+.brand,a{color:#ffcd85}
+.brand{font-weight:700;letter-spacing:.05em}
+a{text-underline-offset:.2em}
+footer{border-top:1px solid #47615c;margin-top:2.5rem;padding-top:1rem}
