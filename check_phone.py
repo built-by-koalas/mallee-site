@@ -42,6 +42,23 @@ def docs(web, address):
     assert menu.is_visible() and not topics.is_visible()
     page.close()
 
+def keyboard_game(web, address):
+    page = web.new_page(viewport={"width": 1100, "height": 760}, reduced_motion="reduce")
+    page.goto(address)
+    page.set_default_timeout(5000)
+    page.locator("#play").click()
+    page.wait_for_function("hero.game?.score().ask === 3")
+    page.keyboard.press("Space")
+    assert page.locator("#pause").get_attribute("aria-pressed") == "true"
+    page.keyboard.press("ArrowRight")
+    assert page.evaluate("hero.game.score().at") == 2
+    page.keyboard.press("Space")
+    page.keyboard.press("ArrowRight")
+    page.wait_for_function("hero.game.score().leaves === 1")
+    page.keyboard.press("Escape")
+    assert page.evaluate("!hero.game && document.activeElement.id === 'play'")
+    page.close()
+
 def copy_command(web, address):
     page = web.new_page(viewport={"width": 390, "height": 844})
     page.goto(address)
@@ -138,6 +155,7 @@ faults, asked = [], sys.argv[2:] or ["webkit", "chromium"]
 with sync_playwright() as p:
     for name in asked:
         web = getattr(p, name).launch(); address = f"http://127.0.0.1:{server.server_port}/"
+        keyboard_game(web, address)
         docs(web, address)
         copy_command(web, address)
         if name == "webkit": faults += [play(web, address, *phone) for phone in PHONES]

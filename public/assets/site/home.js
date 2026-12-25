@@ -205,10 +205,17 @@ const load = () => coming ||= new Promise((ok, no) => document.head.append(Objec
 addEventListener('load', () => setTimeout(() => load().catch(() => {}), 300));
 async function start() { if (game) return; if (scrollY) { scrollTo({top:0, behavior:'instant'}); scrolled(); }   /* on a small phone Play lies below the tree */ await load(); if (game || turn.p) return; go();
   focus = undefined; wipe = 0; S.forEach(s => { s.un = 0; s.from = undefined; }); game = Game({S, it, round, calm, X, Y, win:s => hung(s, s.win), up:() => UP, low:() => ry+26-Math.min(turn.y, over), paused:() => paused || !!turn.p, tag:sign, box, go, stop}); tags(); if (calm) requestAnimationFrame(t => { last = t; frame(t); }); }
-function stop() { if (!game) return; game.close(); game = undefined; rested = false;
-  for (const s of S) { s.left = s.lost = s.red = undefined; s.waits = s.writes = false; s.open = 1; s.wrote = 1; s.state = 'done'; s.doneAt = now-LEAF*2; Grow.full(s); mark(s); } if (S[0].reply === undefined) asks(); else if (state !== 'done') { finish(S[0]); S[0].doneAt = now-LEAF*2; }   /* who has answered isn't asked again */
+function stop() { if (!game) return; go(); game.close(); game = undefined; rested = false;
+  for (const s of S) { s.left = s.lost = s.red = undefined; s.waits = s.writes = false; s.open = 1; s.wrote = 1; s.state = 'done'; s.doneAt = now-LEAF*2; Grow.full(s); mark(s); } if (S[0].reply === undefined) { asks(); Grow.full(S[0]); } else if (state !== 'done') { finish(S[0]); S[0].doneAt = now-LEAF*2; }   /* who has answered isn't asked again */
   if (calm || paused) { wipe = S[0].un = state === 'ask' ? 1 : 0; if (!turn.p) settle(); scrolled(); tags(); draw(); } }
-play.onclick = e => { e.stopPropagation(); if (game) game.again(); else start().catch(() => { play.hidden = true; }); };
+play.onclick = e => {
+  e.stopPropagation();
+  if (game) return game.again();
+  start().catch(() => {
+    play.textContent = 'Retry';
+    $('#live').textContent = 'Game unavailable. Press Retry to load it again.';
+  });
+};
 quit.onclick = e => { e.stopPropagation(); const kept = quit === document.activeElement; stop(); if (kept) play.focus({preventScroll:true}); };
 
 // ---- hands

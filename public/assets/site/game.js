@@ -38,12 +38,18 @@ const pop = (e, big, base = '') => { if (!calm) e.animate([{transform:`${base} s
 const burst = (n, wide) => { if (!calm) for (let i = 0; i < n; i++) { const a = -Math.PI*(.12+.76*(i+.5)/n), v = wide*(.7+.3*(i%3)); sparks.push({x:it.pos.x, y:it.pos.y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, t:0, odd:i}); } };
 const ready = () => r.over && clock-ended > .7, again = () => { home.go(); begin(); };
 function tell() { row.textContent = r.over ? '' : cost ? '−'+cost : r.worth > 1 ? '×'+r.worth : ''; page.toggle('over', r.over); play.textContent = r.over ? 'Again' : 'Play';
-  if (!r.over) { hud.innerHTML = r.done || r.missed ? `${leaves(r.leaves)}<i role="img" aria-label="${r.missed} of 3 gave up">${'◆'.repeat(3-r.missed)}${'◇'.repeat(r.missed)}</i>` : matchMedia('(pointer:coarse)').matches ? 'Tap left or right to leap' : 'Click or ← → to leap'; return; }
+  if (!r.over) {
+    const help = matchMedia('(pointer:coarse)').matches ? 'Tap left or right to leap' : 'Click or use ← → to leap';
+    hud.innerHTML = leaves(r.leaves) + '<i role="img" aria-label="' + (3-r.missed) + ' chances left">' +
+      '♥'.repeat(3-r.missed) + '♡'.repeat(r.missed) + '</i>' +
+      (r.done ? '' : '<span class="hint-keys">' + help + '</span>');
+    return;
+  }
   hud.innerHTML = `${leaves(r.leaves)}<small>${gap()}</small>`; if (typed) play.focus({preventScroll:true}); }
 const gap = () => beaten ? 'New best' : best ? `Best ${best}` : '';
 const sign = (s, c) => { home.tag(s, c); s.button.setAttribute('aria-label', `${s.name}, ${{'◆':'asks', '◇':'asks next', '●':'working'}[c]}`); };
 function begin() { r = Rules(); pops = []; falls = []; sparks = []; trail = []; cost = jolt = flip = 0; beaten = false; for (const s of S) { s.state = 'work'; s.doneAt = Infinity; s.waits = false; s.left = s.low = undefined; s.lost = s.un = s.go = s.shake = 0; s.open = 0; s.wrote = calm ? .8 : .2+s.n*.13; Grow.full(s, 0); home.box(s); sign(s, '●'); }
-  round.place(r.at, home.up()); sign(S[r.soon], '◇'); tell(); live.textContent = 'The game has begun. Click or arrow left and right: the koala leaps one branch. When an agent asks, get there before it gives up. A leap the wrong way costs leaves. A branch soon gives way. Escape ends it.'; }
+  round.place(r.at, home.up()); sign(S[r.soon], '◇'); tell(); live.textContent = 'The game has begun. Click or arrow left and right: the koala leaps one branch. When an agent asks, get there before it gives up. A leap the wrong way costs leaves. A branch soon gives way. Space pauses. Escape ends the game.'; }
 const tap = b => { if (!calm) { b.g.v += 13; b.g.dirty = true; } };                                                               // the branch dips under it and swings back
 // what was lost: the last tips of the crown let their leaves fall
 function sheds(s) { const g = s.g, had = Math.min(s.ends.length, s.goal+g.runs.reduce((n, x) => n+x.tips, 0)), keep = Math.max(0, had-2), gone = g.order.slice(keep, s.goal);
@@ -62,7 +68,8 @@ const press = dir => { if (!home.paused()) r.press(dir); };
 const side = e => { if (e.button || !first.contains(e.target) && !$('#stage').contains(e.target) && !it.el.contains(e.target) && e.target !== document.body || e.target.closest('a,button:not(.win),.install')) return; typed = false; if (r.over) { if (ready() && !home.paused()) again(); return; } const b = it.el.getBoundingClientRect(); press(e.clientX < b.x+b.width/2 ? -1 : 1); };
 let early; const mouse = e => { const touch = e.pointerType === 'touch'; early = touch && e.isPrimary && e.clientY < home.low(); if (!touch || early) side(e); }, finger = e => { if (e.pointerType === 'touch' && !early) side(e); };
 function keys(e) { if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || scrollY > innerHeight/2) return;
-  if (e.key === 'Escape') home.stop(); else if (/^Arrow(Left|Right)$/.test(e.key)) { typed = true; if (e.repeat) ; else if (r.over) { if (ready()) again(); } else press(e.key === 'ArrowLeft' ? -1 : 1); } else return; e.preventDefault(); e.stopImmediatePropagation(); }
+  if (e.key === 'Escape') { home.stop(); play.focus({preventScroll:true}); } else if (e.key === ' ' && !r.over && !e.target.closest?.('button, a')) { if (!e.repeat) $('#pause').click(); }
+  else if (/^Arrow(Left|Right)$/.test(e.key)) { typed = true; if (e.repeat) ; else if (r.over) { if (ready()) again(); } else press(e.key === 'ArrowLeft' ? -1 : 1); } else return; e.preventDefault(); e.stopImmediatePropagation(); }
 addEventListener('keydown', keys, true); addEventListener('pointerdown', mouse); addEventListener('pointerup', finger); begin();
 // the koala, by the clock of the rules
 function moves(dt) { if (calm || r.over) return; const up = home.up(); let x = 1, y = 1, high = 0, turn = 0, aside = 0;
