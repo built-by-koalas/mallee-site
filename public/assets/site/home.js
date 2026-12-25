@@ -9,8 +9,6 @@ const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = t => { t 
 let dead = 0 /* px a finger may slip before the tree lies down, on a phone */, UP /* how far up its stem the koala goes, of 80 */, hangs, K, W, H, sc, wide, rx, ry, small, col, sheet, spots, over, leaves, game, now = 0, last = 0, drawn = 0, paused = false, asked = Infinity, state = 'work', wipe = 0, focus, hover, led = false, rested = false, again = false, it, round, seat, waved, turn = {p:0, q:0, y:0};
 const X = x => (rx+x*sc*wide)/K, Y = y => (ry-y*sc)/K;
 
-// The sentence is the one in mallee's screen further down. A stem starts when its part is written
-const TASK = $('.you').textContent, WROTE = .2, TYPED = 2.4, BORN = ['build', 'search', 'page', 'docs', 'cart.'].map(w => WROTE+(TASK.indexOf(w)+w.length)/TASK.length*(TYPED-WROTE));
 // WORK: seconds of writing each work takes. Not more than two write at once, so the eye can follow; cart-check and clean-build go first
 const WORK = [1.7, 5, 7.6, 6.4, .9], OPEN = .55, LEAF = 2.1, STOP = .55;
 const ENDS = ['The build passes.', 'Search works.', 'The page is there.', 'The docs are there.', 'The cart adds up.'];
@@ -27,7 +25,6 @@ function writing(i, w, h) { const r = rnd(500+i*77), R = [], bar = (x, y, l, c =
   return R; }
 
 // ---- places
-const task = stage.appendChild(Object.assign(document.createElement('p'), {id:'task', innerHTML:'<i>❯</i> <span></span><u></u>'})); task.hidden = calm;
 const extra = (tag, cls) => { const e = document.createElement(tag); e.className = cls; stage.insertBefore(e, ask); return e; };
 S.forEach((s, n) => Object.assign(s, {n, row:$$('.side .row')[n], tag:list.children[n], sign:list.children[n].querySelector('.st'), who:list.children[n].querySelector('.who'), name:list.children[n].querySelector('b').textContent, agent:list.children[n].querySelector('.who').textContent, un:0, open:0, wrote:0, roll:0, state:'work', doneAt:Infinity, beat:0, rest:0, writes:false, r:rnd(900+n)})); S.forEach((s, n) => Grow.ready(s, n));
 function size() { words.style.transform = ''; W = document.documentElement.clientWidth; H = innerHeight; small = W <= 980; UP = small ? 45 : 52; K = W >= 1700 ? 3 : W > 600 ? 2 : Math.max(1, Math.round(1.35*devicePixelRatio))/devicePixelRatio;
@@ -42,9 +39,9 @@ function size() { words.style.transform = ''; W = document.documentElement.clien
   a.big = small ? a.win : [Math.max(Math.round(12/K), Math.min(a.tip[0]+4, a.win[0]+a.win[2])-aw), a.tip[1]-ah, aw, ah];
   for (const s of S) { const bw = Math.round(Math.min(parseFloat(getComputedStyle(list).fontSize)*25.4, W-40)/K), bh = Math.round((s.panel.offsetHeight+26)/K); if (s.n) s.big = small ? s.win : [Math.round(clamp(s.win[0]+s.win[2]/2-bw/2, 12/K, (W-12)/K-bw)), s.tip[1]-bh, bw, bh];
     s.panel.style.transform = small ? px(...a.place) : px(s.big[0]*K+34, s.big[1]*K+13); box(s); }
-  hangs = undefined; shop.style.transform = px(rx+118*sc, ry-parseFloat(getComputedStyle(list).lineHeight)/2-2); task.style.transform = small ? px(14, ry+26) : px((W-(TASK.length+4)*parseFloat(getComputedStyle(list).fontSize)*.6)/2, ry-130*Math.min(1.4, sc/.766));
+  hangs = undefined; shop.style.transform = px(rx+118*sc, ry-parseFloat(getComputedStyle(list).lineHeight)/2-2);
   if (it) it.k = K; measure(); }
-function colours() { const c = getComputedStyle(document.documentElement); col = Object.fromEntries(['ink', 'leaf', 'ask', 'ground', 'quiet'].map(n => [n, c.getPropertyValue('--'+n).trim()])); }
+function colours() { const c = getComputedStyle(document.body); col = Object.fromEntries(['ink', 'leaf', 'ask', 'ground', 'quiet'].map(n => [n, c.getPropertyValue('--'+n).trim()])); }
 
 // what the keyboard, a finger and a screen reader take hold of: the window, and when that has become leaves, the name
 function box(s) { const [x, y, w, h] = s.state === 'done' && !small ? [s.place[0]-4, s.place[1]-4, s.lh*8, s.lh*2+8] : s.win.map(v => v*K), bx = Math.max(w, 44), by = Math.max(h, 44); Object.assign(s.button.style, {transform:px(x+w/2-bx/2, y+h/2-by/2), width:bx+'px', height:by+'px'}); }
@@ -53,7 +50,7 @@ function measure() { const keep = app.style.transform; app.style.transform = 'no
   spots = {Z, top:r0, mid:(r0+r4)/2, x:a.left-pin.left, y:a.top-pin.top, h:a.height, fs:parseFloat(getComputedStyle(list).fontSize), pipe:pipe.left+pipe.width/2-a.left, root:$('.side .sel').getBoundingClientRect().bottom-a.top,
     rows:S.map(s => { const r = s.row.getBoundingClientRect(), css = getComputedStyle(s.row), t = [...s.row.querySelectorAll('.st')].find(e => e.offsetWidth).getBoundingClientRect(); return {m:(r.top+r.bottom)/2-a.top, name:s.tag.querySelector('.n').offsetWidth/parseFloat(getComputedStyle(list).fontSize), b:r.bottom-a.top, sx:t.left-a.left, sy:r.top-a.top+(r.height-parseFloat(css.lineHeight))/2, size:parseFloat(css.fontSize)}; })};
   app.style.transform = keep; }
-function colours() { const c = getComputedStyle(document.documentElement); col = Object.fromEntries(['ink', 'leaf', 'ask', 'ground', 'quiet'].map(n => [n, c.getPropertyValue('--'+n).trim()])); }
+function colours() { const c = getComputedStyle(document.body); col = Object.fromEntries(['ink', 'leaf', 'ask', 'ground', 'quiet'].map(n => [n, c.getPropertyValue('--'+n).trim()])); }
 
 // ---- drawing
 const age = s => s.state === 'done' && now > s.doneAt ? (now-s.doneAt)/LEAF : 0, g = {set fillStyle(c) { sheet.fillStyle = c; }, fillRect(x, y, w, h) { sheet.fillRect(x, y, w, h); }, clear() { sheet.clear(); }, put() { sheet.put(); }};
@@ -65,7 +62,7 @@ function frameOf([x, y, w, h], tip, u, c) { if (u <= 0) return; g.fillStyle = c;
 const rowsOf = s => { let n = s.wrote*s.sum; const o = []; for (const b of s.ink) { const l = Math.min(b[2], Math.floor(n)); if (n <= 0) break; if (l > 0) o.push([b[0], b[1], l, b[3], b[4]]); n -= b[2]+1; } return o; };
 // an open window with the keyboard on it has a double frame
 const ring = (s, [x, y, w, h], u, tip, c) => { if (s.button.matches(':focus-visible')) frameOf([x+1, y+1, w-2, h-2], tip, u, c); };
-function windowOf(s) { const back = small && s.un > 0 && age(s) > 0, fold = turn.p > 0 ? clamp(1-turn.p*9) : 1, a = back ? 0 : age(s), big = small ? 0 : ease(s.un), R = big ? hung(s, s.win.map((v, i) => Math.round(lerp(v, s.big[i], big)))) : hung(s, s.win), tip = R.tip, red = game ? s.left !== undefined : !s.n && wipe > .02, c = red ? col.ask : col.ink, [x, y, w, h] = R, P = s.pad;
+function windowOf(s) { const back = small && s.un > 0 && age(s) > 0, fold = turn.p > 0 ? clamp(1-turn.p*9) : 1, a = back ? 0 : age(s), big = small || focus === undefined ? 0 : ease(s.un), R = big ? hung(s, s.win.map((v, i) => Math.round(lerp(v, s.big[i], big)))) : hung(s, s.win), tip = R.tip, red = game ? s.left !== undefined : !s.n && wipe > .02, c = red ? col.ask : col.ink, [x, y, w, h] = R, P = s.pad;
   if (a >= .42 || a && big) { if (big) { g.fillStyle = col.ground; if (big > .5) g.fillRect(...R); frameOf(R, tip, big*fold, c); ring(s, R, big, tip, c); } return; } if (s.open <= 0) return; if (!a && s.open >= 1 && (!back || s.un > .5)) { g.fillStyle = col.ground; g.fillRect(x, y, w, h); }
   frameOf(R, tip, a ? 1-ease((a-.08)/.3) : (back ? s.un : out(s.open))*fold*(s.left ?? 1), c); if (s.open < 1 || back && s.un < 1 || fold < 1) return;
   if (!big && (hover === s.n || small && focus === s.n)) frameOf([x+1, y+1, w-2, h-2], tip, a ? 0 : 1, c);
@@ -138,10 +135,10 @@ function mark(s) { if (s.place) box(s); const t = s.state, sign = {work:'●', a
 function tell(s) { const all = STEPS[s.n].filter(t => !(s.no && /rm -rf|run build/.test(t))), n = Math.min(all.length, 1+Math.floor(s.wrote*all.length)), done = s.state === 'done', o = all.slice(0, n).map((t, i) => done || i < n-1 ? t : t.replace(/^Read/, 'Reading').replace(/^Edited/, 'Editing').replace(/^Ran/, 'Running'));
   const text = [s.sign.textContent, ...o, done && (s.reply || ENDS[s.n])].join('|'); if (text === s.told) return; s.told = text; s.panel.replaceChildren(...[s.name, ...o, done ? s.reply || ENDS[s.n] : ''].filter(Boolean).map((t, i, l) => { const p = document.createElement('p'), last = i === l.length-1; if (!i) { const q = document.createElement('i'); q.textContent = s.sign.textContent; p.append(q); } p.append(t); p.className = !i ? 'h' : last ? 'now' : ''; return p; })); }
 const wants = s => !game && !turn.p && (focus === s.n || focus === undefined && !s.n && state === 'ask');
-function tags() { if (turn.p) { ask.classList.remove('in'); return; } for (const s of S) { const asksHere = !s.n && state === 'ask', o = seen(s), on = !small && s.un >= 1 && wants(s); if (s.shown !== o) s.tag.style.opacity = s.shown = o; if (s.un > 0) tell(s); s.panel.classList.toggle('in', on && !asksHere); s.panel.dataset.in = on ? 1 : ''; s.button.setAttribute('aria-expanded', wants(s)); }
+function tags() { if (turn.p) { ask.classList.remove('in'); return; } for (const s of S) { const asksHere = !s.n && state === 'ask', o = seen(s), on = !small && s.un >= 1 && wants(s); if (s.shown !== o) s.tag.style.opacity = s.shown = o; if (s.un > 0) tell(s); s.panel.classList.toggle('in', on && !asksHere); s.panel.dataset.in = on ? 1 : ''; s.button.setAttribute('aria-expanded', !small && focus === s.n && wants(s)); }
   const [dx, dy] = sink(S[0]), at = small ? px(...S[0].place) : px((S[0].big[0]+dx)*K+34, (S[0].big[1]+dy)*K+13); if (at+dx+dy !== hangs) { hangs = at+dx+dy; ask.style.transform = at; }
   for (const s of S) { const [x, y] = sink(s), to = `${x*K}px ${y*K}px`, tag = small ? '' : to; if (s.hung !== to+tag) { s.hung = to+tag; s.button.style.translate = to; s.tag.style.translate = tag; } }   // a name and what can be clicked hang with their stem
-  ask.classList.toggle('in', !small && state === 'ask' && S[0].un >= 1 && wants(S[0])); }
+  ask.classList.toggle('in', focus === 0 && !small && state === 'ask' && S[0].un >= 1 && wants(S[0])); }
 
 // ---- to a branch and back. The windows only know where they want to be, so a new click turns a running move round
 function visit(n) { if (game) return game.toward(n); if (turn.p || n !== undefined && S[n].open < 1) return; led = true; focus = n; if (n !== undefined) $('#live').textContent = `${S[n].button.getAttribute('aria-label')}`;
@@ -149,7 +146,6 @@ function visit(n) { if (game) return game.toward(n); if (turn.p || n !== undefin
   if (n !== undefined) { rested = false; round.visit(n, UP); } else if (state === 'ask') round.visit(0, UP); else if (!allDone()) round.home(); }
 
 // ---- time
-function types() { if (task.hidden) return; const n = Math.floor(clamp((now-WROTE)/(TYPED-WROTE))*TASK.length), t = task.children[1]; if (t.textContent.length !== n) t.textContent = TASK.slice(0, n); if (now > TYPED+.4) task.hidden = true; }
 function turnTo(s) { state = s; document.body.dataset.s = s; $('#live').textContent = {ask:'clean-build asks: rm -rf build. Run this command?', work:'', done:'clean-build is done.'}[s]; }
 function finish(s) { s.state = 'done'; s.wrote = 1; s.writes = false; s.doneAt = Infinity; mark(s); if (!s.n) { turnTo('done'); $('#reply2').textContent = s.no ? 'Nothing was deleted. The build folder stays as it is.' : 'The build folder is clean, and the build passes.'; if (again) { again = false; $('#once').focus({preventScroll:true}); } } if (calm) { s.doneAt = now-LEAF*2; Grow.full(s); } }
 // the lines leave the window. While one looks at it, they wait until it closes
@@ -158,8 +154,8 @@ function asks() { const s = S[0]; if (s.state === 'done') { s.goal = 0; Grow.rea
 function answer(n) { const s = S[0]; if (state !== 'ask' || ask.classList.contains('sent') || !turn.p && s.un < 1) return; ask.classList.add('sent'); choices[n].classList.add('on'); s.no = n === 3; s.reply = s.no ? 'Nothing was deleted.' : ENDS[0]; s.go = now+(turn.p ? 0 : .4); if (calm) { s.waits = false; wipe = 0; finish(s); for (const o of S) o.un = wants(o) ? 1 : 0; settle(); if (turn.p) { seat = undefined; } scrolled(); tags(); draw(); } }
 // a turn of writing: half a second or so, then the next one
 function writes(s, dt) { if (!s.writes) return; s.wrote = Math.min(1, s.wrote+dt/WORK[s.n]*(s.quick || 1)); if (now > s.beat) { s.writes = false; s.rest = now; } }
-function step(dt) { now += dt; if (game) { if (!turn.p) { game.step(dt); round.follow(); } for (const s of S) Grow.tick(s, dt); tags(); return true; } types(); let live = false;
-  for (const s of S) { if (now < BORN[s.n]) { live = true; continue; } if (Grow.tick(s, dt)) live = true; if (s.grown === 1 && s.open < 1) { s.open = clamp(s.open+dt/OPEN); live = true; }
+function step(dt) { now += dt; if (game) { if (!turn.p) { game.step(dt); round.follow(); } for (const s of S) Grow.tick(s, dt); tags(); return true; } let live = false;
+  for (const s of S) { if (Grow.tick(s, dt)) live = true; if (s.grown === 1 && s.open < 1) { s.open = clamp(s.open+dt/OPEN); live = true; }
     if (s.state === 'done') { if (s.doneAt === Infinity && focus !== s.n && !s.un && now-flew > 1.3) flies(s); if (age(s) < 1) live = true; continue; } live = true; if (s.open < 1 || s.state === 'ask') continue;
     writes(s, dt); if (!s.n && !s.quick && s.wrote >= STOP) asks(); else if (s.wrote >= 1) finish(s); }
   const busy = S.filter(s => s.writes).length, free = S.filter(s => s.open >= 1 && s.state === 'work' && !s.writes && now-s.rest > .12).sort((a, b) => (b.quick || 0)-(a.quick || 0) || (b.n%4 === 0)-(a.n%4 === 0) || a.rest-b.rest);
@@ -177,8 +173,8 @@ const go = () => { if (paused) pause.click(); };
 const load = () => coming ||= new Promise((ok, no) => document.head.append(Object.assign(document.createElement('script'), {src:play.dataset.src, onload:ok, onerror:() => { coming = undefined; no(); }})));
 addEventListener('load', () => setTimeout(() => load().catch(() => {}), 300));
 async function start() { if (game) return; if (scrollY) { scrollTo({top:0, behavior:'instant'}); scrolled(); }   /* on a small phone Play lies below the tree */ await load(); if (game || turn.p) return; go();
-  focus = undefined; task.hidden = true; wipe = 0; S.forEach(s => { s.un = 0; s.from = undefined; }); game = Game({S, it, round, calm, X, Y, win:s => hung(s, s.win), up:() => UP, low:() => ry+26-Math.min(turn.y, over), paused:() => paused || !!turn.p, tag:sign, box, go, stop}); tags(); if (calm) requestAnimationFrame(t => { last = t; frame(t); }); }
-function stop() { if (!game) return; game.close(); game = undefined; now = Math.max(now, TYPED+1); rested = false;
+  focus = undefined; wipe = 0; S.forEach(s => { s.un = 0; s.from = undefined; }); game = Game({S, it, round, calm, X, Y, win:s => hung(s, s.win), up:() => UP, low:() => ry+26-Math.min(turn.y, over), paused:() => paused || !!turn.p, tag:sign, box, go, stop}); tags(); if (calm) requestAnimationFrame(t => { last = t; frame(t); }); }
+function stop() { if (!game) return; game.close(); game = undefined; rested = false;
   for (const s of S) { s.left = s.lost = s.red = undefined; s.waits = s.writes = false; s.open = 1; s.wrote = 1; s.state = 'done'; s.doneAt = now-LEAF*2; Grow.full(s); mark(s); } if (S[0].reply === undefined) asks(); else if (state !== 'done') { finish(S[0]); S[0].doneAt = now-LEAF*2; }   /* who has answered isn't asked again */
   if (calm || paused) { wipe = S[0].un = state === 'ask' ? 1 : 0; if (!turn.p) settle(); scrolled(); tags(); draw(); } }
 play.onclick = e => { e.stopPropagation(); if (game) game.again(); else start().catch(() => { play.hidden = true; }); };
@@ -224,8 +220,15 @@ $('.still')?.closest('picture').remove(); document.documentElement.classList.add
 colours(); size();
 it = new Koala({k:K, fps:10, place:() => ({x:X(0), y:Y(18)}), route:() => [], screen:(x, y) => [x*K, y*K-Math.min(turn.y, over)-Math.max(0, turn.y-leaves)]}); it.el.id = 'koala'; it.el.style.zIndex = 5; document.body.append(it.el);
 round = Round({it, line:wood, root:() => ({x:X(0), y:Y(18)}), thick:thickOf, face:sideOf});
-if (calm) { now = 100; for (const s of S) { s.open = 1; if (s.n) finish(s); else s.wrote = STOP; } asks(); S[0].un = 1; settle(); }
-else { round.sleep(); requestAnimationFrame(t => { last = t; frame(t); }); }
+// Start on the playable tree, with one agent calling.
+now = 100;
+for (const s of S) {
+  s.open = 1;
+  if (s.n) { finish(s); s.doneAt = now-LEAF*2; } else s.wrote = STOP;
+  Grow.full(s);
+}
+asks(); wipe = S[0].un = 1; settle();
+if (!calm) requestAnimationFrame(t => { last = t; frame(t); });
 scrolled(); tags(); document.fonts.ready.then(() => { size(); if (!turn.p) settle(); scrolled(); tags(); });
 document.documentElement.classList.add('run');
 it.hit.addEventListener('click', e => { if (turn.p) return; e.stopImmediatePropagation(); start().catch(() => {}); }, true);
