@@ -36,12 +36,18 @@ def main():
 
         used = "".join(f.read_text() for f in src.glob("docs/*.md")) + pathlib.Path("public/index.html").read_text()
         scenes = sorted(set(re.findall(r"screens/([a-z0-9-]+)\.png", used)))
+        # The two Chrome captures are reviewed with the tagged docs. The Settings play also draws Find.
+        for scene in ("frame-first", "frame-answer"):
+            if scene in scenes:
+                shutil.copy(src / "docs/screens" / f"{scene}.png", out)
+        plays = [s for s in scenes if s not in ("frame-first", "frame-answer", "frame-find")]
+        if "frame-find" in scenes and "frame-settings" not in plays: plays.append("frame-settings")
         env = {**os.environ, "MALLEE_SCREENS_LOGOS": "1", "MALLEE_SCREENS_OUT": str(out)}
         # each in a made-up home of its own, so that no scene changes what the next one shows
         take = lambda scene: subprocess.run([sys.executable, "design/screens.py", str(program), scene], cwd=src, env={**env, **SIZES.get(scene, {})}, capture_output=True, text=True)
         missing = lambda: [s for s in scenes if not (out / f"{s}.png").exists()]
-        with concurrent.futures.ThreadPoolExecutor(4) as pool: runs = list(pool.map(take, scenes))
-        if missing(): runs = [take(scene) for scene in missing()]      # tmux now and then fails to start
+        with concurrent.futures.ThreadPoolExecutor(4) as pool: runs = list(pool.map(take, plays))
+        if missing(): runs = [take("frame-settings" if scene == "frame-find" else scene) for scene in missing()]      # tmux now and then fails to start
         assert not missing(), f"no picture of {missing()}\n" + "\n".join(r.stdout + r.stderr for r in runs)
         for s in scenes: shutil.copy(out / f"{s}.png", SCREENS)
         print(len(scenes), "screenshots")

@@ -15,8 +15,9 @@ NAV = [
                    ("dev-servers", "Keep a dev server running"), ("pick-up-later", "Pick up where you left off"),
                    ("work-on-a-server", "Work on a server")]),
     ("Guides", [("conversations", "Conversations"), ("worktrees", "Worktrees and stacks"), ("review", "Review"),
-                ("jobs", "Jobs and popups"), ("browser", "In the browser"), ("remote", "Other machines"), ("customize", "Customize")]),
-    ("Reference", [("keys", "Keys"), ("commands", "Commands"), ("files", "Files")]),
+                ("jobs", "Jobs and popups"), ("browser", "In the browser"), ("apps", "Apps and workflows"), ("remote", "Other machines"), ("customize", "Customize")]),
+    ("Reference", [("keys", "Keys"), ("commands", "Commands"), ("client-api", "Client API"),
+                   ("efficiency", "Subscription usage"), ("protocol", "Agent connections"), ("files", "Files")]),
     ("Help", [("troubleshooting", "Troubleshooting")]),
 ]
 PAGES = [(slug, title) for _, items in NAV for slug, title in items]
@@ -29,6 +30,8 @@ LINE = "Run many coding agents, and see which one needs you."
 
 # the timeline's shorter words for releases whose first line is long
 SHORT = {
+    "v0.7.0": "Build workflows and run them in the terminal or browser",
+    "v0.6.5": "Switch models together and resume a lead with its helpers",
     "v0.6.4": "A second click can’t approve the next question",
     "v0.6.3": "The terminal opens in Canvas unless you picked Chat",
     "v0.6.2": "Press Ctrl-K to find a project file in the browser",
@@ -146,7 +149,7 @@ def releases(docs):
         to_html = lambda t: links(markdown.markdown(t, extensions=["tables", "fenced_code"], tab_length=2))
         first, _, more = intro.partition(". ")
         first = first.rstrip(".")
-        if intro.startswith("**"): first, more = SHORT[tag], intro      # opens with a call in bold: that is no heading
+        if intro.startswith("**") or tag in ("v0.6.5", "v0.7.0"): first, more = SHORT[tag], intro
         day = datetime.date.fromisoformat(DAY.get(tag) or git("log", "-1", "--format=%cs", tag).decode().strip())
         when = f"{day:%b} {day.day}, {day.year}"
         dest = LOG / tag / "index.html"
