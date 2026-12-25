@@ -1,5 +1,5 @@
 // Local wall time, without location access. The hilltop shares the tree's root.
-function paintSky(canvas, width, root) {
+function paintSky(canvas, width, root, ground) {
   const date = new Date(), hour = date.getHours() + date.getMinutes()/60;
   // Sky from zenith to horizon, then the four ridges from far to near.
   const night = ['#090f23','#162345','#273d69','#535385','#8573a0','#454977','#31365e','#22294e','#171e38'];
@@ -77,7 +77,7 @@ function paintSky(canvas, width, root) {
   }
   for (let x = 0; x < w; x++) {
     const h = y - 7*Math.sin(2*Math.PI*x/w)**2 + Math.cos(x*.16)*2;
-    rect('#101326', x, h, 1, y+24-h);
+    rect(ground, x, h, 1, y+24-h);
     const tuft = Math.floor(rand()**3*6);
     rect('#235058', x, h-tuft, 1, tuft+1);
     if (rand()<.08) rect(rand()<.6 ? '#ffac75' : '#ffe29d', x, h-tuft-1, 2);

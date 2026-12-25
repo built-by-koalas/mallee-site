@@ -1,7 +1,7 @@
 @font-face { font-family: Geologica; src: url(site/fonts/geologica.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
-  --bg: #0d1020; --side: #0d1020; --panel: #171b30; --sel: #173137; --chip: #232942;
-  --fg: #f7f3e9; --dim: #bbc2d6; --faint: #969fba; --line: #2b324b;
+  --bg: #0b0f0d; --side: #0b0f0d; --panel: #161c19; --sel: #1d2823; --chip: #28302c;
+  --fg: #e9e5dc; --dim: #b3bcb6; --faint: #8b968f; --line: #38413c;
   --acc: #74c0ae; --blue: #8ab9ea; --warn: #e5c76b; --add: #9fd07f; --del: #e08a8a; --koala: #e8a07f;
   --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;

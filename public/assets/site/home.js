@@ -28,7 +28,7 @@ function writing(i, w, h) { const r = rnd(500+i*77), R = [], bar = (x, y, l, c =
 const extra = (tag, cls) => { const e = document.createElement(tag); e.className = cls; stage.insertBefore(e, ask); return e; };
 S.forEach((s, n) => Object.assign(s, {n, row:$$('.side .row')[n], tag:list.children[n], sign:list.children[n].querySelector('.st'), who:list.children[n].querySelector('.who'), name:list.children[n].querySelector('b').textContent, agent:list.children[n].querySelector('.who').textContent, un:0, open:0, wrote:0, roll:0, state:'work', doneAt:Infinity, beat:0, rest:0, writes:false, r:rnd(900+n)})); S.forEach((s, n) => Grow.ready(s, n));
 const sky = $('#sky');
-function refreshSky() { paintSky(sky, W, ry); }
+function refreshSky() { paintSky(sky, W, ry, col.ground); }
 setInterval(() => { if (!document.hidden) refreshSky(); }, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshSky(); });
 function size() { words.style.transform = ''; W = document.documentElement.clientWidth; H = innerHeight; small = W <= 980; UP = small ? 45 : 52; K = W >= 1700 ? 3 : W > 600 ? 2 : Math.max(1, Math.round(1.35*devicePixelRatio))/devicePixelRatio;
