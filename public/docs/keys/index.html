@@ -20,12 +20,12 @@
 <aside class="docs-nav" aria-label="Docs">
 <input class="docs-search" type="search" placeholder="Search docs  /" aria-label="Search docs">
 <ol class="docs-results" hidden></ol>
-<nav><p class="nav-group">Getting started</p><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/install/">Install</a></li><li><a href="/docs/getting-started/">Your first change</a></li></ul><p class="nav-group">Concepts</p><ul><li><a href="/docs/concepts/">How mallee works</a></li></ul><p class="nav-group">Use cases</p><ul><li><a href="/docs/fix-a-bug/">Fix a bug</a></li><li><a href="/docs/parallel-work/">Several things at once</a></li><li><a href="/docs/compare-agents/">Compare two agents</a></li><li><a href="/docs/stacked-changes/">Stacked changes</a></li><li><a href="/docs/review-a-pull-request/">Review a pull request</a></li><li><a href="/docs/dev-servers/">Keep a dev server running</a></li><li><a href="/docs/pick-up-later/">Pick up where you left off</a></li><li><a href="/docs/work-on-a-server/">Work on a server</a></li></ul><p class="nav-group">Guides</p><ul><li><a href="/docs/conversations/">Conversations</a></li><li><a href="/docs/worktrees/">Worktrees and stacks</a></li><li><a href="/docs/review/">Review</a></li><li><a href="/docs/jobs/">Jobs and popups</a></li><li><a href="/docs/browser/">In the browser</a></li><li><a href="/docs/remote/">Other machines</a></li><li><a href="/docs/customize/">Customize</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="/docs/keys/" aria-current=page>Keys</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/files/">Files</a></li></ul><p class="nav-group">Help</p><ul><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></nav>
+<nav><p class="nav-group">Getting started</p><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/install/">Install</a></li><li><a href="/docs/getting-started/">Your first change</a></li></ul><p class="nav-group">Concepts</p><ul><li><a href="/docs/concepts/">How mallee works</a></li></ul><p class="nav-group">Use cases</p><ul><li><a href="/docs/fix-a-bug/">Fix a bug</a></li><li><a href="/docs/parallel-work/">Several things at once</a></li><li><a href="/docs/compare-agents/">Compare two agents</a></li><li><a href="/docs/stacked-changes/">Stacked changes</a></li><li><a href="/docs/review-a-pull-request/">Review a pull request</a></li><li><a href="/docs/dev-servers/">Keep a dev server running</a></li><li><a href="/docs/pick-up-later/">Pick up where you left off</a></li><li><a href="/docs/work-on-a-server/">Work on a server</a></li></ul><p class="nav-group">Guides</p><ul><li><a href="/docs/conversations/">Conversations</a></li><li><a href="/docs/worktrees/">Worktrees and stacks</a></li><li><a href="/docs/review/">Review</a></li><li><a href="/docs/jobs/">Jobs and popups</a></li><li><a href="/docs/browser/">In the browser</a></li><li><a href="/docs/apps/">Apps and workflows</a></li><li><a href="/docs/remote/">Other machines</a></li><li><a href="/docs/customize/">Customize</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="/docs/keys/" aria-current=page>Keys</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/client-api/">Client API</a></li><li><a href="/docs/efficiency/">Subscription usage</a></li><li><a href="/docs/protocol/">Agent connections</a></li><li><a href="/docs/files/">Files</a></li></ul><p class="nav-group">Help</p><ul><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></nav>
 </aside>
 <main class="docs-body">
 <h1 id="keys">Keys</h1>
 <p>The defaults. <strong>F1</strong> searches them in mallee, and <code>mallee keys show</code> prints yours. To change them, see <a href="/docs/customize/#keys">Customize</a>.</p>
-<p><img alt="F1: every shortcut, searchable" src="/assets/screens/shortcuts.png?v=8463f539" /></p>
+<p><img alt="F1: every shortcut, searchable" src="/assets/screens/shortcuts.png?v=4f734674" /></p>
 <h2 id="everywhere">Everywhere</h2>
 <table>
 <thead>
@@ -343,7 +343,7 @@
 </tr>
 <tr>
 <td><strong>Enter</strong></td>
-<td>Every tab of the thread: Enter goes to one, X closes it</td>
+<td>List thread tabs and shared terminals. <strong>S</strong> creates a shared terminal. <strong>Enter</strong> opens the selected tab. <strong>X</strong> detaches a shared terminal or closes a private tab.</td>
 </tr>
 <tr>
 <td><strong>G</strong></td>
@@ -675,10 +675,53 @@
 </tbody>
 </table>
 <p>For the review screen, see <a href="/docs/review/#read-it">Review</a>.</p>
+<h2 id="new-layout">New layout</h2>
+<p>Use <strong>Ctrl+K</strong> to search while writing. Type a name, move with <strong>↑</strong> and <strong>↓</strong>, then press <strong>Enter</strong> to open it or <strong>Esc</strong> to return to the draft. <strong>Ctrl+P</strong> opens agent and model choices. Press <strong>Ctrl+Z</strong> then <strong>,</strong> for <a href="/docs/customize/#new-layout">Settings</a>.</p>
+<p><img alt="Finding the Tasks page in the terminal" src="/assets/screens/frame-find.png?v=8fd04d9a" /></p>
+<p>The opt-in layout uses the same <code>keys.toml</code> in both clients. Run
+<code>mallee keys show</code> for the resolved bindings and <code>mallee keys check</code> after
+editing. Each leader has its own table. For example, this moves Inbox to
+Shift+J and leaves the pane bindings alone.</p>
+<pre><code class="language-toml">[workspace]
+inbox = &quot;J&quot;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Leader</th>
+<th>New layout defaults</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ctrl+Z</td>
+<td>B sidebar, E enter sidebar, L group by state, P group by project, I right side</td>
+</tr>
+<tr>
+<td>Ctrl+Z</td>
+<td>X Inbox, V Changes, % Usage, Space find, Enter notice, Z zoom, Shift+F focus, ? all keys</td>
+</tr>
+<tr>
+<td>Ctrl+Q</td>
+<td>H J K L direction, O next pane, N P next and previous tab, ; last tab, 1–9 tab by number</td>
+</tr>
+<tr>
+<td>Ctrl+Q</td>
+<td>C new tab, Shift+X close, Shift+T shell, &#124; split beside, - split below, Z zoom, Shift+F focus</td>
+</tr>
+</tbody>
+</table>
+<p>In the new terminal layout, <strong>F5</strong> continues a stopped turn when the prompt
+and queue are empty. If an agent exits early, <strong>F6</strong> shows its last terminal
+lines when available. Press <strong>Esc</strong> to return. <strong>F5</strong> sends “Go on from
+where you stopped.” in the same conversation. A draft stays yours to send.</p>
+<p>The menus use lower-case letters unless Shift is specified. A grey action
+has a reason from the backend. Settings for the new layout do not change
+the default bindings of the old layout.</p>
 <nav class="pager" aria-label="Pages"><a class="prev" href="/docs/customize/"><small>Previous</small>Customize</a><a class="next" href="/docs/commands/"><small>Next</small>Commands</a></nav>
 <p class="fine"><a href="https://github.com/built-by-koalas/mallee/blob/main/docs/keys.md">Edit this page on GitHub</a></p>
 </main>
-<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#everywhere">Everywhere</a></li><li><a href="#writing">Writing</a></li><li><a href="#the-agent">The agent</a></li><li><a href="#ctrlz-then">Ctrl+Z, then</a></li><li><a href="#ctrlq-then-tabs-and-panes">Ctrl+Q, then (tabs and panes)</a></li><li><a href="#sidebar-when-focused">Sidebar (when focused)</a></li><li><a href="#new-tab-menu">New tab menu</a></li><li><a href="#worktrees-list">Worktrees list</a></li><li><a href="#branch-stack">Branch stack</a></li></ul></aside>
+<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#everywhere">Everywhere</a></li><li><a href="#writing">Writing</a></li><li><a href="#the-agent">The agent</a></li><li><a href="#ctrlz-then">Ctrl+Z, then</a></li><li><a href="#ctrlq-then-tabs-and-panes">Ctrl+Q, then (tabs and panes)</a></li><li><a href="#sidebar-when-focused">Sidebar (when focused)</a></li><li><a href="#new-tab-menu">New tab menu</a></li><li><a href="#worktrees-list">Worktrees list</a></li><li><a href="#branch-stack">Branch stack</a></li><li><a href="#new-layout">New layout</a></li></ul></aside>
 </div>
 <script src="/assets/docs.js?v=643750bf" defer></script>
 </body>

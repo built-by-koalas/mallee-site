@@ -20,7 +20,7 @@
 <aside class="docs-nav" aria-label="Docs">
 <input class="docs-search" type="search" placeholder="Search docs  /" aria-label="Search docs">
 <ol class="docs-results" hidden></ol>
-<nav><p class="nav-group">Getting started</p><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/install/">Install</a></li><li><a href="/docs/getting-started/">Your first change</a></li></ul><p class="nav-group">Concepts</p><ul><li><a href="/docs/concepts/">How mallee works</a></li></ul><p class="nav-group">Use cases</p><ul><li><a href="/docs/fix-a-bug/">Fix a bug</a></li><li><a href="/docs/parallel-work/">Several things at once</a></li><li><a href="/docs/compare-agents/">Compare two agents</a></li><li><a href="/docs/stacked-changes/">Stacked changes</a></li><li><a href="/docs/review-a-pull-request/">Review a pull request</a></li><li><a href="/docs/dev-servers/">Keep a dev server running</a></li><li><a href="/docs/pick-up-later/">Pick up where you left off</a></li><li><a href="/docs/work-on-a-server/">Work on a server</a></li></ul><p class="nav-group">Guides</p><ul><li><a href="/docs/conversations/">Conversations</a></li><li><a href="/docs/worktrees/">Worktrees and stacks</a></li><li><a href="/docs/review/">Review</a></li><li><a href="/docs/jobs/">Jobs and popups</a></li><li><a href="/docs/browser/">In the browser</a></li><li><a href="/docs/remote/">Other machines</a></li><li><a href="/docs/customize/">Customize</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="/docs/keys/">Keys</a></li><li><a href="/docs/commands/" aria-current=page>Commands</a></li><li><a href="/docs/files/">Files</a></li></ul><p class="nav-group">Help</p><ul><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></nav>
+<nav><p class="nav-group">Getting started</p><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/install/">Install</a></li><li><a href="/docs/getting-started/">Your first change</a></li></ul><p class="nav-group">Concepts</p><ul><li><a href="/docs/concepts/">How mallee works</a></li></ul><p class="nav-group">Use cases</p><ul><li><a href="/docs/fix-a-bug/">Fix a bug</a></li><li><a href="/docs/parallel-work/">Several things at once</a></li><li><a href="/docs/compare-agents/">Compare two agents</a></li><li><a href="/docs/stacked-changes/">Stacked changes</a></li><li><a href="/docs/review-a-pull-request/">Review a pull request</a></li><li><a href="/docs/dev-servers/">Keep a dev server running</a></li><li><a href="/docs/pick-up-later/">Pick up where you left off</a></li><li><a href="/docs/work-on-a-server/">Work on a server</a></li></ul><p class="nav-group">Guides</p><ul><li><a href="/docs/conversations/">Conversations</a></li><li><a href="/docs/worktrees/">Worktrees and stacks</a></li><li><a href="/docs/review/">Review</a></li><li><a href="/docs/jobs/">Jobs and popups</a></li><li><a href="/docs/browser/">In the browser</a></li><li><a href="/docs/apps/">Apps and workflows</a></li><li><a href="/docs/remote/">Other machines</a></li><li><a href="/docs/customize/">Customize</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="/docs/keys/">Keys</a></li><li><a href="/docs/commands/" aria-current=page>Commands</a></li><li><a href="/docs/client-api/">Client API</a></li><li><a href="/docs/efficiency/">Subscription usage</a></li><li><a href="/docs/protocol/">Agent connections</a></li><li><a href="/docs/files/">Files</a></li></ul><p class="nav-group">Help</p><ul><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></nav>
 </aside>
 <main class="docs-body">
 <h1 id="commands">Commands</h1>
@@ -95,12 +95,24 @@
 <td>Your plans' limits, and the tokens your agents used here in the last 30 days, or in <code>--days</code> (1 to 31), with what they would cost at the makers' public API prices. That is no bill. <code>--ask</code> first asks agy, grok and opencode for their limits, which uses your sign-in there</td>
 </tr>
 <tr>
+<td><code>mallee usage --tasks [--days &lt;n&gt;] [--json]</code></td>
+<td>Break down local usage by factory run and by task on this worktree’s board, with one line per attempt and command checks tied to their commits</td>
+</tr>
+<tr>
 <td><code>mallee status-line [on \| off]</code></td>
 <td>Whether mallee reads claude's limits from its status line, before one is reached. Before you say, only where you have a status line of your own, which shows as it did. A line you change while claude runs shows after its next start</td>
 </tr>
 </tbody>
 </table>
 <p>After a restart of your computer or of tmux, <code>mallee</code> asks once in your terminal, before it opens: <strong>These were working. Go on?</strong> It lists the agents that were at work or asking something, and their leads. Only <strong>y</strong> starts them again, on their threads, in plan mode if they were in it and else asking for leave, also where they didn’t before. Nothing is sent to them. Anything else starts nothing, and <code>mallee sub resume</code> lists them (for one with no name, give the thread’s id at the end of its row). Not offered: an agent that you ended through mallee, one on another machine, a headless one, and agy and grok.</p>
+<h3 id="task-usage">Task usage</h3>
+<p>Use <code>mallee usage --tasks</code> from the checkout where you delegated a task. Each factory run groups its steps and retries. Board assignments start when a helper takes a task and end when it hands it over or marks it done. A handoff keeps the original task number. A board completion alone records no check. Factory checks show the commit, command name and whether the exit was expected. A regression can be expected to fail on the original commit.</p>
+<p>The report matches local replies by provider, conversation and time, at one-second resolution. Only replies with one matching attempt count toward that task. Unattributed usage includes other projects, shared lead turns, overlapping assignments and replies with no known session. Older boards have no attempt history. A zero means no tokens were attributed. Add the attempt counts and unattributed tokens to get the full measured total for the period.</p>
+<h3 id="reading-usage-counters">Reading usage counters</h3>
+<p>Press <strong>Ctrl+Z</strong>, then <strong>%</strong> to open Usage. Read/write shows cache reads first and cache writes second. The percentage divides covered reads by all input tokens on those same replies. A dash means there was no covered input. The reply count shows coverage. Quota windows show their source and observation time. API estimates use separate prices.</p>
+<p>In <code>mallee usage --json</code>, each usage row has a <code>coverage</code> object. Compare its <code>input</code>, <code>cache_read</code>, <code>cache_write</code> and <code>output</code> counts with <code>replies</code> to see how many replies supplied each measurement. A reported zero counts. Missing counters contribute zero to the existing totals and leave coverage incomplete. Coverage currently tracks Claude and Codex only. The first count rebuilds the local usage cache from available logs.</p>
+<p>Claude reports fresh input, cache reads and cache creation separately. Codex includes reads in input. For example, with 100 input, 60 reads, 10 writes and 5 output, a total of 105 means 30 fresh input. A total of 115 means 40. When positive writes cannot be reconciled with the total, the fresh input estimate remains in the legacy sum and is excluded from input coverage.</p>
+<p>Codex response IDs identify repeated replies across files. For older cumulative records Mallee counts the last turn when the total advances and skips an initial carried balance. Claude message IDs identify repeated records. The largest observed reply counts once, including after resuming a thread.</p>
 <h3 id="your-own-prices-and-what-your-plans-cost">Your own prices, and what your plans cost</h3>
 <p><code>mallee usage</code> and the usage page work with the makers' public API prices. For a model that has none, or another price for you, write yours into <code>~/.config/mallee/prices.toml</code>, in dollars for a million tokens. Without <code>cached</code> and <code>cache_write</code> those tokens count as <code>input</code>. Write what you pay for a plan in a month under <code>[plans]</code>, for all your accounts with that agent together, and 30 days are compared with it: "claude about 1.5× its plan". Mallee guesses no plan's price.</p>
 <pre><code class="language-toml">[prices.&quot;glm-6&quot;]
@@ -199,6 +211,10 @@ claude = 100
 <tr>
 <td><code>mallee factory show [&lt;run&gt;] [--json]</code></td>
 <td>The runs here, or one with its steps, evidence and question</td>
+</tr>
+<tr>
+<td><code>mallee factory report &lt;run&gt; [&lt;job&gt;] [--raw]</code></td>
+<td>Read a recorded check without running it again. A compact report includes the command for its full redacted output</td>
 </tr>
 <tr>
 <td><code>mallee factory open &lt;run&gt;</code></td>
@@ -314,7 +330,7 @@ claude = 100
 <p>The list holds every thread that runs, asks, failed or is unread, and what started it, plus the latest 100 at rest on each machine, at most 60 of one folder. <code>more</code> on a machine counts the ones left out; <code>open</code> takes them too.</p>
 <p>The sessions stream excludes project windows and inbox actions. On earlier streams, a window’s <code>name</code> and legacy ID (such as <code>s42</code> for <code>%42</code>) can both identify the machine for a transcript step. Treat that match as local display metadata. An answer always needs the original pane and displayed prompt.</p>
 <p>For the single-conversation protocol run <code>mallee connect --koala</code> in a project. It prefers that checkout’s active desktop koala, including older panes without a project tag. With no desktop it can join a free pane or start on first input. Each koala gets a default checkout in <code>MALLEE_KOALA_PROJECT</code>. Add <code>--new</code> for a fresh chat or before an exact <code>reconnect</code> by thread ID and pane. As with <code>mallee serve</code>, you can pass <code>--agent</code>, <code>--model</code> and <code>--effort</code>.</p>
-<p>Keep stdin open. The first JSON line includes <code>"connect":1</code>, <code>"koala":1</code>, configured machine names (excluding this host) and local project paths. Check both versions before sending anything. Subsequent lines mix the same worktree arrays as <code>mallee connect .</code> with <a href="https://github.com/built-by-koalas/mallee/blob/v0.6.4/src/serve.rs">session events and replies</a>. A <code>reset</code> replaces history with the next <code>count</code> turns. Later turns update by number. Closing stdin leaves the agent running.</p>
+<p>Keep stdin open. The first JSON line includes <code>"connect":1</code>, <code>"koala":1</code>, configured machine names (excluding this host) and local project paths. Check both versions before sending anything. Subsequent lines mix the same worktree arrays as <code>mallee connect .</code> with <a href="https://github.com/built-by-koalas/mallee/blob/v0.7.0/src/serve.rs">session events and replies</a>. A <code>reset</code> replaces history with the next <code>count</code> turns. Later turns update by number. Closing stdin leaves the agent running.</p>
 <p>The phone sends <code>{"id":1,"method":"ping"}</code> immediately and every 15 seconds with a fresh ID. The first ping opts this connection into a 45-second timeout. Missing pings release the pane even if SSH never reports a disconnect. Other clients can omit pings.</p>
 <p>After <code>--new</code>, send <code>{"id":2,"method":"reconnect","params":{"id":"conversation-id","pane":"%3"}}</code> to rejoin only that thread. The desktop <code>open</code> and <code>attach</code> methods are unavailable on this stream. An error with <code>"code":"occupied"</code> means another connection owns the pane. Retry on the same link with backoff and keep sending pings. With <code>"code":"gone"</code>, discard the saved pair and offer a new chat. Never replay a pending message automatically.</p>
 <p>Send one JSON object per line, for example <code>{"id":1,"method":"say","params":{"prompt":true,"text":"Where are we?"}}</code>. Use <code>interrupt</code> to stop. For koala’s own questions use <code>answer</code> with the original <code>state.asks</code> as <code>question</code> and one-based choices in <code>n</code>. For a simple worktree question use <code>inbox-answer</code> with <code>worktree</code> (its name), <code>pane</code>, the original <code>inbox.prompt</code> as <code>prompt</code> and a single one-based <code>n</code>. A changed question is refused.</p>
@@ -335,8 +351,12 @@ claude = 100
 <td>Give a task to an idle sub or start one. <code>--name</code> and <code>--new</code> always start fresh</td>
 </tr>
 <tr>
-<td><code>mallee sub list [--all] [--json]</code></td>
-<td>List your subs here. Use <code>--all</code> for every checkout, <code>--json</code> for IDs and session details</td>
+<td><code>mallee sub limit [n\|off]</code></td>
+<td>Show, set or remove this checkout’s limit on concurrent helper starts</td>
+</tr>
+<tr>
+<td><code>mallee sub list [--all] [--json] [--week]</code></td>
+<td>List helpers here with thread tokens, recorded speed and a weekly total. Use <code>--all</code> for every checkout</td>
 </tr>
 <tr>
 <td><code>mallee sub rename &lt;name&gt; &lt;new-name&gt;</code></td>
@@ -344,7 +364,7 @@ claude = 100
 </tr>
 <tr>
 <td><code>mallee sub wait [&lt;name&gt;…] [--timeout s]</code></td>
-<td>Wait until a sub replies or asks something</td>
+<td>Wait for a short completion report or a question</td>
 </tr>
 <tr>
 <td><code>mallee sub ask &lt;name&gt; "&lt;more&gt;"</code></td>
@@ -360,7 +380,15 @@ claude = 100
 </tr>
 <tr>
 <td><code>mallee sub read &lt;name&gt;</code> · <code>mallee sub screen &lt;name&gt;</code></td>
-<td>Read its reply or see its terminal</td>
+<td>Read its full latest reply or see its terminal</td>
+</tr>
+<tr>
+<td><code>mallee sub terminal &lt;name&gt;</code></td>
+<td>Open an idle protocol helper in its own terminal</td>
+</tr>
+<tr>
+<td><code>mallee sub back &lt;name&gt;</code></td>
+<td>Return to the protocol when the session and permission mode can be preserved</td>
 </tr>
 <tr>
 <td><code>mallee sub interrupt &lt;name&gt;</code> · <code>mallee sub stop &lt;name&gt;</code></td>
@@ -368,15 +396,15 @@ claude = 100
 </tr>
 <tr>
 <td><code>mallee sub close &lt;name&gt; [--with-helpers]</code></td>
-<td>End a sub but keep its worktree and thread. It must be at rest, and have no helpers of its own unless you add <code>--with-helpers</code>, which closes those too. All of them must be at rest, or nothing is closed. A sub on another machine, or a headless one, can’t be closed yet</td>
+<td>With <code>--with-helpers</code>, a person can also give the full thread ID of a top-level lead. End a sub but keep its worktree and thread. It must be at rest, and have no helpers of its own unless you add <code>--with-helpers</code>, which closes those too. All of them must be at rest, or nothing is closed. A sub on another machine, or a headless one, can’t be closed yet</td>
 </tr>
 <tr>
 <td><code>mallee sub resume [&lt;name&gt;] [--with-helpers]</code></td>
 <td>Take a closed sub up again on its thread; without a name, list them. With <code>--with-helpers</code>, those closed under it come back too. Nothing is sent to it. An agent sees and resumes only its own</td>
 </tr>
 <tr>
-<td><code>mallee sub model &lt;agent:model&gt; &lt;name&gt;… \| --all \| --from &lt;agent:model&gt; [--now] [--and-new] [--json]</code></td>
-<td>Switch subs of that kind to the model; each keeps its thread. Where claude then asks "Switch model?", mallee answers yes for you; not while all agents are stopped. One at work changes after its turn; with <code>--now</code> its turn is cut off and it is told to go on. <code>--and-new</code> holds subs started from here on to the model (<code>&lt;agent&gt;:any --and-new</code> lifts that). <code>--json</code> is for programs</td>
+<td><code>mallee sub model &lt;agent:model&gt; &lt;name&gt;… \| --all \| --from &lt;agent:model&gt; [--fresh] [--now] [--and-new] [--json]</code></td>
+<td>Switch your helpers in this project. A person can name another lead’s helper explicitly. By default the same agent keeps its thread and a different agent receives a full handoff. Use <code>--fresh</code> for a short handoff in a new thread. Claude switches for this session only. Mallee requires a visible model and the session-only shortcut in Claude’s picker. Typing a named <code>/model</code> directly in Claude can change your default. One at work changes after its turn; with <code>--now</code> its turn is cut off and it is told to go on. <code>--and-new</code> holds subs started from here on to the model (<code>&lt;agent&gt;:any --and-new</code> lifts that). <code>--json</code> is for programs</td>
 </tr>
 <tr>
 <td><code>mallee sub pass &lt;from&gt; &lt;to&gt; "&lt;note&gt;"</code></td>
@@ -388,11 +416,27 @@ claude = 100
 </tr>
 </tbody>
 </table>
+<p>To switch several live local agents in the terminal, focus the sidebar with <strong>Ctrl+Q E</strong>, press <strong>m</strong> on each agent, then <strong>Ctrl+P</strong> and choose the model. <strong>Esc</strong> clears the marks. In the browser choose <strong>Switch models…</strong>, check the agents and press <strong>Ctrl+P</strong>. To hand off to Pi or Grok, use the individual panel to confirm permissions.</p>
 <p>Pick a short task name such as <code>relay-tests</code>. Otherwise Mallee uses the last part of the requested branch, then the first few words of the task, then the agent kind. Names are 1–16 lowercase ASCII letters, digits and single internal hyphens, starting with a letter. <code>koala</code> and ID spellings are reserved. A compare such as <code>mallee sub start claude,codex --name save "Check retries"</code> starts <code>save-claude</code> and <code>save-codex</code>.</p>
 <p>For two models of the same agent, omit <code>--name</code> or start them separately. On Herdr, <code>t&lt;hex&gt;</code> and <code>st&lt;hex&gt;</code> also identify terminals.</p>
 <p>Use the full name from any checkout on the same server, including for nested subs. Automatic duplicates get <code>-2</code>, <code>-3</code> and so on. A taken explicit name is an error. A new task in a reused thread keeps its name. Stopping or renaming releases the old name.</p>
+<p>Run <code>mallee sub limit 4</code> to let four helpers work at once in this checkout. The setting persists locally. The default is <code>off</code>. With a limit, <code>sub start</code> opens fresh helpers and holds extra tasks in start order. Their terminals can open before their work begins. A helper asking for approval keeps its slot. Completion, failure or stopping a helper frees one.</p>
+<p>Use <code>mallee sub list</code> to see queued helpers and <code>mallee sub stop &lt;name&gt;</code> to cancel one. <code>mallee stop --work</code> pauses delivery until <code>mallee lift</code>. Lowering the limit leaves ongoing turns alone. The limit applies to helper starts including factory steps in this checkout. Direct follow-up messages and manual input are excluded. Claude and Pi terminal tasks that require an image at launch are refused if all slots are occupied.</p>
+<p>Use <code>mallee sub model claude:sonnet till --fresh</code> to start a new thread for <code>till</code>. The first message includes the goal, latest request, reported progress, up to eight recent commit IDs and outstanding work. Mallee extracts short excerpts locally. It skips the transcript file and recap model call. Check the original thread for details the excerpts may miss.</p>
+<p>A busy helper finishes its turn before Mallee builds the handoff unless you add <code>--now</code>. The original helper stays available if startup fails. If delivery is uncertain, Mallee keeps both helpers for you to choose between. Fresh starts use the same permission and local terminal requirements as other handoffs.</p>
+<p>For long replies, the manager and <code>sub wait</code> get the opening line, up to two likely failure or blocker lines, and the last four nonblank lines. Use <code>mallee sub read &lt;name&gt;</code> before sending another task to see the full reply. Commit IDs come from Git output recorded in that helper's latest turn. Quiet commits may be missing.</p>
+<p>For a fresh Codex terminal use <code>mallee sub start codex --fast "Check the diff"</code> or <code>--no-fast</code> for standard speed. These flags override the service tier for that launch only. Without either flag the usual settings and idle helper reuse apply. The agent and account must support the requested tier.</p>
+<p>Run <code>mallee sub codex-updates off</code> once to skip startup update checks in future local Codex helper terminals across projects. Use <code>mallee sub codex-updates</code> to inspect the setting or add <code>inherit</code> to restore Codex defaults. Mallee saves the choice in its own user settings. Ordinary Codex sessions and remote helpers keep their own settings.</p>
+<p>Before launching a batch, review each hook you intend to run in Codex with <code>/hooks</code>. Codex remembers trust for the reviewed definition in that Codex home. A new or changed hook needs fresh review. Skipping a prompt once leaves the hook untrusted. Helpers already waiting at a prompt may still need an answer. Mallee never replays a trust choice.</p>
+<p><strong>Usage.</strong> Each live helper shows its full thread’s input (including cache reads and writes) plus output tokens. Speed comes from the latest Codex thread setting or Claude reply. Missing measurements show as <code>unknown</code> in the terminal and <code>null</code> in JSON.</p>
+<p>The weekly total starts Monday at midnight in local time. It counts distinct local helper threads in the list’s scope, including saved closed helpers. A resumed thread counts once. Remote helpers and threads without usage are excluded from the sum and reported as unknown. A stopped helper with no saved record is outside this total.</p>
+<p><code>mallee sub list --json</code> keeps its array shape and adds <code>tokens</code>, <code>week_tokens</code> and <code>speed</code> to each row. Use <code>mallee sub list --week --json</code> for an object with <code>helpers</code> and a <code>week</code> summary, even when all helpers are closed.</p>
 <p>For scripts, <code>mallee sub list --json</code> includes both <code>name</code> and <code>id</code>. Every command still accepts the pane ID, such as <code>mallee sub wait s124</code>. The ID lasts for that pane. A harness switch or model restart keeps the name and open board tasks. Refresh the list for the new pane ID. For history use the thread's session ID or a unique prefix. Thread titles can repeat.</p>
 <p>Add <code>--worktree &lt;branch&gt;</code> to <code>sub start</code> to give the sub its own worktree, and <code>--on &lt;machine&gt;</code> to run it on another machine. With <code>--on</code>, the worktree is made only on that machine, in its own checkout. A branch you have not pushed goes there over SSH, not through GitHub. See <a href="/docs/remote/#start-a-sub-there">Other machines</a>.</p>
+<h3 id="helper-protocols">Helper protocols</h3>
+<p><code>mallee sub start codex --mode ask --name audit "Review the diff"</code> uses the Codex app server. Local Grok, OpenCode and agy helpers use ACP in <code>--mode ask</code>. Mallee receives progress and permission requests directly. Closing the Mallee window leaves the helper running. Reopen Mallee or use <code>mallee sub read audit</code> to see its progress. Use the current question ID when answering.</p>
+<p>Grok Ask is read-only. OpenCode needs version 2.4.4 or later for its approval policy. Use <code>mallee sub start &lt;agent&gt; --terminal --mode ask "&lt;task&gt;"</code> for a fresh terminal under that agent’s own permission settings. Grok’s ordinary Agent mode can write without asking. Check the existing session before retrying after a failure. Mallee never automatically retries the task in a terminal.</p>
+<p>Ordinary starts keep their existing behavior. To opt in for selected agents, put a top-level entry such as <code>protocol = ["codex", "opencode"]</code> in Mallee’s <code>tui.toml</code>. This list replaces the automatic selection. Listed agents use the reviewed ask settings on ordinary local starts, except Claude which uses its existing stream. Set <code>protocol = []</code> for terminal starts. Remote helpers, native forks, speed overrides and explicit modes other than ask use terminals for these four agents.</p>
 <h2 id="review">Review</h2>
 <table>
 <thead>
@@ -432,6 +476,24 @@ claude = 100
 </tr>
 </tbody>
 </table>
+<h2 id="shared-build-queue">Shared build queue</h2>
+<p>From any linked Git worktree, run <code>mallee queue -- cargo build</code> or <code>mallee queue -- make test</code>. Each invocation waits in submission order, then runs in its own directory with the caller's stdin, stdout, stderr and exit status. Arguments go directly to the executable. For a pipeline, use <code>mallee queue -- sh -c 'make build &amp;&amp; make test'</code>.</p>
+<ul>
+<li><code>mallee queue list</code> shows ticket IDs, running or waiting status, executables and working directories. Arguments and environment values stay out of the listing.</li>
+<li><code>mallee queue cancel &lt;waiting-id&gt;</code> removes a waiting command. Its caller receives a nonzero exit status. Use Ctrl+C in the submitting terminal to interrupt a running command.</li>
+<li>Each clone has its own queue. Only commands submitted through <code>mallee queue</code> participate. A nested submission to the same queue fails immediately.</li>
+</ul>
+<p>Use foreground commands that keep inherited file descriptors open. The command holds a lock until exit. A background child that inherits the lock can delay the next job, and closing the descriptor early releases it. The next queue operation clears abandoned tickets.</p>
+<h2 id="build-storage">Build storage</h2>
+<p><code>mallee storage</code> reports disk usage in KiB across linked worktrees. It measures managed outputs and existing top-level <code>target</code>, <code>build</code> and <code>dist</code> directories with <code>du -sk</code>. Those existing directories are read-only to Mallee. The report shows free space on the volume holding the shared Git directory.</p>
+<p>Storage reports and queued commands warn below 5 GiB free. Set <code>MALLEE_MIN_FREE_GIB</code> to a whole number of GiB or <code>0</code> to disable warnings. Plain queued commands check the working directory's volume. Managed builds check the shared Git directory's volume.</p>
+<pre><code class="language-sh">mallee queue --build native -- cargo build
+mallee storage
+mallee storage clean
+</code></pre>
+<p><code>--build native</code> names a storage profile. Mallee sets <code>CARGO_TARGET_DIR</code>, <code>CARGO_BUILD_BUILD_DIR</code> and <code>MALLEE_BUILD_DIR</code> for this command under the shared Git directory's <code>mallee-builds</code> folder. Other build tools can use <code>MALLEE_BUILD_DIR</code>. Explicit output paths elsewhere stay unmanaged.</p>
+<p>Repeat the same command in the same directory to reuse outputs. Different directories, profiles, arguments and common Rust or C compiler settings get separate outputs. Choose another profile for other incompatible changes, such as switching SDKs.</p>
+<p><code>mallee storage clean</code> previews idle outputs. Review the directory and size, then run its printed <code>mallee storage clean --apply &lt;preview-id&gt;</code> command to remove that one output. Reusing it invalidates the preview. Keep all access to managed outputs under foreground <code>queue --build</code> commands so Mallee can detect active builds.</p>
 <h2 id="jobs-and-popups">Jobs and popups</h2>
 <table>
 <thead>
@@ -499,6 +561,14 @@ claude = 100
 <tr>
 <td><code>mallee go &lt;worktree&gt;@&lt;machine&gt;</code></td>
 <td>This terminal on a session there</td>
+</tr>
+<tr>
+<td><code>mallee context read [--since STAMP] PATH</code></td>
+<td>Read one checkout file, or confirm a previously read result is current</td>
+</tr>
+<tr>
+<td><code>mallee context grep [--since STAMP] TEXT PATH…</code></td>
+<td>Search for literal text in up to 16 checkout files. See <a href="/docs/efficiency/#reuse-a-local-result">conditional reads</a></td>
 </tr>
 <tr>
 <td><code>mallee context connect [machine]</code></td>
@@ -1187,10 +1257,10 @@ excerpt was prepared. Deliver the excerpt as literal pasted text, never as keyst
 </tr>
 </tbody>
 </table>
-<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/keys/"><small>Previous</small>Keys</a><a class="next" href="/docs/files/"><small>Next</small>Files</a></nav>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/keys/"><small>Previous</small>Keys</a><a class="next" href="/docs/client-api/"><small>Next</small>Client API</a></nav>
 <p class="fine"><a href="https://github.com/built-by-koalas/mallee/blob/main/docs/commands.md">Edit this page on GitHub</a></p>
 </main>
-<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#start-and-stop">Start and stop</a></li><li><a href="#worktrees-and-stacks">Worktrees and stacks</a></li><li><a href="#factory">Factory</a></li><li><a href="#threads">Threads</a></li><li><a href="#subagents">Subagents</a></li><li><a href="#review">Review</a></li><li><a href="#jobs-and-popups">Jobs and popups</a></li><li><a href="#other-machines">Other machines</a></li><li><a href="#relay">Relay</a></li><li><a href="#settings">Settings</a></li></ul></aside>
+<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#start-and-stop">Start and stop</a></li><li><a href="#worktrees-and-stacks">Worktrees and stacks</a></li><li><a href="#factory">Factory</a></li><li><a href="#threads">Threads</a></li><li><a href="#subagents">Subagents</a></li><li><a href="#review">Review</a></li><li><a href="#shared-build-queue">Shared build queue</a></li><li><a href="#build-storage">Build storage</a></li><li><a href="#jobs-and-popups">Jobs and popups</a></li><li><a href="#other-machines">Other machines</a></li><li><a href="#relay">Relay</a></li><li><a href="#settings">Settings</a></li></ul></aside>
 </div>
 <script src="/assets/docs.js?v=643750bf" defer></script>
 </body>

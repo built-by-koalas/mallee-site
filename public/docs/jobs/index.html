@@ -20,7 +20,7 @@
 <aside class="docs-nav" aria-label="Docs">
 <input class="docs-search" type="search" placeholder="Search docs  /" aria-label="Search docs">
 <ol class="docs-results" hidden></ol>
-<nav><p class="nav-group">Getting started</p><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/install/">Install</a></li><li><a href="/docs/getting-started/">Your first change</a></li></ul><p class="nav-group">Concepts</p><ul><li><a href="/docs/concepts/">How mallee works</a></li></ul><p class="nav-group">Use cases</p><ul><li><a href="/docs/fix-a-bug/">Fix a bug</a></li><li><a href="/docs/parallel-work/">Several things at once</a></li><li><a href="/docs/compare-agents/">Compare two agents</a></li><li><a href="/docs/stacked-changes/">Stacked changes</a></li><li><a href="/docs/review-a-pull-request/">Review a pull request</a></li><li><a href="/docs/dev-servers/">Keep a dev server running</a></li><li><a href="/docs/pick-up-later/">Pick up where you left off</a></li><li><a href="/docs/work-on-a-server/">Work on a server</a></li></ul><p class="nav-group">Guides</p><ul><li><a href="/docs/conversations/">Conversations</a></li><li><a href="/docs/worktrees/">Worktrees and stacks</a></li><li><a href="/docs/review/">Review</a></li><li><a href="/docs/jobs/" aria-current=page>Jobs and popups</a></li><li><a href="/docs/browser/">In the browser</a></li><li><a href="/docs/remote/">Other machines</a></li><li><a href="/docs/customize/">Customize</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="/docs/keys/">Keys</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/files/">Files</a></li></ul><p class="nav-group">Help</p><ul><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></nav>
+<nav><p class="nav-group">Getting started</p><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/install/">Install</a></li><li><a href="/docs/getting-started/">Your first change</a></li></ul><p class="nav-group">Concepts</p><ul><li><a href="/docs/concepts/">How mallee works</a></li></ul><p class="nav-group">Use cases</p><ul><li><a href="/docs/fix-a-bug/">Fix a bug</a></li><li><a href="/docs/parallel-work/">Several things at once</a></li><li><a href="/docs/compare-agents/">Compare two agents</a></li><li><a href="/docs/stacked-changes/">Stacked changes</a></li><li><a href="/docs/review-a-pull-request/">Review a pull request</a></li><li><a href="/docs/dev-servers/">Keep a dev server running</a></li><li><a href="/docs/pick-up-later/">Pick up where you left off</a></li><li><a href="/docs/work-on-a-server/">Work on a server</a></li></ul><p class="nav-group">Guides</p><ul><li><a href="/docs/conversations/">Conversations</a></li><li><a href="/docs/worktrees/">Worktrees and stacks</a></li><li><a href="/docs/review/">Review</a></li><li><a href="/docs/jobs/" aria-current=page>Jobs and popups</a></li><li><a href="/docs/browser/">In the browser</a></li><li><a href="/docs/apps/">Apps and workflows</a></li><li><a href="/docs/remote/">Other machines</a></li><li><a href="/docs/customize/">Customize</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="/docs/keys/">Keys</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/client-api/">Client API</a></li><li><a href="/docs/efficiency/">Subscription usage</a></li><li><a href="/docs/protocol/">Agent connections</a></li><li><a href="/docs/files/">Files</a></li></ul><p class="nav-group">Help</p><ul><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></nav>
 </aside>
 <main class="docs-body">
 <h1 id="jobs-and-popups">Jobs and popups</h1>
@@ -36,7 +36,7 @@ mallee jobs stop web                           # send it Ctrl-C
 mallee jobs history check                      # earlier runs
 </code></pre>
 <p>In mallee, <strong>Ctrl+Z</strong> then <strong>J</strong> opens <strong>Jobs and servers</strong>. <strong>↑</strong> <strong>↓</strong> preview recent output; <strong>Enter</strong> opens a job's terminal, and <strong>Ctrl+\</strong> comes back with it still running.</p>
-<p><img alt="Jobs and servers" src="/assets/screens/jobs.png?v=c7b60fb2" /></p>
+<p><img alt="Jobs and servers" src="/assets/screens/jobs.png?v=55c678b5" /></p>
 <ul>
 <li><code>--cwd &lt;dir&gt;</code> runs it in a folder relative to the checkout root; <code>--env KEY</code> passes a variable through.</li>
 <li>Mallee keeps up to 20 earlier runs of each job, with their status and Git revision. It doesn't keep the arguments or environment, but output can still contain secrets.</li>
@@ -46,7 +46,7 @@ mallee jobs history check                      # earlier runs
 <p>Add a button that runs a job, sends a message or does an action. See <a href="/docs/customize/#add-your-own-buttons">Customize</a>.</p>
 <h2 id="popups">Popups</h2>
 <p>A <strong>popup</strong> is a small program that floats over mallee, such as lazygit. Open the list with <strong>Ctrl+Z U</strong>, <code>/popup</code>, or <strong>Ctrl+K</strong> and its name.</p>
-<p><img alt="The popup list" src="/assets/screens/popups.png?v=6a6836c3" /></p>
+<p><img alt="The popup list" src="/assets/screens/popups.png?v=477ca406" /></p>
 <p>Mallee comes with one, a <strong>typing game</strong> (<code>/popup type</code>, needs Python 3), which picks a line from a file in this checkout.</p>
 <p>To add your own, put an executable in <code>~/.config/mallee/popups/</code> (for you) or <code>.mallee/popups/</code> (for this project). For lazygit:</p>
 <pre><code class="language-sh">mkdir -p ~/.config/mallee/popups
@@ -54,10 +54,13 @@ printf '#!/bin/sh\nexec lazygit\n' &gt; ~/.config/mallee/popups/lazygit
 chmod +x ~/.config/mallee/popups/lazygit
 </code></pre>
 <p>Then <code>/popup lazygit</code>. <code>mallee popup list</code> shows what's available. A popup runs in the current checkout with <code>MALLEE_ROOT</code>, <code>MALLEE_AGENT</code> and <code>MALLEE_POPUP</code> set. Check a project's popups before you run them: they're programs from the repository.</p>
+<h2 id="tasks-in-new-layout">Tasks in New layout</h2>
+<p>Each checkout has a board. Completed work is under Done. A task taken by an agent is under Working unless its conversation or a run in that conversation needs an answer. In that case it appears under Waiting on you. Everything unassigned is under To do. Not done clears the result and the owner and leaves past assignments in the history.</p>
+<p>In New layout, a run waiting for review has one Inbox entry and one notice keyed by the decision ID. Its originating conversation can show the same wait. Open the step to see the current question. Answering it there clears the pending decision for every client. Reconnecting shows what still waits without announcing it again.</p>
 <nav class="pager" aria-label="Pages"><a class="prev" href="/docs/review/"><small>Previous</small>Review</a><a class="next" href="/docs/browser/"><small>Next</small>In the browser</a></nav>
 <p class="fine"><a href="https://github.com/built-by-koalas/mallee/blob/main/docs/jobs.md">Edit this page on GitHub</a></p>
 </main>
-<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#run-a-command-and-watch-it">Run a command and watch it</a></li><li><a href="#your-own-buttons">Your own buttons</a></li><li><a href="#popups">Popups</a></li></ul></aside>
+<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#run-a-command-and-watch-it">Run a command and watch it</a></li><li><a href="#your-own-buttons">Your own buttons</a></li><li><a href="#popups">Popups</a></li><li><a href="#tasks-in-new-layout">Tasks in New layout</a></li></ul></aside>
 </div>
 <script src="/assets/docs.js?v=643750bf" defer></script>
 </body>

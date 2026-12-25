@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client API — mallee docs</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=a80958ce" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=bcc06598">
+<meta property="og:title" content="Client API — mallee docs">
+<meta property="og:description" content="Run many coding agents, and see which one needs you.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=4f49023b">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=2d7fc720">
+</head>
+<body class="page docs">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=9e2e2e20" alt="" class="av-k"> mallee</a><span class="gap"></span><a class="acc" aria-current="page" href="/docs/">Docs</a><a href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<div class="docs-grid">
+<aside class="docs-nav" aria-label="Docs">
+<input class="docs-search" type="search" placeholder="Search docs  /" aria-label="Search docs">
+<ol class="docs-results" hidden></ol>
+<nav><p class="nav-group">Getting started</p><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/install/">Install</a></li><li><a href="/docs/getting-started/">Your first change</a></li></ul><p class="nav-group">Concepts</p><ul><li><a href="/docs/concepts/">How mallee works</a></li></ul><p class="nav-group">Use cases</p><ul><li><a href="/docs/fix-a-bug/">Fix a bug</a></li><li><a href="/docs/parallel-work/">Several things at once</a></li><li><a href="/docs/compare-agents/">Compare two agents</a></li><li><a href="/docs/stacked-changes/">Stacked changes</a></li><li><a href="/docs/review-a-pull-request/">Review a pull request</a></li><li><a href="/docs/dev-servers/">Keep a dev server running</a></li><li><a href="/docs/pick-up-later/">Pick up where you left off</a></li><li><a href="/docs/work-on-a-server/">Work on a server</a></li></ul><p class="nav-group">Guides</p><ul><li><a href="/docs/conversations/">Conversations</a></li><li><a href="/docs/worktrees/">Worktrees and stacks</a></li><li><a href="/docs/review/">Review</a></li><li><a href="/docs/jobs/">Jobs and popups</a></li><li><a href="/docs/browser/">In the browser</a></li><li><a href="/docs/apps/">Apps and workflows</a></li><li><a href="/docs/remote/">Other machines</a></li><li><a href="/docs/customize/">Customize</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="/docs/keys/">Keys</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/client-api/" aria-current=page>Client API</a></li><li><a href="/docs/efficiency/">Subscription usage</a></li><li><a href="/docs/protocol/">Agent connections</a></li><li><a href="/docs/files/">Files</a></li></ul><p class="nav-group">Help</p><ul><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></nav>
+</aside>
+<main class="docs-body">
+<h1 id="local-client-api-v1">Local client API v1</h1>
+<p>Start <code>mallee api</code> in the workspace directory. Give each client its own child process. Write one UTF-8 JSON object per line, flush, and read one response line. The process exits on EOF. Rust clients can also use <code>mallee::api::{Backend, Request, Command, Response}</code> directly. Run blocking calls on a worker thread. Use the CLI process when embedding a separate Rust application that cannot locate the Mallee executable.</p>
+<p>This interface has the local user's full privileges, including program execution. Give control of stdin only to a trusted local client. Never expose it directly over a network or pass untrusted content as commands. A browser needs an authenticated local host adapter. No listener is opened.</p>
+<h2 id="first-connection">First connection</h2>
+<pre><code class="language-json">{&quot;version&quot;:1,&quot;id&quot;:1,&quot;command&quot;:{&quot;op&quot;:&quot;hello&quot;}}
+{&quot;version&quot;:1,&quot;id&quot;:2,&quot;command&quot;:{&quot;op&quot;:&quot;sync&quot;}}
+</code></pre>
+<p>Responses echo the numeric id and version. Success has a <code>result</code> with <code>kind</code> and, when applicable, <code>data</code>. Failure has an <code>error</code> with a code and human-readable message. Invalid requests have a null id if it could not be recovered. Codes are <code>invalid_request</code>, <code>unsupported_version</code>, and <code>rejected</code>. A line over 12 MiB ends the connection. Correlation IDs do not deduplicate writes.</p>
+<p>The initial changes result contains the workspace, installed apps, removals and a cursor. Replace each returned app by manifest ID, delete removed IDs and replace the workspace only when non-null. Store the returned cursor <strong>after</strong> applying the whole response. Poll sync with that cursor as <code>command.cursor</code> to receive replacements since the last applied state. Reconnect with the same cursor only if the client still has that state. Omit it for a full refresh. This is state synchronization, not a replay of every transient event. App records come from one SQLite read transaction. Transcripts, terminals and repository files are sampled separately. Streams contain partial text keyed by run ID, and the final artifact is authoritative.</p>
+<h2 id="standalone-agents-and-terminals">Standalone agents and terminals</h2>
+<pre><code class="language-json">{&quot;version&quot;:1,&quot;id&quot;:3,&quot;command&quot;:{&quot;op&quot;:&quot;agent&quot;,&quot;provider&quot;:&quot;claude&quot;}}
+{&quot;version&quot;:1,&quot;id&quot;:4,&quot;command&quot;:{&quot;op&quot;:&quot;terminal&quot;,&quot;action&quot;:{&quot;op&quot;:&quot;attach&quot;,&quot;tab&quot;:&quot;TAB_ID&quot;,&quot;cols&quot;:120,&quot;rows&quot;:36}}}
+{&quot;version&quot;:1,&quot;id&quot;:5,&quot;command&quot;:{&quot;op&quot;:&quot;terminal&quot;,&quot;action&quot;:{&quot;op&quot;:&quot;read&quot;,&quot;connection&quot;:&quot;CONNECTION_ID&quot;,&quot;wait_ms&quot;:100}}}
+{&quot;version&quot;:1,&quot;id&quot;:6,&quot;command&quot;:{&quot;op&quot;:&quot;terminal&quot;,&quot;action&quot;:{&quot;op&quot;:&quot;detach&quot;,&quot;connection&quot;:&quot;CONNECTION_ID&quot;}}}
+</code></pre>
+<p>Use the returned terminal's <code>id</code> for TAB_ID. The attachment's <code>connection</code> belongs only to that API process. Read returns base64 terminal bytes, possibly split within an escape sequence or UTF-8 character. Empty data with closed false means timeout. The maximum wait is one second. Keep draining output. For text-only display use terminal action <code>screen</code> with the tab ID.</p>
+<p>Send input bytes with action <code>write</code>, base64 <code>data</code>, connection and <code>seq</code>. Use <code>resize</code> with cols, rows, connection and seq. Start at zero per attachment and increment after each accepted write or resize. Detach or exit the API process to leave the program running. Reattach using the tab ID from sync. Explicit <code>interrupt</code> sends Ctrl+C and <code>terminate</code> ends the whole tab. Neither checks an editor's dirty state.</p>
+<p>Each workspace terminal reports its current folder (<code>cwd</code>), foreground program (<code>running</code>, null at the shell prompt), exit status (<code>ended</code>, null while live), and ownership (<code>ours</code>). New layout keeps the last screen when the program exits. Send <code>{"op":"terminal","action":{"op":"close","tab":"TAB_ID","sure":false}}</code> when removing a tab. On a running program show the refusal and use <code>sure:true</code> only on a second close within five seconds. A non-owned program is left running. Detach the local connection when removing it. Browser clients use <code>terminal_tab</code> with <code>thread</code>, <code>op:"close"</code>, <code>tab</code> and <code>sure</code>.</p>
+<p>For an owned terminal with a non-null exit status, send <code>{"op":"terminal","action":{"op":"restart","tab":"TAB_ID"}}</code>. A restart never replaces a live process.</p>
+<p>With New layout enabled, a local browser can use <code>checkout</code> instead of <code>thread</code> for terminal list, create, close and restart. Open one same-origin WebSocket at <code>/api/terminals</code> per window. Send the window's <code>{key,stream}</code> as the first text frame. Wait for <code>{"ready":true}</code>, then send <code>{"id":"UUID","op":"watch_terminal","checkout":"CHECKOUT","tab":"TAB_ID","cols":120,"rows":36}</code>. Use a fresh UUID per attachment. After <code>{id,attached:true}</code>, accept <code>{id,data,closed}</code> with base64 bytes. Send <code>write</code> with base64 <code>data</code> or <code>resize</code> with <code>cols,rows</code>, both with that id and one shared sequence <code>seq</code> starting at zero per attachment. Send <code>unwatch_terminal</code> with the id to detach. An <code>{id,error}</code> ends that attachment. On disconnect keep the last screen, discard input and reattach for a fresh redraw.</p>
+<p>Agent providers are claude, codex and pi. Optional model selects a CLI model. Optional resume names an existing local transcript in the same directory. Resume launches a provider process and should only be used for a stopped conversation. Reattach to an existing live tab instead. A separate terminal action <code>create</code> opens a shell. Use <code>launch</code> with argv such as ["nvim","README.md"] to execute a program directly.</p>
+<p>The thread command reads a discovered transcript by agent, id and cwd. To address an existing managed pane, copy a complete target from workspace.recipients into a message command with text. Refresh on rejection. A transcript alone does not grant access to an unrelated terminal.</p>
+<h2 id="workflows">Workflows</h2>
+<p>Use draft, edit and simulate with the current draft revision. Edit takes an Edit object, including save with TOML source or install. Simulation returns a disposable snapshot. Inspect permissions and obtain user approval before installation. For record workflows use preview with app, record and factory, then act with app and an SDK action. Start requires the returned stamp and a unique request string. Reuse the same request on transport retry. Decide with app, the entire pending key, pick and reason. Save approved copy separately using save_approved with record id, key and field. No external delivery is implied.</p>
+<p>Use repository actions list, preview, start and stop for a Git workflow. Pass the complete preview back unchanged to start only after approval. Omit app on repository decisions. On conflicts, resync and ask the user about the current evidence.</p>
+<p>The serializable enums in src/api.rs and src/apps/sdk.rs define the wire fields. See tests/client_api.rs for a runnable two-client example. Run cargo test --test client_api --test session_api --test apps in an isolated test environment.</p>
+<h2 id="streaming-clients">Streaming clients</h2>
+<p>Use <code>mallee api --rpc</code> for newline-delimited JSON-RPC 2.0 over stdio. Use <code>mallee api --ws</code> to keep one shared host for multiple trusted clients. Run it in the workspace, keep its stdin open and read one JSON line from a <strong>private</strong> stdout pipe. The launcher gets a loopback URL and a random token. Send the token alone as the first text frame within five seconds. Wait for the <code>ready</code> notification before sending requests. Keep the token out of URLs, logs and storage. The bearer can execute programs as the local user. Only hand it to trusted code. Browser origins must be local HTTP or HTTPS on localhost or 127.0.0.1. Closing launcher stdin ends the host. Each launch has a fresh secret and replay epoch.</p>
+<p>Each message is a single JSON object, up to 12 MiB inbound. Use a unique id for every operation and consume notifications even while awaiting replies. Batches are unsupported. The <code>call</code> method takes a v1 command directly. The result has the same kind and data fields as v1. A rejected command returns error code -32000. Do not blindly retry writes after transport failure.</p>
+<pre><code class="language-json">{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;subscribe&quot;,&quot;params&quot;:{&quot;topics&quot;:[&quot;workspace&quot;,&quot;workflows&quot;,&quot;notifications&quot;,&quot;git&quot;,&quot;files&quot;]}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:2,&quot;method&quot;:&quot;call&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;agent&quot;,&quot;provider&quot;:&quot;claude&quot;}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:3,&quot;method&quot;:&quot;call&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;terminal&quot;,&quot;action&quot;:{&quot;op&quot;:&quot;attach&quot;,&quot;tab&quot;:&quot;TAB_ID&quot;,&quot;cols&quot;:120,&quot;rows&quot;:36}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:4,&quot;method&quot;:&quot;watch_terminal&quot;,&quot;params&quot;:{&quot;connection&quot;:&quot;CONNECTION_ID&quot;}}
+</code></pre>
+<h3 id="state-and-recovery">State and recovery</h3>
+<p>One subscription per connection. Omit topics to receive all. A new subscribe replaces the filter. Use unsubscribe to stop workspace changes. The first <code>changes</code> notification has <code>params.reset</code> true. Clear subscribed state, apply each entry in <code>params.updates</code>, then save <code>params.position</code> alongside that state. Each topic replaces its previous value. On reconnect send the saved position as <code>params.after</code> in subscribe with the same topics. A current position waits for the next event. Gaps between sequence numbers are normal with filters.</p>
+<ul>
+<li><code>workspace</code> includes tasks, threads, worktrees, tabs, repository runs, recipients and links.</li>
+<li><code>workflows</code> holds the complete installed app list. Use the run ID to look up a streaming preview in streams. Committed outputs supersede previews.</li>
+<li><code>notifications</code> contains pending decisions and agent questions. Use the decision key with decide. Open the indicated pane or terminal for an agent prompt and review the current screen before answering.</li>
+<li><code>git</code> lists dirty paths with branch and head. Null means no Git repository.</li>
+<li><code>files</code> invalidates relative paths. Request the current listing with <code>call</code> and <code>{"op":"files"}</code> on rescan. If watching is false, refresh manually. Filesystem events can be coalesced.</li>
+<li><code>unavailable</code> reports a failed sample. Retain existing data until recovery. <code>recovered</code> clears the error.</li>
+</ul>
+<p>The host keeps up to 256 updates and 8 MiB of serialized history in memory. A client outside this window, on another epoch or changing filters gets a reset. State is sampled, so intermediate provider tokens and rapid transitions may coalesce. Only emitted state changes are replayable. No client polling is required.</p>
+<h3 id="terminal-and-transcript-streams">Terminal and transcript streams</h3>
+<p>A watched attachment emits <code>output</code> with connection, zero-based seq, base64 data and closed. Send writes and resizes via call using their separate input sequence. Detach to stop. Reattach by tab after reconnect and start the emulator with the fresh redraw. Raw PTY bytes and keystrokes are excluded from shared history.</p>
+<p>Use <code>watch_thread</code> with agent, id and cwd from workspace. Its reply contains thread and turns. For each <code>turns</code> notification truncate the array to length from and append turns. This captures edits, tool requests, results and summaries recorded by the provider. A new watch replaces the previous thread. On <code>thread_unavailable</code> or reconnect, obtain a new snapshot with watch_thread. Stop with unwatch_thread. For immediate interactive CLI output use watch_terminal.</p>
+<h3 id="rust-and-verification">Rust and verification</h3>
+<p>Create one <code>mallee::api::stream::Feed::open</code> per workspace. Clone it for each consumer and call subscribe with a topic set and optional position. Receive typed batches with recv on a worker thread. Use Backend for commands. The JSON-RPC Session uses the same feed and its own attachment handles.</p>
+<p>Run <code>cargo test --offline --test stream_api</code> in an isolated tmux environment. The explicit <code>live_gatherly_reconnect</code> ignored test uses signed-in Claude and Codex accounts for two billable turns on a synthetic Book Exchange record. It stops at approval.</p>
+<h3 id="frame-sidebar-273">Frame sidebar (#273)</h3>
+<p>Enable <strong>New layout</strong> in Window settings or with
+<code>mallee layout set new-layout true</code>. Both sidebar commands require it.
+Use <code>Backend::everywhere()</code> and <code>api::stream::Feed::everywhere()</code> for the
+registered projects. Run reads on a worker thread. A folder without Git
+has thread rows directly under its project.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Browser method and params</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{"op":"side","group":"project"}</code></td>
+<td><code>side</code> with <code>{"group":"project"}</code></td>
+<td>Ordered rows</td>
+</tr>
+<tr>
+<td><code>{"op":"side_set","group":"state"}</code></td>
+<td><code>side_set</code> with <code>{"group":"state"}</code></td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><code>{"op":"side_set","fold":["more:/work/shop",false]}</code></td>
+<td><code>side_set</code> with the same fold</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><code>{"op":"side_set","forget_missing":"/work/shop"}</code></td>
+<td><code>side_set</code> with the same absolute path</td>
+<td>Removes only a missing folder from recent projects. Local New layout web sessions report the saved absolute path as <code>missing_project</code> alongside <code>folder_gone</code> when available. The display value <code>cwd</code> may be shortened. Existing folders, threads, drafts and files are kept. Cannot be combined with group or fold.</td>
+</tr>
+</tbody>
+</table>
+<p>Omit the group in a read to use the saved preference. A read alone never
+changes that preference. Use the returned row ID for folds. Rows include
+folded descendants so selection can survive a collapse. A folded row hides
+the following deeper rows up to the next row of equal or lesser depth.
+The <code>more</code> row starts folded. Empty state groups are absent.</p>
+<p>Subscribe to <code>workspace</code>. Compare <code>side_revisions</code> keyed by project path
+against the last applied snapshot, including keys that disappeared.
+Refresh <code>side</code> after a change or reset. Thread identity is
+<code>{"agent":"claude","id":"example","cwd":"/work/shop"}</code>.
+The old <code>running</code> flag remains. With the layout enabled, use <code>state</code>
+(<code>asks</code>, <code>working</code>, <code>failed</code>, <code>stopped</code>, <code>done</code>, <code>idle</code>), <code>asks</code>, <code>parent</code>
+and <code>project</code> for display. Done means finished and unread.</p>
+<p>A start action under <code>act</code> or <code>repository</code> accepts <code>origin_thread</code> with that
+identity. An open decision takes precedence over its parent's other states.
+An older run or a start without an origin stays independent. Answer using
+the existing decision key, then refresh on the next workspace update.</p>
+<h3 id="checkout-tabs-281">Checkout tabs (#281)</h3>
+<p>With New layout enabled, send <code>{"op":"panes","checkout":"/work/shop"}</code>
+or use the matching browser method. The special checkout <code>koala</code> addresses
+Koala. Both reads and saves return <code>{panes, stale}</code> inside the normal reply.
+A fresh checkout starts with the newest conversation on the left, or an
+empty side if no thread exists. The right starts empty and closed.</p>
+<p>A save for a checkout with no conversations can look like this.</p>
+<pre><code class="language-json">{&quot;op&quot;:&quot;save_panes&quot;,&quot;checkout&quot;:&quot;/work/shop&quot;,&quot;expect&quot;:0,&quot;panes&quot;:{
+  &quot;revision&quot;:0,
+  &quot;left&quot;:{&quot;panes&quot;:[],&quot;split&quot;:&quot;beside&quot;,&quot;front&quot;:0},
+  &quot;right&quot;:{&quot;panes&quot;:[{&quot;tabs&quot;:[{&quot;kind&quot;:&quot;page&quot;,&quot;page&quot;:&quot;changes&quot;}],&quot;current&quot;:0}],&quot;split&quot;:&quot;below&quot;,&quot;front&quot;:0},
+  &quot;right_open&quot;:true
+}}
+</code></pre>
+<p>A side has up to two panes. Indices start at zero, with front zero for an
+empty side. Each pane has at least one tab. Left accepts thread, begin,
+step and setup. Right accepts run, design, note, terminal, file and page.
+A thread tab holds agent, id and cwd alongside kind. IDs, paths, split
+direction and current tabs survive restart. Zoom, focus, drafts and scroll
+positions stay out of this file. Closed terminals and missing files disappear
+from replies, along with panes left empty by their removal.</p>
+<p>Use the returned revision for the next expect. A stale save changes nothing.
+Reapply the user's one change to the returned panes and retry once. Save
+structural changes immediately. Coalesce selection-only saves to one a second.</p>
+<p>With New layout enabled, each sidebar row also carries <code>hidden</code> (an ancestor
+is folded) and <code>address</code> (the existing web thread ID when available). Keep
+hidden rows for tab titles and Inbox counts. Both clients can apply a single
+tab change using <code>pane_action</code>. The backend checks the revision and retries
+one conflict using the tab identity. The reply has the same shape as <code>panes</code>.</p>
+<pre><code class="language-json">{&quot;op&quot;:&quot;pane_action&quot;,&quot;checkout&quot;:&quot;/work/shop&quot;,&quot;action&quot;:{&quot;action&quot;:&quot;open&quot;,&quot;tab&quot;:{&quot;kind&quot;:&quot;page&quot;,&quot;page&quot;:&quot;usage&quot;}}}
+{&quot;op&quot;:&quot;pane_action&quot;,&quot;checkout&quot;:&quot;/work/shop&quot;,&quot;action&quot;:{&quot;action&quot;:&quot;right&quot;,&quot;open&quot;:false}}
+{&quot;op&quot;:&quot;pane_action&quot;,&quot;checkout&quot;:&quot;/work/shop&quot;,&quot;action&quot;:{&quot;action&quot;:&quot;split&quot;,&quot;split&quot;:&quot;below&quot;,&quot;tab&quot;:{&quot;kind&quot;:&quot;page&quot;,&quot;page&quot;:&quot;usage&quot;},&quot;room&quot;:{&quot;unit&quot;:&quot;cells&quot;,&quot;width&quot;:152,&quot;height&quot;:50}}}
+{&quot;op&quot;:&quot;pane_action&quot;,&quot;checkout&quot;:&quot;/work/shop&quot;,&quot;action&quot;:{&quot;action&quot;:&quot;close&quot;,&quot;tab&quot;:{&quot;kind&quot;:&quot;page&quot;,&quot;page&quot;:&quot;usage&quot;}}}
+</code></pre>
+<p>For a split, send the exact tab and the room left after the sidebar. Use
+<code>pixels</code> for the browser and <code>cells</code> for the terminal. A successful split puts
+the named tab in the second pane and selects it. If it was the only tool,
+the new pane shows the New tab list. Opening a page there replaces that list.
+An empty checkout has no left tab. Splitting a lone conversation adds a
+left-side <code>{"kind":"chooser"}</code> in the second pane. It creates no conversation.
+Opening a different thread there replaces the chooser and keeps the first
+conversation in place. Closing the last tab removes the pane. A missing tab, a third pane or
+insufficient space leaves the arrangement unchanged.</p>
+<p>Include the same <code>room</code> in <code>at</code> to get the split commands and their current
+availability in <code>actions</code>. Send the returned <code>target</code> with <code>do</code>. The backend
+checks the named tab and space again when retrying a concurrent save.</p>
+<h3 id="keyboard-actions-with-new-layout">Keyboard actions with New layout</h3>
+<p>Ask for the ordered list when focus, checkout, tab or available space changes,
+and when the workspace's <code>action_revision</code> changes. Pass one or two for
+<code>sides</code>. Supply a complete thread key and the tab under focus when present.</p>
+<pre><code class="language-json">{&quot;op&quot;:&quot;actions&quot;,&quot;at&quot;:{&quot;checkout&quot;:&quot;/work/shop&quot;,&quot;sides&quot;:2,&quot;thread&quot;:{&quot;agent&quot;:&quot;claude&quot;,&quot;id&quot;:&quot;story&quot;,&quot;cwd&quot;:&quot;/work/shop&quot;},&quot;tab&quot;:{&quot;kind&quot;:&quot;page&quot;,&quot;page&quot;:&quot;usage&quot;}}}
+{&quot;op&quot;:&quot;do&quot;,&quot;id&quot;:&quot;workspace.inbox&quot;,&quot;at&quot;:{&quot;checkout&quot;:&quot;/work/shop&quot;,&quot;sides&quot;:2}}
+</code></pre>
+<p>The browser uses <code>actions</code> and <code>do</code> with the same fields except <code>op</code>. Each
+action has an ID, name, group, menu (<code>space</code>, <code>q</code> or <code>none</code>), key, aliases,
+an optional blocked reason and a screen flag. Display the reason for a
+blocked action. Handle screen actions in the client. The backend rejects
+those if sent to <code>do</code>. For other actions use the returned ID, the original
+context and the exact target when supplied. Closing a tab without its target
+is refused. A grouping change returns sidebar rows. A tab change returns
+panes and the stale flag. Showing a menu never starts a program.</p>
+<h3 id="two-terminal-attachments-in-a-desk-window">Two terminal attachments in a desk window</h3>
+<p>On a local thread, a desk <code>terminal</code> start request may include <code>second: true</code> for the second tool pane when New layout is enabled. Omitting it keeps the original attachment slot. Use a fresh attachment ID for each start. Writes, resizes and closes use that ID, with an independent sequence per attachment. Replacing one attachment leaves the other connected. Changing the thread or checkout detaches both clients. The underlying terminal tabs keep running.</p>
+<h3 id="conversation-pages-and-live-changes-new-layout">Conversation pages and live changes (New layout)</h3>
+<p>Send a story command to read the latest page. The browser call is <code>story</code> with the same fields except <code>op</code>. The following example uses the local RPC transport.</p>
+<pre><code class="language-json">{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;call&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;story&quot;,&quot;of&quot;:{&quot;kind&quot;:&quot;thread&quot;,&quot;agent&quot;:&quot;claude&quot;,&quot;id&quot;:&quot;example&quot;,&quot;cwd&quot;:&quot;/work/shop&quot;},&quot;limit&quot;:60}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:2,&quot;method&quot;:&quot;watch_story&quot;,&quot;params&quot;:{&quot;of&quot;:{&quot;kind&quot;:&quot;thread&quot;,&quot;agent&quot;:&quot;claude&quot;,&quot;id&quot;:&quot;example&quot;,&quot;cwd&quot;:&quot;/work/shop&quot;},&quot;limit&quot;:60}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:3,&quot;method&quot;:&quot;unwatch_story&quot;,&quot;params&quot;:{}}
+</code></pre>
+<p>For a step use <code>{"kind":"step","run":"run-id","step":"fix","attempt":1}</code> as <code>of</code>. The attempt starts at one. It must have a recorded conversation. A page contains <code>items</code> in order and <code>more</code>. To read earlier items, pass the oldest item's ID as <code>before</code> in the next story command. The cursor is exclusive. Scope IDs to the selected source. Treat timestamps as Unix seconds.</p>
+<p>A watch returns the latest page and its source, then sends <code>story</code> notifications. Merge changed items by ID and use <code>order</code> for the current watched window, including removals. Keep older pages separate. A changing reply replaces the prior item under the same ID. On <code>story_unavailable</code>, show the message and start a new watch when the source is available. A connection can watch one story and one raw <code>watch_thread</code> independently. Reconnect by starting a fresh watch.</p>
+<p>A page and watch also carry <code>usage</code>, either null or the highest known <code>{name, used_percent}</code> for the thread's agent, account and model. Reading it uses the local usage cache and skips expired windows. It never contacts the provider.</p>
+<h3 id="starting-and-writing-new-layout">Starting and writing (New layout)</h3>
+<p>Connect the desk and wait for its home event. Use a fresh client key per press, 8–64 ASCII letters, digits or hyphens. Keep it through reconnects. For a browser request, pass the key on the request and in the parameters. The local commands below return desk replies with an inner <code>result</code> or <code>error</code>. Read <code>code</code> before deciding whether to retry.</p>
+<pre><code class="language-json">{&quot;op&quot;:&quot;places&quot;,&quot;project&quot;:&quot;/work/shop&quot;}
+{&quot;op&quot;:&quot;begin&quot;,&quot;key&quot;:&quot;start-1234&quot;,&quot;project&quot;:&quot;/work/shop&quot;,&quot;place&quot;:&quot;own&quot;,&quot;agent&quot;:&quot;claude&quot;,&quot;model&quot;:&quot;&quot;,&quot;text&quot;:&quot;Check the empty search&quot;,&quot;pictures&quot;:[]}
+</code></pre>
+<p>Places lists a name, explanation and optional blocking reason for each choice. Use <code>"own"</code> for a fresh worktree, <code>"folder"</code> for the project itself or <code>{"worktree":"search"}</code> for an existing checkout. A successful Begin returns a thread to open and remembers the project's last place, agent and model. A warning about saving that preference does not mean the send failed. A definite startup failure rolls back its new checkout and branch if still clean. Changes, including ignored files, are preserved. On uncertain delivery, inspect the thread before taking any further action. The older <code>start</code> call retains its original retry behavior.</p>
+<h3 id="comments-waiting-for-a-message">Comments waiting for a message</h3>
+<p>Use <code>checkout_diff</code> with <code>checkout</code> to read a whole Changes tab, also before opening a thread. A folder without Git returns <code>git: false</code>. Each file includes its rows, zero-based half-open fold ranges, and <code>folded</code> for an initially closed file. If <code>cut</code> is true, some content was omitted. Use <code>resolve_finding</code> with <code>checkout</code> and <code>id</code> to apply the review resolve action to an open finding and read the updated list.</p>
+<p>Use <code>findings</code> with <code>checkout</code> to read the current review. Resolve through the existing review action. With New layout on, workspace <code>edits</code> includes the open finding count per file.</p>
+<p>Use <code>remarks</code> with the full thread key to read waiting comments. Send <code>remark</code> with the same thread and one action. Each reply lists the comments in file and line order. For example, send the following to add a comment.</p>
+<pre><code class="language-json">{&quot;op&quot;:&quot;remark&quot;,&quot;thread&quot;:{&quot;agent&quot;:&quot;claude&quot;,&quot;id&quot;:&quot;c1&quot;,&quot;cwd&quot;:&quot;/projects/shop&quot;},&quot;action&quot;:{&quot;op&quot;:&quot;add&quot;,&quot;key&quot;:&quot;press-7&quot;,&quot;file&quot;:&quot;src/search.js&quot;,&quot;line&quot;:4,&quot;text&quot;:&quot;Keep the capital letters?&quot;}}
+</code></pre>
+<p>Use a fresh key for each add and reuse it on retry. The backend captures the original line in <code>was</code> and checks <code>outdated</code> whenever you read. Use <code>edit</code> with <code>id</code> and <code>text</code>, <code>remove</code> with <code>id</code>, or <code>clear</code>. Use <code>fix</code> with a <code>finding</code> ID to copy an open finding into the list. This leaves the review open.</p>
+<p>Pass the selected IDs in the <code>remarks</code> array on <code>say</code>. Acceptance removes just those IDs. Failure or a workflow preview keeps them waiting. Retry the identical request with the same key. Use a new key if you change the message or target.</p>
+<p>For Say, open the thread on the desk and wait for the matching state event. Use the full thread key including checkout. Upload pictures first on that thread (on <code>new</code> for Begin), at most 20 MB each. Send the returned IDs. A comment or picture is enough even without words.</p>
+<pre><code class="language-json">{&quot;op&quot;:&quot;say&quot;,&quot;key&quot;:&quot;message-1234&quot;,&quot;thread&quot;:{&quot;agent&quot;:&quot;claude&quot;,&quot;id&quot;:&quot;example&quot;,&quot;cwd&quot;:&quot;/work/shop&quot;},&quot;how&quot;:&quot;now&quot;,&quot;text&quot;:&quot;&quot;,&quot;comments&quot;:[{&quot;file&quot;:&quot;search.js&quot;,&quot;line&quot;:4,&quot;was&quot;:&quot;return matches(query)&quot;,&quot;text&quot;:&quot;Handle spaces too&quot;}],&quot;pictures&quot;:[]}
+</code></pre>
+<p>Use <code>now</code> for immediate delivery. Use <code>steer</code> or <code>after_turn</code> with the live state event's <code>target</code> for steering or queuing. A queued result includes its <code>id</code>. A message contains words, optional <code>about</code> and comments, then pictures. Existing draft, retry, model switch and confirmation fields retain their desk semantics. A slash command naming an app returns <code>before</code> with the proposed app, project, words, title and steps. Display it for confirmation. It has neither started a run nor messaged the agent.</p>
+<p>For an installed app step use <code>how: "now"</code> with <code>step: {app, record, target}</code>. Use the run's thread ID in the thread key and copy <code>{thread, run, step, attempt, revision}</code> into the target. The app checks the active attempt and revision before accepting the instruction. A stale target is refused.</p>
+<p>For Canvas and Chat, use the <code>workspace.mode</code> action. Its target is the other mode. Send the target unchanged with <code>do</code>. On success, apply that mode to all visible threads without replacing the composer. Refresh actions on a stale target. Both clients read the same saved layout on reconnect.</p>
+<p>After Begin returns a thread that appears in the same checkout's sidebar, send <code>pane_action</code> with <code>{"action":"began","id":"draft-tab-id","thread":{"agent":"claude","id":"example","cwd":"/work/shop"}}</code>. This replaces only the submitted Begin tab, even if another tab has focus. A repeat never duplicates the thread. For a different checkout close the draft in the original checkout and open the returned conversation in its own checkout.</p>
+<h3 id="new-tab-and-editor-position">New tab and editor position</h3>
+<p>With New layout enabled, list offers for a registered checkout. Supply the current ThreadKey to include linked runs, documents and edited files. Omit it for a folder without conversations.</p>
+<pre><code class="language-json">{&quot;version&quot;:1,&quot;id&quot;:10,&quot;command&quot;:{&quot;op&quot;:&quot;offers&quot;,&quot;checkout&quot;:&quot;/work/shop&quot;,&quot;side&quot;:&quot;right&quot;,&quot;words&quot;:&quot;dev&quot;}}
+{&quot;version&quot;:1,&quot;id&quot;:11,&quot;command&quot;:{&quot;op&quot;:&quot;open_offer&quot;,&quot;checkout&quot;:&quot;/work/shop&quot;,&quot;opens&quot;:{&quot;kind&quot;:&quot;run&quot;,&quot;argv&quot;:[&quot;npm&quot;,&quot;run&quot;,&quot;dev&quot;]}}}
+{&quot;version&quot;:1,&quot;id&quot;:12,&quot;command&quot;:{&quot;op&quot;:&quot;editor&quot;,&quot;checkout&quot;:&quot;/work/shop&quot;,&quot;tab&quot;:&quot;TAB_ID&quot;}}
+</code></pre>
+<p>Draw each row's group, icon, name and note. Use <code>side:"left"</code> for the list with agents first. Only after selection, pass the row's <code>opens</code> value unchanged to <code>open_offer</code>. The returned tab can be opened with <code>pane_action</code>. An agent gives a draft with the chosen provider. A terminal has an empty argument vector. Scripts and editors use separate arguments. Never turn a script name into a shell command. A <code>shell</code> offer is a command the person typed, passed as one argument to their interactive shell in this checkout. An interactive prompt follows it.</p>
+<p>A right-side offer with <code>kind:"remote"</code> names a configured SSH machine and a tool (<code>shell</code>, <code>editor</code> or <code>workspace</code>). Return the route stamp unchanged. The backend checks the mapping and shared Git history. The peer needs a matching Mallee installation with New layout enabled. Its editor comes from its own VISUAL or EDITOR setting. The workspace runs the peer's terminal UI in the tab.</p>
+<p>Display the terminal's optional <code>machine</code> even after disconnect. Input is sent only to that terminal. Closing the local SSH tab leaves the peer process running. To stop a process, exit it on the peer. Restarting a disconnected tab reattaches to the same peer session if it still exists. A changed mapping requires a fresh selection.</p>
+<p>The browser methods have the same names and fields. Use one press key for <code>open_offer</code>, including retries. A native client should avoid resubmitting an uncertain start and check the workspace first. The <code>editor</code> result is null unless a Mallee-launched Neovim can report its buffer over its private socket. Otherwise the fields are <code>file</code>, <code>line</code> (one-based) and <code>unsaved</code>. The checkout defaults to the native client's root.</p>
+<h3 id="focus">Focus</h3>
+<p>Read the four ordered choices from the <code>choices</code> field of the <code>pane.focus</code> or <code>workspace.focus</code> action. Each has a stable <code>mode</code>, a display <code>name</code> and a <code>note</code>. Keep the selected mode in this window only. Switching back to Everything preserves terminal sessions.</p>
+<p>For Review, request <code>offers</code> with <code>side:"review"</code> and empty <code>words</code>. Each row represents a changed file still present in the checkout. Pass its <code>opens</code> unchanged to <code>open_offer</code> to start nvim with a read-only comparison against HEAD. Use the <code>editor</code> reply to populate the message's <code>about</code> line. Never derive a line number from the terminal screen.</p>
+<p>New layout includes the optional <code>origin_thread</code> in browser <code>factory_runs</code> results. Match all three fields of the thread key before showing a run's question beside a conversation. Submit only a listed option and the exact question key via <code>factory_answer</code> after an explicit Send answer press. Keep the reason separate from the conversation draft.</p>
+<h3 id="notes-and-designs-in-new-layout">Notes and designs in New layout</h3>
+<p><code>documents</code> takes <code>checkout</code> and an optional <code>thread</code> (a ThreadKey in that checkout). It returns summaries with kind, name, title, version, author (<code>by</code>), time (<code>at</code>) and <code>here</code>. Documents linked to this thread come first. Unlinked documents remain available. A plain folder keeps its own history.</p>
+<p>For a local API connection opened in that folder use <code>note</code> and <code>design</code> with an <code>action</code>. Both accept <code>{"op":"revert","slug":"search","version":1,"base":3}</code> to copy revision 1 forward while revision 3 is current. A stale base fails. Read again and let the writer decide which content to keep.</p>
+<p>The web desk also requires <code>checkout</code> on these calls. It returns the selected revision with history on read. A design preview requested with <code>preview: true</code> gets a separate one-use address per frame, valid for 60 seconds. Load each in a same-origin iframe sandboxed with only <code>allow-same-origin</code>. Request fresh addresses for a new view. The address does not grant access to other versions or to the API.</p>
+<h3 id="reading-an-app-run-with-new-layout">Reading an app run with New layout</h3>
+<p>The client command and the browser method are both called <code>graph</code>. The browser sends just the parameters after removing <code>op</code>. Each request below reads state. Opening a graph does not start, resume or approve anything.</p>
+<pre><code class="language-json">{&quot;op&quot;:&quot;graph&quot;,&quot;of&quot;:{&quot;draft&quot;:{&quot;app&quot;:&quot;repair&quot;,&quot;factory&quot;:&quot;work&quot;}}}
+{&quot;op&quot;:&quot;graph&quot;,&quot;of&quot;:{&quot;before&quot;:{&quot;app&quot;:&quot;repair&quot;,&quot;factory&quot;:&quot;work&quot;,&quot;project&quot;:&quot;/path/to/project&quot;,&quot;record&quot;:&quot;a&quot;,&quot;words&quot;:&quot;Fix&quot;}}}
+{&quot;op&quot;:&quot;graph&quot;,&quot;of&quot;:{&quot;run&quot;:&quot;app-0123456789abcdef&quot;}}
+</code></pre>
+<ul>
+<li><code>draft</code> reads the current shared draft and checks its app ID. Supply <code>factory</code> when the manifest has several workflows.</li>
+<li><code>before</code> accepts a registered project or checkout. An installed app can use an existing record by ID. With a record, leave <code>words</code> empty or pass its title. Without a record the card describes a new task. A repository workflow uses its workflow ID as <code>app</code>. Check <code>gaps</code> before offering Start.</li>
+<li><code>run</code> reads the saved definition and attempts. Draw each group in <code>rows</code> together. Use each step's <code>id</code> for selection and its <code>can</code> list for controls. The attempt's <code>thread</code> is a ThreadKey only when a conversation exists. A retry adds history to the same step. <code>back</code> describes the return paths.</li>
+<li><code>waits</code> is null or a question. Keep its <code>key</code> and <code>seen</code> together. A selection is local until the person sends the answer. <code>ends</code> is the saved outcome when the run is over.</li>
+<li>When New layout is enabled, subscribing to <code>workflows</code> also supplies <code>graph_revisions</code>, a map of run ID to revision. Replace that map on receipt. Reread open runs whose revision changed. After a stream reset, the installed-app list and the revision map are both present.</li>
+</ul>
+<p>Start only after confirmation. Send the same <code>of</code> as the card, its <code>revision</code>, a fresh <code>request</code> and optionally the conversation in that checkout as <code>origin_thread</code>. The browser also requires its outer action key. The result is a graph. A changed card requires another preview. Installed apps use the existing Start action and deduplicate by request ID. Omitting <code>record</code> creates a task with the full text in its goal in the same transaction. A repository workflow accepts <code>branch</code> and <code>choice</code> on the card and checks its preview again at Start. Reconcile an uncertain repository start from the run list before retrying.</p>
+<pre><code class="language-json">{&quot;op&quot;:&quot;graph_start&quot;,&quot;of&quot;:{&quot;before&quot;:{&quot;app&quot;:&quot;repair&quot;,&quot;project&quot;:&quot;/path/to/project&quot;,&quot;words&quot;:&quot;Fix empty search&quot;}},&quot;revision&quot;:&quot;&lt;card revision&gt;&quot;,&quot;request&quot;:&quot;repair-001&quot;}
+</code></pre>
+<p>Use <code>graph_answer</code> only on the separate Send answer action. Send <code>run</code>, the displayed question's <code>key</code> and <code>seen</code>, the choice ID as <code>pick</code>, and <code>reason</code> when required. For the browser, the outer request also needs a unique action key. The nested question key belongs to the question and is distinct from that outer request key. The reply is the updated graph.</p>
+<p>A mismatched change returns “The change is newer than this question. Look again.” An old attempt or an already answered question is also refused. Read the graph again and show its current <code>waits</code> or the decision in <code>answers</code>. Each answer records its source when known. Never replay an old choice on a new question.</p>
+<p>For new installed graphs with New layout enabled, independent agent steps run concurrently. Pausing, continuing, restarting or messaging one step keeps its siblings running. Always use the latest graph revision, even when a different step finished.</p>
+<p>For an individual step send <code>graph_control</code> with the run ID, displayed revision and the exact step and attempt. Offer only actions in <code>can</code>. A step's <code>stop</code> pauses it. Use <code>go_on</code> to continue, <code>start_over</code> for a fresh attempt, or <code>{"message":{"text":"Check spaces too"}}</code> for an agent. If the target changed, refresh and ask before sending again. A confirmed whole-run stop uses <code>{"op":"stop_run"}</code> as the action instead. The response is the new graph.</p>
+<pre><code class="language-json">{&quot;op&quot;:&quot;graph_control&quot;,&quot;run&quot;:&quot;app-0123456789abcdef&quot;,&quot;revision&quot;:&quot;3&quot;,&quot;action&quot;:{&quot;op&quot;:&quot;step&quot;,&quot;step&quot;:&quot;review&quot;,&quot;attempt&quot;:1,&quot;command&quot;:&quot;stop&quot;}}
+</code></pre>
+<p>Read one attempt with <code>story</code> and <code>of: {"kind":"step","run":"app-0123456789abcdef","step":"fix","attempt":1}</code>. Installed agent steps can show their task, targeted messages, live text and saved output without a provider transcript. Refresh while working. Historical runs without an output index may only have the saved result line. A live terminal is available only when the backend advertises it.</p>
+<h3 id="reviewing-an-app-draft-in-new-layout">Reviewing an app draft in New layout</h3>
+<p>Read <code>draft</code> (<code>app_draft</code> on the web). <code>problems</code> lists step, field and words for each issue. An empty step identifies the source as a whole. Use the current revision for each <code>edit</code> (<code>app_edit</code> on the web). Opening another app saves the current work and its undo history. Reopening it returns a fresh revision. On conflict, reload before sending any more edits.</p>
+<p>To import a local app, send <code>{"op":"import","source":"…"}</code> as the edit. Read only the selected mallee.toml as UTF-8, up to 1 MiB. Import validates a new draft and rejects duplicate IDs. It never installs or runs the app.</p>
+<p>Send <code>{"op":"installing","revision":3}</code> before offering Install. Both transports return added, removed, changed and reordered step titles, may_run, may_use, new_permissions and a count of running jobs. This starts nothing. To confirm, send <code>{"op":"edit","revision":3,"edit":{"op":"install"}}</code> with the same revision. An invalid draft or a changed revision prevents installation.</p>
+<p>Use <code>edit</code> with a factory ID and one of these operations. The first addition in a blank app makes the factory and links its page.</p>
+<ul>
+<li><code>{"op":"add_step","factory":"work","kind":"agent","at":"end"}</code></li>
+<li><code>{"op":"move_step","factory":"work","step":"worker-2","at":{"beside":"worker-3"}}</code></li>
+<li><code>{"op":"set_step","factory":"work","step":"worker-1","field":"name","value":"Plan"}</code></li>
+<li><code>{"op":"remove_step","factory":"work","step":"worker-2"}</code></li>
+</ul>
+<p>A position can also be <code>{"before":"id"}</code> or <code>{"after":"id"}</code>. Set name, owner, text or back. Use assign for agents. A decision is kind <code>decision</code>. Show notes about removed references. Read graph with <code>of: {draft: {app, factory}}</code> to draw the rows.</p>
+<p>Send <code>suggest</code> with revision and words to get id, words, edits, rows and back. Only the current process holds the last 16 suggestions. Discard by leaving it unapplied. Send <code>apply</code> with that id to save one edit and receive the updated draft. Both calls are also available under those names on the web. Applying never installs. Ask again if the draft changed.</p>
+<p>For a command step, add kind <code>command</code>, then set its <code>text</code> to a program and arguments. Until the command is filled in, the draft has a problem and cannot install. <code>installing.may_run</code> lists the command lines. Show them and the selected checkout from the start card before calling <code>graph_start</code> with the matching revision. The older record start action cannot run commands. Simulation and installation never launch them.</p>
+<h3 id="inbox-and-tasks-in-new-layout">Inbox and tasks in New layout</h3>
+<p><code>{"op":"inbox"}</code> lists outstanding questions across registered projects, oldest first. Use the opaque id to identify an entry. A run decision uses its AskKey. Open the step by run and step when present, otherwise open the thread. Answer there using the current question, then read the list again. The title may contain private text. Keep it inside Mallee.</p>
+<p><code>{"op":"tasks","checkout":"/path/to/project"}</code> returns ordered board rows with group, thread and run. Send <code>{"op":"task","checkout":"/path/to/project","action":{"op":"add_task","what":"Check the result"}}</code> to add one. The other actions are <code>take_task</code> with n and a current pane target, <code>done</code> with n and result, and <code>reopen_task</code> with n. Read tasks after a change. The same action names work under workspace for the current checkout. Web methods inbox, tasks and task use the same fields without the outer op. Use a fresh key per task change.</p>
+<h3 id="usage-in-new-layout">Usage in New layout</h3>
+<p>Read <code>{"op":"usage","days":7,"by":["agent"]}</code> for the available count while the local index updates. Group by agent, project, model, day or thread. The totals use the CLI's prices. <code>used</code> takes a ThreadKey in thread and returns that conversation's input (including cached tokens) and output. Unknown counts are null.</p>
+<p><code>{"op":"limits","agent":"grok","ask":false}</code> reads saved limits. Only after a person presses Ask, send ask true for agy, grok or opencode. It runs only the selected provider. The browser requires a live session and a key per limits request. A missing percentage is unknown. The agent remains available.</p>
+<h3 id="persistent-popups-in-new-layout">Persistent popups in New layout</h3>
+<p><code>popups</code> takes checkout and returns the name, hint, origin (from), trusted flag and open tab ID for each popup. Send <code>popup</code> with checkout, name and agent. A reply of kind confirm includes question and sha256. Cancel sends nothing. Only after user confirmation, repeat the request with that exact sha256 as trust and a new request key. Changed bytes return another confirmation.</p>
+<p>A reply of kind terminal contains a tab. Attach to its ID as for a normal terminal. Detaching leaves the process running. Opening the same name returns it again. Only one popup can run per checkout and it is omitted from the ordinary terminal list. Closing the popup ends the session. A browser must use a live local stream and a separate action key for each press.</p>
+<h3 id="news-and-focus-in-new-layout">News and focus in New layout</h3>
+<p>Send <code>{"op":"looks","thread":"&lt;id&gt;"}</code> on focus and when the visible conversation changes. Use the ID from the thread tab, or the run ID for a run or a step. An empty string means a focused page without a thread. Omit thread on blur. A late blur never steals focus. Keep one API session per window.</p>
+<p>Subscribe to <code>notifications</code> for live changes. Its <code>notifications</code> update still lists pending prompts. A <code>news</code> update contains new events only, never a reset or reconnect backlog. Each event carries id, what (asks, failed or done), who, title, project, opens (a tab) and at (Unix seconds). Use id for deduplication. Open the tab to read the current prompt before answering. The first observation is quiet. For a request/reply session or browser stream, call <code>news</code> periodically on the same session instead. The first call establishes the baseline.</p>
+<p>Only the last active window gets the event. A displayed thread, a muted thread or a helper finishing stays quiet. A helper asking still counts. A run question has the Inbox ID and opens its step. Keep title inside Mallee. For an outside notification use only who and the event kind, and only if notices.out is on.</p>
+<p>With New layout on, usage includes the askable provider names and a reason for each missing limit, even before the first count. Render Ask only for those names.</p>
+<h3 id="settings-machines-and-find">Settings, machines and Find</h3>
+<p>Use <code>{"op":"settings","words":"sidebar"}</code> for matching rows, or omit words for all five pages. Present the label of each choice but send its value as a string, for example <code>{"op":"set","id":"canvas.tools","value":"expanded"}</code>. Each edit uses the latest file under a writer lock. <code>undo_setting</code> restores the previous file only while the saved version still matches. Each reply carries pages, problem and can_undo. Keep displaying the last working values when problem is set. Read again when settings_revision changes on the workspace topic.</p>
+<p>A workspace lists machines with name, answers, since (Unix seconds when the machine stopped answering), projects and thread keys. The first machine is local. While a probe is pending a new machine has no since time. Keep cached rows readable when it goes away. The workspace remote_worktrees action returns the current snapshot without waiting for SSH in New layout.</p>
+<p>Send <code>find</code> with words, place (the same context as actions) and limit. Each row opens a tab or names an action. Show blocked instead of running a disabled action. While pending is true, repeat the same request on the same connection for additional rows. The previous rows stay in order. A different search replaces this one. Start with an empty string for the current context.</p>
+<p>A rejected command may include kind (offline, signed_out, gone, limit, conflict, not_allowed, full or broken) and undo, a sentence describing a confirmed outcome. Missing undo does not guarantee a write was rolled back. Keep unsent text and check the state before retrying.</p>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/commands/"><small>Previous</small>Commands</a><a class="next" href="/docs/efficiency/"><small>Next</small>Subscription usage</a></nav>
+<p class="fine"><a href="https://github.com/built-by-koalas/mallee/blob/main/docs/client-api.md">Edit this page on GitHub</a></p>
+</main>
+<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#first-connection">First connection</a></li><li><a href="#standalone-agents-and-terminals">Standalone agents and terminals</a></li><li><a href="#workflows">Workflows</a></li><li><a href="#streaming-clients">Streaming clients</a></li></ul></aside>
+</div>
+<script src="/assets/docs.js?v=643750bf" defer></script>
+</body>
+</html>

@@ -20,11 +20,19 @@
 <aside class="docs-nav" aria-label="Docs">
 <input class="docs-search" type="search" placeholder="Search docs  /" aria-label="Search docs">
 <ol class="docs-results" hidden></ol>
-<nav><p class="nav-group">Getting started</p><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/install/">Install</a></li><li><a href="/docs/getting-started/">Your first change</a></li></ul><p class="nav-group">Concepts</p><ul><li><a href="/docs/concepts/">How mallee works</a></li></ul><p class="nav-group">Use cases</p><ul><li><a href="/docs/fix-a-bug/">Fix a bug</a></li><li><a href="/docs/parallel-work/">Several things at once</a></li><li><a href="/docs/compare-agents/">Compare two agents</a></li><li><a href="/docs/stacked-changes/">Stacked changes</a></li><li><a href="/docs/review-a-pull-request/">Review a pull request</a></li><li><a href="/docs/dev-servers/">Keep a dev server running</a></li><li><a href="/docs/pick-up-later/">Pick up where you left off</a></li><li><a href="/docs/work-on-a-server/">Work on a server</a></li></ul><p class="nav-group">Guides</p><ul><li><a href="/docs/conversations/">Conversations</a></li><li><a href="/docs/worktrees/">Worktrees and stacks</a></li><li><a href="/docs/review/">Review</a></li><li><a href="/docs/jobs/">Jobs and popups</a></li><li><a href="/docs/browser/" aria-current=page>In the browser</a></li><li><a href="/docs/remote/">Other machines</a></li><li><a href="/docs/customize/">Customize</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="/docs/keys/">Keys</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/files/">Files</a></li></ul><p class="nav-group">Help</p><ul><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></nav>
+<nav><p class="nav-group">Getting started</p><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/install/">Install</a></li><li><a href="/docs/getting-started/">Your first change</a></li></ul><p class="nav-group">Concepts</p><ul><li><a href="/docs/concepts/">How mallee works</a></li></ul><p class="nav-group">Use cases</p><ul><li><a href="/docs/fix-a-bug/">Fix a bug</a></li><li><a href="/docs/parallel-work/">Several things at once</a></li><li><a href="/docs/compare-agents/">Compare two agents</a></li><li><a href="/docs/stacked-changes/">Stacked changes</a></li><li><a href="/docs/review-a-pull-request/">Review a pull request</a></li><li><a href="/docs/dev-servers/">Keep a dev server running</a></li><li><a href="/docs/pick-up-later/">Pick up where you left off</a></li><li><a href="/docs/work-on-a-server/">Work on a server</a></li></ul><p class="nav-group">Guides</p><ul><li><a href="/docs/conversations/">Conversations</a></li><li><a href="/docs/worktrees/">Worktrees and stacks</a></li><li><a href="/docs/review/">Review</a></li><li><a href="/docs/jobs/">Jobs and popups</a></li><li><a href="/docs/browser/" aria-current=page>In the browser</a></li><li><a href="/docs/apps/">Apps and workflows</a></li><li><a href="/docs/remote/">Other machines</a></li><li><a href="/docs/customize/">Customize</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="/docs/keys/">Keys</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/client-api/">Client API</a></li><li><a href="/docs/efficiency/">Subscription usage</a></li><li><a href="/docs/protocol/">Agent connections</a></li><li><a href="/docs/files/">Files</a></li></ul><p class="nav-group">Help</p><ul><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></nav>
 </aside>
 <main class="docs-body">
 <h1 id="mallee-in-the-browser">Mallee in the browser</h1>
 <p>Read your threads, write to your agents and answer their questions in a browser on this computer. It's the same work as in the terminal: the same projects, the same threads, the same agents. You can have a thread open in both at once.</p>
+<h2 id="new-layout">New layout</h2>
+<p>With <a href="/docs/customize/#new-layout">New layout</a> enabled, open a thread on the left and tools such as <strong>Machines</strong>, <strong>Changes</strong> or <strong>Tasks</strong> on the right. Use <strong>Ctrl+K</strong> to search. On a phone, use <strong>Back to the agent</strong> to return from tools.</p>
+<p><img alt="The first reply in an ordinary folder in Chrome, using a pretend agent" src="/assets/screens/frame-answer.png?v=1a4d165b" /></p>
+<p>If the stream disconnects, the draft stays in the box. Reconnecting does not send it. If the server version changes, use <strong>Reload</strong> when you’re ready. If a send was already in progress, check the conversation before sending again.</p>
+<h3 id="local-and-remote-tabs">Local and remote tabs</h3>
+<p>Use <strong>Add to Tools</strong> to open a terminal beside a thread. To work on a <a href="/docs/remote/">configured machine</a>, search for its name. <strong>Terminal</strong> opens its shell, <strong>Editor</strong> starts its configured editor and <strong>Mallee</strong> runs its terminal interface inside the tab. You can mix these tabs with local ones. Check the machine name before typing. In a remote Mallee tab, press <strong>Ctrl+Q</strong> twice to send one <strong>Ctrl+Q</strong> to the peer.</p>
+<p>Both machines need Mallee 0.7 and New layout enabled. The selected project must have a Git checkout with shared history on the peer. If the paths differ, set the mapping with <code>mallee machine map</code>. After a connection drops, choose <strong>Run again</strong> to reconnect to a surviving process. Changing the destination requires a fresh selection. Closing a local tab disconnects the SSH session. To end the remote process, exit it first.</p>
+<p>Switching layouts updates open clients. Finish editing a note, design or workflow to let a pending switch complete.</p>
 <h2 id="open-it">Open it</h2>
 <p>In a terminal:</p>
 <pre><code class="language-sh">mallee web
@@ -60,6 +68,12 @@
 <li><strong>Switch between light and dark</strong> at the foot of the list.</li>
 </ul>
 <p>If you have no agent or no project yet, the page leads you through it.</p>
+<h2 id="run-a-command-beside-a-thread">Run a command beside a thread</h2>
+<p>Select <strong>Terminal</strong> below a local thread or its changes, or press <strong>Ctrl + backtick</strong>. The shell starts in the thread’s folder. Type commands there to run them yourself. The agent receives none of those keystrokes. <strong>Ctrl+C</strong> interrupts the foreground command.</p>
+<p>Use <strong>+</strong> for another terminal. Each numbered tab has its own shell and shows the command running in it. Collapse the panel to read the thread or choose <strong>Expand</strong> for more space.</p>
+<p>A private tmux server keeps the tabs for this folder running when you switch threads, close the browser or stop Mallee web. Reopen <strong>Terminal</strong> in the same folder to reconnect. Choose <strong>×</strong> and <strong>End shell</strong> to end the selected tab, or type <code>exit</code>. If the active shell ends, select another tab to resume typing. A machine restart ends these sessions.</p>
+<p>In the terminal app, open the same local folder and press <strong>Ctrl+Q</strong> then <strong>Enter</strong>. Select <strong>shared 1</strong>, <strong>shared 2</strong> or another tab and press <strong>Enter</strong>. Press <strong>s</strong> in that list to create a shared terminal. The command palette also offers <strong>New shared terminal</strong>. Both clients see the same screen and send input to the same shell. Press <strong>F12</strong> to return from inline typing or <strong>Ctrl+** from a full-screen terminal. Closing a shared tab in the TUI detaches it. </strong>Ctrl+Q<strong> then </strong>Shift+C** still creates a private shell.</p>
+<p>Anyone with access to your authenticated browser session can run commands with your user permissions, including through an SSH tunnel. Keep the address and session private.</p>
 <h2 id="messages-that-wait">Messages that wait</h2>
 <p>A message sent with <strong>Send when done</strong> goes out by itself when the agent is done, as long as a browser window has that thread open. Don't want it any more? Take it back with the <strong>×</strong> beside it: its words go back into the message box.</p>
 <p>Sometimes it waits for you:</p>
@@ -81,8 +95,8 @@
 <li><strong>Two questions at once, or the same one again.</strong> Mallee may not know which one your answer would reach. If two helpers ask at the same time, the card can say after 5 seconds: "Answer this one in claude's own terminal. It can't be answered here." If the same question comes again right after your answer, the card opens once the agent has taken that answer.</li>
 </ul>
 <p>To get there, open a terminal and run <code>mallee</code>. Choose the thread in the list, then <strong>Answer in Terminal</strong>.</p>
-<h2 id="not-in-the-browser">Not in the browser</h2>
-<p>These are in the terminal app:</p>
+<h2 id="limits-of-the-default-browser-layout">Limits of the default browser layout</h2>
+<p>The default browser layout has fewer controls than the terminal app. New layout adds settings, reviews, documents, workflows and remote tools.</p>
 <ul>
 <li>Changing the mode of codex, pi or a helper</li>
 <li>Mallee's own commands, such as <code>/review</code> or <code>/fork</code>. The browser doesn't send these to the agent: it says so, and you keep your words. A skill of your own with the same name can't be called from the browser either. The agent's own commands, such as <code>/compact</code>, you can type; there is no menu for all of them.</li>
@@ -91,10 +105,10 @@
 <li>Memory</li>
 <li>Commenting on a thread's changes. In the browser you can read them.</li>
 <li>Pictures and attachments</li>
-<li>Shells, jobs and dev servers</li>
+<li>Managing jobs and dev servers</li>
 <li>Notes, designs and factory runs</li>
 <li>Layout, keys and other settings</li>
-<li>Threads on <a href="/docs/remote/">other machines</a></li>
+<li>Working directly in a remote workspace. In New layout, open a machine tab as described above.</li>
 </ul>
 <h2 id="good-to-know">Good to know</h2>
 <ul>
@@ -120,10 +134,10 @@
 <dt><strong>"Another message has just gone there. Send it again in a moment."</strong></dt>
 <dd>Someone wrote to the same agent from another mallee less than 3 seconds ago, for example you in the terminal. Yours wasn't sent. Try again.</dd>
 </dl>
-<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/jobs/"><small>Previous</small>Jobs and popups</a><a class="next" href="/docs/remote/"><small>Next</small>Other machines</a></nav>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/jobs/"><small>Previous</small>Jobs and popups</a><a class="next" href="/docs/apps/"><small>Next</small>Apps and workflows</a></nav>
 <p class="fine"><a href="https://github.com/built-by-koalas/mallee/blob/main/docs/browser.md">Edit this page on GitHub</a></p>
 </main>
-<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#open-it">Open it</a></li><li><a href="#stop-it">Stop it</a></li><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#messages-that-wait">Messages that wait</a></li><li><a href="#what-you-answer-in-the-terminal">What you answer in the terminal</a></li><li><a href="#not-in-the-browser">Not in the browser</a></li><li><a href="#good-to-know">Good to know</a></li><li><a href="#problems">Problems</a></li></ul></aside>
+<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#new-layout">New layout</a></li><li><a href="#open-it">Open it</a></li><li><a href="#stop-it">Stop it</a></li><li><a href="#what-you-can-do">What you can do</a></li><li><a href="#run-a-command-beside-a-thread">Run a command beside a thread</a></li><li><a href="#messages-that-wait">Messages that wait</a></li><li><a href="#what-you-answer-in-the-terminal">What you answer in the terminal</a></li><li><a href="#limits-of-the-default-browser-layout">Limits of the default browser layout</a></li><li><a href="#good-to-know">Good to know</a></li><li><a href="#problems">Problems</a></li></ul></aside>
 </div>
 <script src="/assets/docs.js?v=643750bf" defer></script>
 </body>

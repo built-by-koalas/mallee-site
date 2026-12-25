@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mallee 0.7.0 — timeline</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=a80958ce" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=bcc06598">
+<meta property="og:title" content="mallee 0.7.0">
+<meta property="og:description" content="Build workflows and run them in the terminal or browser.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=4f49023b">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=2d7fc720">
+</head>
+<body class="page">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=9e2e2e20" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<main class="doc">
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
+<article class="log">
+  <div class="when">Dec 25, 2026<b>v0.7.0</b></div>
+  <h1>Build workflows and run them in the terminal or browser</h1>
+  <p>Mallee now lets you build a workflow, watch agents carry it out and review the result from the terminal or Chrome. You can also build your own client against the same Rust backend.</p>
+<h3>Try the new workspace</h3>
+<p><strong>New layout starts off.</strong> Turn it on in Settings under Window or run <code>mallee layout set new-layout true</code>. The terminal and Chrome follow the change without a restart. If an editor has unsaved changes, save or discard them to finish switching. Run <code>mallee layout set new-layout false</code> to go back.</p>
+<ul>
+<li>Keep conversations on the left and tools on the right. Split a pane, zoom a conversation or close the tools to give your draft more room. Mallee remembers open tabs by folder.</li>
+<li>Press <strong>Ctrl+K</strong> to find threads, notes, runs and actions. <strong>Ctrl+Z</strong> opens the workspace menu and <strong>Ctrl+Q</strong> opens the pane menu. Customize the shared shortcuts in <code>keys.toml</code> and check them with <code>mallee keys check</code>.</li>
+<li>Review a diff and comment on individual lines beside the conversation. Open notes and designs there too. A thread can refer to the revision you reviewed even after someone edits the document.</li>
+<li>Use Inbox to find waiting questions, check a task or follow a notice back to its source. Search Settings and undo the last change without leaving your work. If a settings save fails, you can retry it. Mallee preserves the previous undo record or tells you where to find the backup if recovery fails.</li>
+<li>Start a conversation in the current folder or give the agent a separate Git worktree. Choose the agent and model before you send the first message.</li>
+<li>When you stop a turn, choose <strong>Continue</strong> to resume. If the agent exits early, inspect the last terminal output before choosing <strong>Go on</strong>. In the terminal, F6 shows that output when available and F5 continues when your composer and queue are empty.</li>
+<li>If the connection drops, the draft stays in the composer. Reconnecting leaves it there until you send it. When a folder moves, you can open its new location separately and keep the original conversation readable.</li>
+</ul>
+<h3>Build a workflow</h3>
+<p>Start with Engineering, Research or Gatherly. Edit a draft, give it sample input and simulate the steps before installing it. Installing saves a version of the definition. Review the permissions before granting access.</p>
+<p>Choose an agent per step. For example, Claude can draft an event announcement and Codex can edit it before you decide whether to use it. Watch the text arrive and inspect the running steps on the graph. Independent steps can run together. A step that needs both results waits for both to finish. Approvals apply to the attempt you reviewed.</p>
+<p>Review the evidence for each decision and send a step back for another attempt if needed. A second answer to an old approval cannot advance a newer attempt. Gatherly can work in a folder without Git. Saving an approved result to a file is a separate action.</p>
+<p>See the <a href="https://github.com/built-by-koalas/mallee/blob/v0.7.0/docs/apps.md">app guide</a> for installing a local app, editing a draft and trying it with sample data.</p>
+<h3>Keep terminals running</h3>
+<p>Open a shell tab in an authenticated local browser session or in the terminal. You can disconnect and return to the same running shell. A browser with shell access can run commands as your user. Keep that session private. Closing the browser leaves the shell running. After a shell exits, select the next terminal explicitly so your typing goes to the intended process.</p>
+<h4>Mix local and remote tabs</h4>
+<p>In <strong>Add to Tools</strong>, search for the name of a configured SSH machine. Open <strong>Terminal</strong>, <strong>Editor</strong> or <strong>Mallee</strong> on that machine alongside local tabs. The machine name stays visible so you can check where you’re typing. Editor opens the peer’s configured editor. Mallee opens its terminal interface inside the tab.</p>
+<p>Both machines need Mallee 0.7 with New layout enabled. The remote folder must be a Git checkout with shared history. Use <code>mallee machine map</code> when paths differ. If the connection drops, use <strong>Run again</strong> to reconnect to a surviving process. A changed machine mapping requires you to choose the destination again. Closing the local tab disconnects it. Exit the remote program first if you want it to stop.</p>
+<h3>Track usage and hand off work</h3>
+<p>Usage separates cache reads and writes, shows which replies have measurements and identifies where quota information came from. Project rules can limit which subscriptions helpers use. A task can reuse a matching idle helper or hand a short brief to another agent. Check the evidence behind a compact report before approving the next step.</p>
+<h3>Build a client</h3>
+<p>Run <code>mallee api</code> from a workspace for versioned JSON requests over standard input and output. Clients can follow live updates, reconnect with a cursor and request a fresh snapshot if older events have expired. The same backend serves multiple local clients over JSON-RPC and authenticated loopback WebSockets. Clients can start a standalone agent, watch terminal output, respond to prompts, review changes and follow jobs or document revisions. Only give trusted local clients access. See the <a href="https://github.com/built-by-koalas/mallee/blob/v0.7.0/docs/client-api.md">client API guide</a>.</p>
+<h3>Other changes</h3>
+<ul>
+<li>Experimental ACP, Codex app server and Claude stream connections for local threads remain opt-in. Permission cards show the command and working folder. Edit cards check that the file matches the pending call.</li>
+<li>A newly displayed question waits for a fresh keypress. Escape no longer carries over from the previous answer.</li>
+<li>The team page adds thread creation, invitations and reader code confirmation. Post times use the writer’s clock.</li>
+</ul>
+<p><a href="https://github.com/built-by-koalas/mallee/compare/v0.6.5...v0.7.0">Full commit history since 0.6.5</a></p>
+<p>The macOS downloads are not notarized by Apple.</p>
+  <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.7.0">Download v0.7.0</a></p>
+</article>
+</main>
+<footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
+</body>
+</html>

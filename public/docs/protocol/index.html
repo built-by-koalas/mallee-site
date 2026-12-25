@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent connections — mallee docs</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=a80958ce" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=bcc06598">
+<meta property="og:title" content="Agent connections — mallee docs">
+<meta property="og:description" content="Run many coding agents, and see which one needs you.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=4f49023b">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=2d7fc720">
+</head>
+<body class="page docs">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=9e2e2e20" alt="" class="av-k"> mallee</a><span class="gap"></span><a class="acc" aria-current="page" href="/docs/">Docs</a><a href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<div class="docs-grid">
+<aside class="docs-nav" aria-label="Docs">
+<input class="docs-search" type="search" placeholder="Search docs  /" aria-label="Search docs">
+<ol class="docs-results" hidden></ol>
+<nav><p class="nav-group">Getting started</p><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/install/">Install</a></li><li><a href="/docs/getting-started/">Your first change</a></li></ul><p class="nav-group">Concepts</p><ul><li><a href="/docs/concepts/">How mallee works</a></li></ul><p class="nav-group">Use cases</p><ul><li><a href="/docs/fix-a-bug/">Fix a bug</a></li><li><a href="/docs/parallel-work/">Several things at once</a></li><li><a href="/docs/compare-agents/">Compare two agents</a></li><li><a href="/docs/stacked-changes/">Stacked changes</a></li><li><a href="/docs/review-a-pull-request/">Review a pull request</a></li><li><a href="/docs/dev-servers/">Keep a dev server running</a></li><li><a href="/docs/pick-up-later/">Pick up where you left off</a></li><li><a href="/docs/work-on-a-server/">Work on a server</a></li></ul><p class="nav-group">Guides</p><ul><li><a href="/docs/conversations/">Conversations</a></li><li><a href="/docs/worktrees/">Worktrees and stacks</a></li><li><a href="/docs/review/">Review</a></li><li><a href="/docs/jobs/">Jobs and popups</a></li><li><a href="/docs/browser/">In the browser</a></li><li><a href="/docs/apps/">Apps and workflows</a></li><li><a href="/docs/remote/">Other machines</a></li><li><a href="/docs/customize/">Customize</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="/docs/keys/">Keys</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/client-api/">Client API</a></li><li><a href="/docs/efficiency/">Subscription usage</a></li><li><a href="/docs/protocol/" aria-current=page>Agent connections</a></li><li><a href="/docs/files/">Files</a></li></ul><p class="nav-group">Help</p><ul><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></nav>
+</aside>
+<main class="docs-body">
+<h1 id="threads-without-a-terminal-pane">Threads without a terminal pane</h1>
+<p><strong>Off by default for every agent, including Claude.</strong> Ordinary threads start in terminal panes. Claude’s existing stream is available by explicit opt-in for local helpers. The new ACP and codex connections remain gated even when listed in <code>tui.toml</code>. The following describes development tests.</p>
+<p>The experimental connection uses JSON-RPC over stdio for ACP v1 (grok, opencode and agy) and the codex app server. Claude uses stream-json. A local thread has its own process group and stream directory. Remote threads and pi use panes.</p>
+<h2 id="stand-in-measurements">Stand-in measurements</h2>
+<p>Measured on 8-CPU Linux containers against tmux panes using a made-up <strong>stand-in agent</strong> (Python, release build of <code>062-acp</code>, one run per setup; real agents' own startup and thinking time come on top):</p>
+<table>
+<thead>
+<tr>
+<th>One thread (median, stand-in agent)</th>
+<th>Pane</th>
+<th>Protocol (watched home)</th>
+<th>Protocol (polled home)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start → first words readable</td>
+<td>1651 ms</td>
+<td>64 ms</td>
+<td>226 ms</td>
+</tr>
+<tr>
+<td>Message sent → agent has it</td>
+<td>121 ms</td>
+<td>12 ms</td>
+<td>95 ms</td>
+</tr>
+<tr>
+<td>Agent replied → readable</td>
+<td>9 ms</td>
+<td>8 ms</td>
+<td>6 ms</td>
+</tr>
+<tr>
+<td>Answer pressed → agent has it</td>
+<td>not measured</td>
+<td>14 ms</td>
+<td>77 ms</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>100 threads (stand-in agent)</th>
+<th>Pane</th>
+<th>Protocol (watched home)</th>
+<th>Protocol (polled home)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mallee sub list --all</code> (at rest / 8 at work)</td>
+<td>853 / 899 ms</td>
+<td>155 / 170 ms</td>
+<td>168 / 182 ms</td>
+</tr>
+<tr>
+<td>CPU at rest, nothing looking</td>
+<td>0.0%</td>
+<td>0.0%</td>
+<td>1.3%</td>
+</tr>
+<tr>
+<td>CPU, 8 at work, nothing looking</td>
+<td>2.4%</td>
+<td>0.5%</td>
+<td>1.9%</td>
+</tr>
+<tr>
+<td>CPU at rest, Mallee's screen open</td>
+<td>9.4%</td>
+<td>9.5%</td>
+<td>14.0%</td>
+</tr>
+<tr>
+<td>CPU, 8 at work, Mallee's screen open</td>
+<td>10.3%</td>
+<td>10.1%</td>
+<td>14.8%</td>
+</tr>
+<tr>
+<td>Processes (100 are the agents)</td>
+<td>101</td>
+<td>300</td>
+<td>300</td>
+</tr>
+<tr>
+<td>Memory without the agents (PSS)</td>
+<td>5 MB</td>
+<td>23 MB</td>
+<td>23 MB</td>
+</tr>
+</tbody>
+</table>
+<p>A watched home uses filesystem notifications. On a polled home the holder checks for changes periodically. The faster starts came with more processes and higher memory use in these tests.</p>
+<h2 id="reviewing-a-request">Reviewing a request</h2>
+<p>The experimental cards use the agent’s structured request. Check the command, working folder, reason when supplied, and any file changes. Choose an answer explicitly. A request that changes needs a fresh review.</p>
+<p>Incomplete requests, unsupported actions and some mode changes can only be refused. A generic request with all fields visible may allow a single use. Secret questions from codex offer Skip. A card can only cover actions the agent actually asks about. In development trials, Grok sometimes ran commands and wrote files without asking.</p>
+<h2 id="moving-a-test-thread">Moving a test thread</h2>
+<p>When an experimental thread is idle, <code>mallee sub terminal &lt;name&gt;</code> requests an interactive terminal. Where supported, <code>mallee sub back &lt;name&gt;</code> requests a return to the protocol. The gate still applies. Use <code>mallee sub read</code> for a thread with no terminal screen.</p>
+<p>Support varies by agent. In particular, agy cannot resume a held mode over ACP, and the local bridge socket can prevent opening a codex terminal. A successful test with a stand-in does not establish how a real agent handles permissions.</p>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/efficiency/"><small>Previous</small>Subscription usage</a><a class="next" href="/docs/files/"><small>Next</small>Files</a></nav>
+<p class="fine"><a href="https://github.com/built-by-koalas/mallee/blob/main/docs/protocol.md">Edit this page on GitHub</a></p>
+</main>
+<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#stand-in-measurements">Stand-in measurements</a></li><li><a href="#reviewing-a-request">Reviewing a request</a></li><li><a href="#moving-a-test-thread">Moving a test thread</a></li></ul></aside>
+</div>
+<script src="/assets/docs.js?v=643750bf" defer></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps and workflows — mallee docs</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=a80958ce" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=bcc06598">
+<meta property="og:title" content="Apps and workflows — mallee docs">
+<meta property="og:description" content="Run many coding agents, and see which one needs you.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=4f49023b">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=2d7fc720">
+</head>
+<body class="page docs">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=9e2e2e20" alt="" class="av-k"> mallee</a><span class="gap"></span><a class="acc" aria-current="page" href="/docs/">Docs</a><a href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<div class="docs-grid">
+<aside class="docs-nav" aria-label="Docs">
+<input class="docs-search" type="search" placeholder="Search docs  /" aria-label="Search docs">
+<ol class="docs-results" hidden></ol>
+<nav><p class="nav-group">Getting started</p><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/install/">Install</a></li><li><a href="/docs/getting-started/">Your first change</a></li></ul><p class="nav-group">Concepts</p><ul><li><a href="/docs/concepts/">How mallee works</a></li></ul><p class="nav-group">Use cases</p><ul><li><a href="/docs/fix-a-bug/">Fix a bug</a></li><li><a href="/docs/parallel-work/">Several things at once</a></li><li><a href="/docs/compare-agents/">Compare two agents</a></li><li><a href="/docs/stacked-changes/">Stacked changes</a></li><li><a href="/docs/review-a-pull-request/">Review a pull request</a></li><li><a href="/docs/dev-servers/">Keep a dev server running</a></li><li><a href="/docs/pick-up-later/">Pick up where you left off</a></li><li><a href="/docs/work-on-a-server/">Work on a server</a></li></ul><p class="nav-group">Guides</p><ul><li><a href="/docs/conversations/">Conversations</a></li><li><a href="/docs/worktrees/">Worktrees and stacks</a></li><li><a href="/docs/review/">Review</a></li><li><a href="/docs/jobs/">Jobs and popups</a></li><li><a href="/docs/browser/">In the browser</a></li><li><a href="/docs/apps/" aria-current=page>Apps and workflows</a></li><li><a href="/docs/remote/">Other machines</a></li><li><a href="/docs/customize/">Customize</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="/docs/keys/">Keys</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/client-api/">Client API</a></li><li><a href="/docs/efficiency/">Subscription usage</a></li><li><a href="/docs/protocol/">Agent connections</a></li><li><a href="/docs/files/">Files</a></li></ul><p class="nav-group">Help</p><ul><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></nav>
+</aside>
+<main class="docs-body">
+<h1 id="local-apps">Local apps</h1>
+<p>From a checkout, try the two-page Notebook.</p>
+<pre><code class="language-sh">mallee apps inspect examples/apps/notebook
+mallee apps install examples/apps/notebook --grant
+mallee apps list
+</code></pre>
+<p>Open Apps in the sidebar. In the terminal, use left and right to switch apps and Tab to switch pages. The browser address for Reports is /apps/notebook/reports.</p>
+<p>An app folder contains a regular mallee.toml. Version 1 uses lowercase letters, digits, underscores and hyphens in IDs. The entry names a page. Inspect the permissions before granting them. Installation snapshots the definition without running it. Changes take effect with <code>mallee apps update &lt;folder&gt; --grant</code>. A missing folder does not break the installed snapshot.</p>
+<p><code>mallee apps remove notebook</code> hides the app. The registry and private state live in apps.sqlite under the Mallee configuration directory. Reinstall from the original path to reconnect. Give a copy its own ID and folder for a fresh installation. Share only the definition.</p>
+<h2 id="record-workflows">Record workflows</h2>
+<p>The public Rust SDK lives in <code>mallee::apps</code>. Open a Registry and call read(app) for a Snapshot, or act(app, Action) for a mutation returning the updated snapshot. Each record has an id, title, named text fields, version and independent runs. A run keeps its own input, factory, events, artifact revisions and decisions. The host resolves the installed app and permissions on every call. Only the host Inbox can answer a question.</p>
+<p>Try this without a repository. The following commands use jq to carry the preview stamp and run ID between calls.</p>
+<pre><code class="language-sh">mallee apps install examples/apps/brief --grant
+mallee apps act brief '{&quot;op&quot;:&quot;create&quot;,&quot;id&quot;:&quot;topic&quot;,&quot;title&quot;:&quot;Launch&quot;,&quot;fields&quot;:{&quot;notes&quot;:&quot;The team met Monday.&quot;}}'
+stamp=$(mallee apps preview brief topic summarize | jq -r .stamp)
+run=$(mallee apps act brief &quot;{\&quot;op\&quot;:\&quot;start\&quot;,\&quot;id\&quot;:\&quot;topic\&quot;,\&quot;factory\&quot;:\&quot;summarize\&quot;,\&quot;request\&quot;:\&quot;first\&quot;,\&quot;stamp\&quot;:\&quot;$stamp\&quot;}&quot; | jq -r '.records[0].runs[0].run.id')
+mallee apps act brief &quot;{\&quot;op\&quot;:\&quot;submit\&quot;,\&quot;id\&quot;:\&quot;topic\&quot;,\&quot;run\&quot;:\&quot;$run\&quot;,\&quot;revision\&quot;:1,\&quot;output\&quot;:\&quot;The team met Monday. Source: minutes\&quot;}&quot;
+mallee apps read brief
+</code></pre>
+<p>Open Inbox to approve, send back with a reason or stop. Use <code>mallee apps events brief</code> to follow snapshots. Reconnect by reading the latest snapshot and following revisions. Reuse a start request ID only when retrying that exact start. Refresh a rejected preview, record version or worker revision before deciding whether to retry. Update takes the full record fields, title, id and current version. Stop takes the record id and run ID.</p>
+<p>A compose step produces a text artifact using {title}, {source}, {previous} and {feedback}. A require step checks for literal text in the latest artifact and can return to a previous step at most twice automatically. A worker step persists a pending task for an external worker to read and submit by revision. It never runs a shell command from the manifest. A review step pauses for a person. Immediate steps commit together, so closing the client between requests leaves no partial work. A worker can continue independently of the page. The SDK does not automatically launch a model for a role name.</p>
+<h2 id="running-an-agent">Running an agent</h2>
+<p>Use a signed-in Claude Code CLI with support for safe mode. To have Claude design an app, open Apps → Build an app and run this from another terminal on the same host.</p>
+<pre><code class="language-sh">mallee apps design 'Create a reading desk with a Claude summarizer and a human review step.'
+</code></pre>
+<p>This sends the current draft source and request to Claude. Mallee validates the returned TOML and saves it only if the draft revision still matches. Inspect the updated preview before installing. Undo restores the previous source.</p>
+<p>Choose an agent for each worker step in the browser builder, or press <strong>a</strong> in the terminal builder, select a step with ↑/↓ and press <strong>1</strong> Claude, <strong>2</strong> Codex, <strong>3</strong> Pi or <strong>4</strong> External. The role and instructions stay the same. Checks and human approvals stay fixed. Review the permissions and install the draft to apply changes to new runs. Existing runs keep their assignments. If an old run needs a permission you removed, restore it before resuming.</p>
+<p>In TOML use <code>claude</code>, <code>codex</code> or <code>pi</code> as the action and include each chosen provider in permissions alongside <code>records</code> and <code>factories</code>. Each provider needs its signed-in CLI on the host. Use <code>worker</code> for external submissions.</p>
+<pre><code class="language-toml">{ id = &quot;draft&quot;, title = &quot;Draft copy&quot;, owner = &quot;Writer&quot;, action = &quot;claude&quot;, text = &quot;Draft an invitation using only the supplied facts.&quot; }
+</code></pre>
+<p>Each automatic agent step runs a fresh CLI turn in a temporary directory. Starting a run authorizes sending the step instructions, record title and fields, previous artifact, recent events and latest reviewer feedback to the agent assigned to that step. Calls and revisions consume your account allowance. Installation and simulation make no calls. Use the repository factory for tasks requiring a checkout or test commands.</p>
+<h3 id="following-a-workflow">Following a workflow</h3>
+<p>The graph in the builder preview and on each run shows the steps in execution order. Return arrows point to the step that gets another attempt. In Gatherly a failed prefix check returns to the editor within the retry budget. Sending the announcement back from review returns to the writer with your feedback. Each run keeps its own definition.</p>
+<p>Click a node in the browser to read its instructions. On narrow screens scroll the graph horizontally or drag its background. In the terminal open a record and use <code>[</code> and <code>]</code> to inspect steps in its latest run. Press Esc to close the instructions. A check mark means passed, a triangle marks the current step and a diamond marks a decision. The terminal draws up to four return paths and labels every return with its destination number.</p>
+<p>During a Claude or Codex step, open the same record in Apps in either client. The live draft shows assistant text as it arrives, grouping partial tokens into words and catching up on bursts. Codex uses an ephemeral read-only app-server turn over stdio. Claude uses streaming JSON with partial messages. Only a successful final response becomes a version or goes to the next step. Stop clears the preview. A crashed driver can leave an unlocked preview file in the local Mallee config directory, which clients ignore.</p>
+<p>The host saves the run before launching a background process. Results advance the run only while the step revision and permissions still match. Stop cancels the active turn. On failure or interruption, inspect <code>mallee apps read APP</code> and use <code>mallee apps resume APP RUN</code> to retry the current step. A second driver cannot run the same revision concurrently. A retry after a process crash can repeat a provider call. Each turn times out after five minutes.</p>
+<h2 id="shared-pages">Shared pages</h2>
+<p>Declare a page once in mallee.toml or construct the corresponding typed <code>mallee::apps::Page</code>. The host builds a View from the installed manifest and the current Snapshot. The two native renderers keep their own search text, selected record ID and unsaved form.</p>
+<pre><code class="language-toml">[[pages]]
+id = &quot;topics&quot;
+title = &quot;Topics&quot;
+text = &quot;Select a topic to prepare a brief.&quot;
+fields = [&quot;notes&quot;]
+actions = [&quot;summarize&quot;]
+layout = &quot;board&quot;
+</code></pre>
+<p>Fields bind form inputs to record fields. Actions name factories declared in this app. The default list includes record details, run history and artifacts. A board groups by status in the browser and stays a list in the terminal. Timeline hides artifacts and evidence hides the event list. All pages use the same underlying records.</p>
+<p>In the terminal use / to filter, arrows to select, Enter to open, n to add, e to edit, Tab to move between fields, Enter to save and Esc to cancel. A numbered action opens a preview. Enter confirms it. Use i for Inbox and s to stop the newest active run. The browser offers these actions as buttons. The two views refresh every two seconds. Wide terminals show records beside their details. Press v in a record to compare previous outputs and see the activity log. In the browser, expand Previous versions or Activity log. The workflow shows the current step and the number of attempts. Outputs saved before author tracking keep their version numbers without an author label.</p>
+<h2 id="build-with-an-agent">Build with an agent</h2>
+<p>Open Apps and press b, or open /build in the browser. Both use one host-local draft. Choose a blank definition, the Briefs starter, or an installed app. In the terminal, 1 and 2 load the templates and e opens the app selected before entering the builder. Press F2 for the conversation, type the change and press Enter to send it to the current agent. Ctrl+U clears the builder message. F2 returns to the interactive sample. Press w for the browser editor.</p>
+<p>In the browser choose a thread under Build with an agent. Select a page, add its context to the message, then describe your change. The selected agent must have access to the same host and CLI. Agent edits use the same revision check as the source editor.</p>
+<pre><code class="language-sh">mallee apps draft
+mallee apps save 3 &lt; edited.toml
+</code></pre>
+<p>Use the revision returned by draft in place of 3. The save response includes validation errors. Invalid source stays editable alongside the last valid preview. Undo switches to the previous edit. Save before switching pages or leaving the browser editor. The builder never writes over the source folder.</p>
+<p>Use p or f to simulate success or failure with sample inputs. In a narrow terminal F2 switches between the conversation and preview. In the browser, type into the sample fields and simulate to see those values in the output. Saving source resets sample inputs. Synthetic worker responses and approvals exist only in memory. Literal checks still evaluate the sample output. A failed check can exhaust its retry budget and show a pending decision. Real runs happen in the installed app after a separate preview.</p>
+<p>Review permissions before installing. In the terminal press Shift+I then Enter. Change the ID and name to install a separate copy with fresh records. Export its current source with <code>mallee apps export &lt;id&gt;</code>. Export includes no private records or worker output.</p>
+<h2 id="engineering-and-research">Engineering and Research</h2>
+<p>Install either folder from examples/apps after reviewing its manifest.</p>
+<pre><code class="language-sh">mallee apps install examples/apps/engineering --grant
+mallee apps install examples/apps/research --grant
+</code></pre>
+<h3 id="engineering">Engineering</h3>
+<p>Create an issue such as “Disconnect loses the last message”. Fill in reproduction and expected behavior. Preview Repair, confirm, and review the plan in Inbox. A builder and a reviewer can submit artifacts using the worker protocol above. Try submitting “Tests: failed” before a successful report. The failure returns to the builder. After two automatic returns the Inbox asks for a decision. The three pages show the same records, timeline and evidence.</p>
+<p>A report containing “Tests: passed” satisfies the example’s text check only. It is not proof that Mallee ran a test. To see commands, exit statuses, commits and review findings from an actual checkout, use an existing repository factory. Preview and start the project's reviewed bug_fix workflow with the usual confirmation stamp. From that repository, link the run to the app record.</p>
+<pre><code class="language-sh">mallee apps read engineering
+mallee factory show
+mallee apps attach engineering &lt;record-id&gt; &lt;run-id&gt;
+mallee apps view engineering
+</code></pre>
+<p>This is a host operation. A manifest cannot pick a checkout. The link follows the repository run from then on and stays in local app data. In the TUI a opens the latest available agent, t its live terminal, and d the named review when available. In the browser, follow the agent and Diff links for recorded conversations. Repository decisions stay with the repository's Inbox. No automatic push, merge or PR.</p>
+<h3 id="research">Research</h3>
+<p>No checkout is needed. Create “When did the trial begin?” with “Source A, minutes, 7 May. The pilot opened 5 May.” as the document. Collect sources and review them. On the same topic, start Draft report and submit “The pilot opened 5 May. Source: minutes”. Send it back asking for a date in the citation. Submit the revision with the new run revision number. Approve it and open Report history to compare both versions.</p>
+<h3 id="remix">Remix</h3>
+<p>In the builder, open either starter. Change its ID, name, a step's instructions and add a page to the pages array. Save, simulate and install. The new ID gets its own empty records. Inspect and export the source with the CLI to move it to another host.</p>
+<p>The browser tests in tests/web_apps.py use the same CLI as an external worker, a private tmux session for the TUI and Chromium for decisions. The engineering_app_follows_a_real_local_repair test in tests/factory.rs exercises a real temporary repository with scripted agents.</p>
+<h3 id="gatherly">Gatherly</h3>
+<p>Mallee generated this standalone community announcement app with <code>mallee apps design</code>. The checked-in definition can be installed directly.</p>
+<pre><code class="language-sh">mallee apps inspect examples/apps/gatherly
+mallee apps install examples/apps/gatherly --grant
+</code></pre>
+<p>Open Apps → Gatherly. Create “Seed Swap” with “May 17 at Fern Hall” in facts and “Gardeners” in audience. Preview Announce, then start. A writer and an editor make separate Claude calls. The check looks for the literal text “Event:” anywhere in the copy. Read the actual result in Inbox. Send it back asking for “Join us” and inspect both versions in Copy history. Approval keeps the result locally. Nothing is published.</p>
+<p>The cross-client test uses a deterministic provider by default. It starts one event in the TUI and handles revision and approval in Chromium, then starts another event in Chromium and approves it in the TUI. With Python Playwright, Chromium and tmux available, run from the checkout.</p>
+<pre><code class="language-sh">env -u TMUX -u TMUX_PANE TMUX_TMPDIR=&quot;$(mktemp -d)&quot; python3 -B tests/web_gatherly.py target/debug/mallee --browser=chromium
+</code></pre>
+<p>The pairing scene changes the editor in the terminal and then in Chromium, runs Lantern Walk and stops at human review. To exercise the signed-in Claude writer and Codex editor, set <code>MALLEE_LIVE_PAIRING=1</code> in the command above and append <code>pairing</code> after <code>--browser=chromium</code>. To exercise the Claude-only scene live, add <code>MALLEE_LIVE_CLAUDE=1</code> after the TMUX_TMPDIR assignment. This uses real model calls with synthetic event data. The test uses temporary app storage and private tmux sockets.</p>
+<h3 id="drafts-in-new-layout">Drafts in New layout</h3>
+<p>Use Add from a folder to copy an app’s mallee.toml into a draft. Only the manifest is copied. The original folder stays untouched. Review commands, agents and new permissions before choosing Install.</p>
+<p>Opening another app saves your draft, including invalid text. Open the app again to continue. Undo restores the exact earlier text for up to 50 edits. Installing clears undo for that draft. Review the permissions and providers in the installation preview. Installation never starts a run. Existing jobs keep their own definition.</p>
+<p>Graph edits keep the existing TOML text outside the fields being changed. Moving a step beside another gives it the same dependencies and makes later steps wait for both. The entry step must run alone. A suggestion sends the draft and your request to a single Claude turn with tools disabled. Only a list of step edits can be previewed. Apply saves them as a single undoable change.</p>
+<p>Command steps require version 2 and the <code>commands</code> permission. They run with your local account's access to the selected project and machine. Review the program, arguments and project before starting. A command may change files or contact external services. Quoting groups literal arguments. Mallee does not expand shell variables or insert record fields, previous output or agent text into the command. Exit zero passes. Other exits follow the configured return or ask you. Commands time out after 60 seconds. Trying a draft simulates both success and failure without starting a program.</p>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/browser/"><small>Previous</small>In the browser</a><a class="next" href="/docs/remote/"><small>Next</small>Other machines</a></nav>
+<p class="fine"><a href="https://github.com/built-by-koalas/mallee/blob/main/docs/apps.md">Edit this page on GitHub</a></p>
+</main>
+<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#record-workflows">Record workflows</a></li><li><a href="#running-an-agent">Running an agent</a></li><li><a href="#shared-pages">Shared pages</a></li><li><a href="#build-with-an-agent">Build with an agent</a></li><li><a href="#engineering-and-research">Engineering and Research</a></li></ul></aside>
+</div>
+<script src="/assets/docs.js?v=643750bf" defer></script>
+</body>
+</html>

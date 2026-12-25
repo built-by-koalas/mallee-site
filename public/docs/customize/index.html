@@ -20,14 +20,14 @@
 <aside class="docs-nav" aria-label="Docs">
 <input class="docs-search" type="search" placeholder="Search docs  /" aria-label="Search docs">
 <ol class="docs-results" hidden></ol>
-<nav><p class="nav-group">Getting started</p><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/install/">Install</a></li><li><a href="/docs/getting-started/">Your first change</a></li></ul><p class="nav-group">Concepts</p><ul><li><a href="/docs/concepts/">How mallee works</a></li></ul><p class="nav-group">Use cases</p><ul><li><a href="/docs/fix-a-bug/">Fix a bug</a></li><li><a href="/docs/parallel-work/">Several things at once</a></li><li><a href="/docs/compare-agents/">Compare two agents</a></li><li><a href="/docs/stacked-changes/">Stacked changes</a></li><li><a href="/docs/review-a-pull-request/">Review a pull request</a></li><li><a href="/docs/dev-servers/">Keep a dev server running</a></li><li><a href="/docs/pick-up-later/">Pick up where you left off</a></li><li><a href="/docs/work-on-a-server/">Work on a server</a></li></ul><p class="nav-group">Guides</p><ul><li><a href="/docs/conversations/">Conversations</a></li><li><a href="/docs/worktrees/">Worktrees and stacks</a></li><li><a href="/docs/review/">Review</a></li><li><a href="/docs/jobs/">Jobs and popups</a></li><li><a href="/docs/browser/">In the browser</a></li><li><a href="/docs/remote/">Other machines</a></li><li><a href="/docs/customize/" aria-current=page>Customize</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="/docs/keys/">Keys</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/files/">Files</a></li></ul><p class="nav-group">Help</p><ul><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></nav>
+<nav><p class="nav-group">Getting started</p><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/install/">Install</a></li><li><a href="/docs/getting-started/">Your first change</a></li></ul><p class="nav-group">Concepts</p><ul><li><a href="/docs/concepts/">How mallee works</a></li></ul><p class="nav-group">Use cases</p><ul><li><a href="/docs/fix-a-bug/">Fix a bug</a></li><li><a href="/docs/parallel-work/">Several things at once</a></li><li><a href="/docs/compare-agents/">Compare two agents</a></li><li><a href="/docs/stacked-changes/">Stacked changes</a></li><li><a href="/docs/review-a-pull-request/">Review a pull request</a></li><li><a href="/docs/dev-servers/">Keep a dev server running</a></li><li><a href="/docs/pick-up-later/">Pick up where you left off</a></li><li><a href="/docs/work-on-a-server/">Work on a server</a></li></ul><p class="nav-group">Guides</p><ul><li><a href="/docs/conversations/">Conversations</a></li><li><a href="/docs/worktrees/">Worktrees and stacks</a></li><li><a href="/docs/review/">Review</a></li><li><a href="/docs/jobs/">Jobs and popups</a></li><li><a href="/docs/browser/">In the browser</a></li><li><a href="/docs/apps/">Apps and workflows</a></li><li><a href="/docs/remote/">Other machines</a></li><li><a href="/docs/customize/" aria-current=page>Customize</a></li></ul><p class="nav-group">Reference</p><ul><li><a href="/docs/keys/">Keys</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/client-api/">Client API</a></li><li><a href="/docs/efficiency/">Subscription usage</a></li><li><a href="/docs/protocol/">Agent connections</a></li><li><a href="/docs/files/">Files</a></li></ul><p class="nav-group">Help</p><ul><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></nav>
 </aside>
 <main class="docs-body">
 <h1 id="customize">Customize</h1>
 <p>Everything here is kept in <code>~/.config/mallee</code> (or <code>$XDG_CONFIG_HOME/mallee</code>) on the computer running mallee. Mallee reloads a change while running, and keeps its old settings if a file has a mistake.</p>
 <h2 id="layout">Layout</h2>
 <p>Press <strong>Ctrl+Z</strong> then <strong>,</strong> (or <code>/layout</code>, or <strong>Ctrl+K</strong> and <code>settings</code>). <strong>Tab</strong> moves between the pages: Window, Canvas, Chat and Questions. <strong>↑</strong> <strong>↓</strong> pick a setting, <strong>←</strong> <strong>→</strong> change it, and you see the result as you go. <strong>/</strong> searches every page. <strong>Enter</strong> saves; <strong>Esc</strong> throws the preview away. <strong>u</strong> undoes the last save.</p>
-<p><img alt="Layout settings" src="/assets/screens/layout.png?v=c846e23b" /></p>
+<p><img alt="Layout settings" src="/assets/screens/layout.png?v=da890c83" /></p>
 <p>You can also ask an agent: <em>"Put the sidebar on the right and keep Chat quiet."</em> It uses the same command you can run yourself:</p>
 <pre><code class="language-sh">mallee layout set sidebar right width 100
 mallee layout set background solid          # black (the default), transparent or solid
@@ -122,10 +122,31 @@ ctrl-r = &quot;none&quot;               # and Ctrl+R does nothing
 <p>See <a href="/docs/keys/">Keys</a> for every default.</p>
 <h2 id="images-and-your-picture">Images and your picture</h2>
 <p>In Kitty, mallee shows images, the agent icons and your GitHub avatar (when <code>gh</code> is signed in). Set <code>MALLEE_AVATAR</code> to an image file to use your own picture, or <code>MALLEE_IMAGES=blocks</code> to draw images with characters in other terminals.</p>
+<h3 id="new-layout">New layout</h3>
+<p>The Window page has a <strong>New layout</strong> switch shared by the terminal and browser.
+It starts off. Enable it with <code>mallee layout set new-layout true</code> or disable
+it with <code>mallee layout set new-layout false</code>. Editing another setting in a
+fresh configuration does not add this line. Before going back to a version
+that predates the switch, remove the entire <code>new-layout</code> line from
+<code>tui.toml</code>. Older versions reject unknown settings even when set to false.</p>
+<p>Open <strong>Settings</strong> from the sidebar or press <strong>Ctrl+Z</strong> then <strong>,</strong>. Type a filter such as <code>notices.asks</code> to find the switch for questions. <strong>↑</strong> and <strong>↓</strong> select a setting. <strong>←</strong> and <strong>→</strong> change it. <strong>Esc</strong> closes Settings. Changes apply to the shared file immediately. Clear the filter to find <strong>Undo last change</strong> when available.</p>
+<p><img alt="Terminal Settings with the Window page selected" src="/assets/screens/frame-settings.png?v=98d4a841" /></p>
+<h2 id="popups-in-new-layout">Popups in New layout</h2>
+<p>Use <code>mallee popup open type</code> for the built-in typing game. Executable files in a checkout's <code>.mallee/popups/</code> take precedence over your own in <code>~/.config/mallee/popups/</code> and the built-in game. The extension runs in that checkout, with <code>MALLEE_ROOT</code>, <code>MALLEE_AGENT</code> and <code>MALLEE_POPUP</code> set.</p>
+<p>Opening a project popup asks for confirmation first. Review the executable before agreeing. Approval applies to that checkout, name and SHA-256. Changing even one byte requires a new approval. Mallee runs a private copy of the reviewed file, so use MALLEE_ROOT for paths to project resources. The executable has your account's access. Its dependencies and the rest of the project can change separately.</p>
+<h3 id="notices-in-new-layout">Notices in New layout</h3>
+<p>The defaults in tui.toml are</p>
+<pre><code class="language-toml">[notices]
+asks = true
+failed = true
+done = true
+out = false
+</code></pre>
+<p>For instance, <code>mallee layout set notices.done false</code> silences completions while keeping questions and failures. Outside notices require a separate opt-in. They must never include the question.</p>
 <nav class="pager" aria-label="Pages"><a class="prev" href="/docs/remote/"><small>Previous</small>Other machines</a><a class="next" href="/docs/keys/"><small>Next</small>Keys</a></nav>
 <p class="fine"><a href="https://github.com/built-by-koalas/mallee/blob/main/docs/customize.md">Edit this page on GitHub</a></p>
 </main>
-<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#layout">Layout</a></li><li><a href="#add-your-own-buttons">Add your own buttons</a></li><li><a href="#how-tool-calls-show">How tool calls show</a></li><li><a href="#keys">Keys</a></li><li><a href="#images-and-your-picture">Images and your picture</a></li></ul></aside>
+<aside class="docs-toc" aria-label="On this page"><p class="nav-group">On this page</p><ul><li><a href="#layout">Layout</a></li><li><a href="#add-your-own-buttons">Add your own buttons</a></li><li><a href="#how-tool-calls-show">How tool calls show</a></li><li><a href="#keys">Keys</a></li><li><a href="#images-and-your-picture">Images and your picture</a></li><li><a href="#popups-in-new-layout">Popups in New layout</a></li></ul></aside>
 </div>
 <script src="/assets/docs.js?v=643750bf" defer></script>
 </body>

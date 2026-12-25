@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mallee 0.6.5 — timeline</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=a80958ce" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=bcc06598">
+<meta property="og:title" content="mallee 0.6.5">
+<meta property="og:description" content="Switch models together and resume a lead with its helpers.">
+<meta property="og:image" content="https://mllee.dev/assets/social-card.png?v=4f49023b">
+<meta property="og:image:alt" content="A pixel koala beside the word mallee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/app.css?v=2d7fc720">
+</head>
+<body class="page">
+<header class="top"><nav class="row menu" aria-label="Site"><a class="brand" href="/"><img src="/assets/koala-small.svg?v=9e2e2e20" alt="" class="av-k"> mallee</a><span class="gap"></span><a href="/docs/">Docs</a><a class="acc" aria-current="page" href="/changelog/">Timeline</a><a href="https://github.com/built-by-koalas/mallee">GitHub</a></nav></header>
+<main class="doc">
+<div class="loghead"><a class="back" href="/changelog/">← All releases</a></div>
+<article class="log">
+  <div class="when">Dec 24, 2026<b>v0.6.5</b></div>
+  <h1>Switch models together and resume a lead with its helpers</h1>
+  <ul>
+<li>Select several agents in the terminal or browser to switch models together. Claude switches apply to the selected sessions. Use <code>mallee sub model --fresh</code> for a short handoff to a new thread.</li>
+<li>See token use, recorded speed and weekly totals in <code>mallee sub list</code>. Set a concurrency limit with <code>mallee sub limit 4</code>. Waiting questions show elapsed time, and completion reports include recent commits.</li>
+<li>Start Codex helpers with <code>--fast</code> or <code>--no-fast</code>. Use <code>mallee sub codex-updates off</code> to skip startup update checks in local helper terminals. New and changed hooks still require review.</li>
+<li>Local helpers started with <code>--mode ask</code> use the Codex app server or ACP for Grok, OpenCode and agy. Grok Ask is read-only. Ordinary starts keep their existing behavior. Use <code>--terminal</code> to request a fresh terminal.</li>
+<li>Queue heavy commands across worktrees with <code>mallee queue --</code>. Inspect build usage with <code>mallee storage</code> and preview cleanup of managed outputs with <code>mallee storage clean</code>.</li>
+<li>Close and resume a lead together with its helpers.</li>
+</ul>
+<p>The macOS downloads are not notarized by Apple.</p>
+  <p class="tl-more"><a href="https://github.com/built-by-koalas/mallee/releases/tag/v0.6.5">Download v0.6.5</a></p>
+</article>
+</main>
+<footer class="doc-foot">mallee is MIT licensed, built by koalas.</footer>
+</body>
+</html>
