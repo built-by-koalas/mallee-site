@@ -111,7 +111,7 @@ function scrolled() { let y = Math.max(0, scrollY); /* an iPhone goes below 0 wh
   cv.style.transform = stage.style.transform = lift; cv.style.zIndex = p > 0 ? 4 : '';
   words.style.transform = small && !over ? '' : px(0, Math.max(0, y-over)); words.style.opacity = shop.style.opacity = clamp(1-p*7); words.style.visibility = p > .15 ? 'hidden' : ''; ask.style.opacity = p ? clamp(1-p*9) : ''; ask.style.display = p > .11 ? 'none' : '';
   app.style.transform = q < 1 ? `translate(0,${P.y-over-T.y}px) scale(${P.z})` : 'none'; app.style.visibility = P.shown ? '' : 'hidden'; app.style.opacity = P.shown; app.style.clipPath = q < 1 ? `inset(${(edgeOf(P)-P.y)/P.z}px 0 0 0)` : '';
-  pause.classList.toggle('up', q === 1); pause.style.visibility = q > 0 && (small || q < 1) || p > 0 && small && over > 0 ? 'hidden' : ''; stage.classList.toggle('off', p > 0); if (p && focus !== undefined) focus = undefined; ride(P); if (paused && !p) tags(); draw(); }
+  app.parentElement.classList.toggle('ready', q === 1); pause.classList.toggle('up', q === 1); pause.style.visibility = y > leaves || q > 0 && (small || q < 1) || p > 0 && small && over > 0 ? 'hidden' : ''; stage.classList.toggle('off', p > 0); if (p && focus !== undefined) focus = undefined; ride(P); if (paused && !p) tags(); draw(); }
 
 // ---- the koala: round.js knows how it goes, this page only says where
 const wood = n => S[n].line.map(([x, y]) => { const [a, b] = Grow.bent(S[n], x, y); return [X(a), Y(b)]; }), sideOf = n => n > 2 ? 1 : -1, thickOf = () => Math.max(2, Math.round(12*sc/K));
