@@ -42,6 +42,25 @@ def docs(web, address):
     assert menu.is_visible() and not topics.is_visible()
     page.close()
 
+def sky_clock(web, address):
+    page = web.new_page(viewport={"width": 739, "height": 642}, timezone_id="Asia/Tokyo")
+    # 03:00 UTC is noon in Tokyo. Only advance wall time, not the game's clock.
+    page.clock.install(time="2026-01-03T03:00:00Z")
+    page.goto(address)
+    page.wait_for_function("window.hero")
+    pixel = "() => Array.from(document.querySelector('#sky').getContext('2d').getImageData(0,0,1,1).data)"
+    assert page.evaluate(pixel)[2] > 85
+    page.locator("#play").click()
+    page.wait_for_function("hero.game?.score().ask === 3")
+    page.keyboard.press("ArrowRight")
+    page.wait_for_function("hero.game.score().leaves === 1")
+    page.locator("#pause").click()
+    page.clock.set_system_time(time="2026-01-03T15:00:00Z")
+    page.clock.fast_forward(61000)
+    assert page.evaluate(pixel)[2] < 45
+    assert page.evaluate("hero.game.score().leaves") == 1
+    page.close()
+
 def keyboard_game(web, address):
     page = web.new_page(viewport={"width": 1100, "height": 760}, reduced_motion="reduce")
     page.goto(address)
@@ -155,6 +174,7 @@ faults, asked = [], sys.argv[2:] or ["webkit", "chromium"]
 with sync_playwright() as p:
     for name in asked:
         web = getattr(p, name).launch(); address = f"http://127.0.0.1:{server.server_port}/"
+        sky_clock(web, address)
         keyboard_game(web, address)
         docs(web, address)
         copy_command(web, address)

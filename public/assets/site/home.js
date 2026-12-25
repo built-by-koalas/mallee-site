@@ -27,12 +27,16 @@ function writing(i, w, h) { const r = rnd(500+i*77), R = [], bar = (x, y, l, c =
 // ---- places
 const extra = (tag, cls) => { const e = document.createElement(tag); e.className = cls; stage.insertBefore(e, ask); return e; };
 S.forEach((s, n) => Object.assign(s, {n, row:$$('.side .row')[n], tag:list.children[n], sign:list.children[n].querySelector('.st'), who:list.children[n].querySelector('.who'), name:list.children[n].querySelector('b').textContent, agent:list.children[n].querySelector('.who').textContent, un:0, open:0, wrote:0, roll:0, state:'work', doneAt:Infinity, beat:0, rest:0, writes:false, r:rnd(900+n)})); S.forEach((s, n) => Grow.ready(s, n));
+const sky = $('#sky');
+function refreshSky() { paintSky(sky, W, ry); }
+setInterval(() => { if (!document.hidden) refreshSky(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshSky(); });
 function size() { words.style.transform = ''; W = document.documentElement.clientWidth; H = innerHeight; small = W <= 980; UP = small ? 45 : 52; K = W >= 1700 ? 3 : W > 600 ? 2 : Math.max(1, Math.round(1.35*devicePixelRatio))/devicePixelRatio;
   cv.width = Math.ceil(W/K); over = Math.max(0, first.offsetHeight-H); cv.height = Math.ceil((H+over)/K); cv.style.width = cv.width*K+'px'; cv.style.height = cv.height*K+'px'; sheet = Grow.sheet(cv); { const s = $('#turn'), pin = $('.pin'); leaves = s.offsetTop+s.offsetHeight-pin.offsetHeight; }   /* where mallee's screen scrolls on: from the layout, as 100vh is more than innerHeight under a phone's toolbar */
   pause.style.position = small && over > 0 ? 'absolute' : '';
   dead = small ? 90 : 0; document.documentElement.classList.toggle('fits', small && !over);
   ry = small ? parseFloat(getComputedStyle(first).paddingTop) : words.offsetTop-32; sc = (ry-(small ? 52 : 66))/812; wide = Math.min(1.6, Grow.fit(S, (W*(small ? .94 : .87))/K)*K/sc);   /* the whole crown stands inside the page */ rx = W/2;
-  paintDusk($("#dusk"), W, ry);
+  refreshSky();
   const f = small ? W/390*62/K : Math.min(208*sc/.766, W*(W > 1240 ? .145 : .12))/K, w = Math.round(f), h = Math.round(f*(small ? .72 : .64)), pad = small ? 4 : 5, away = small ? [-30, -20, -1, 18, 30] : W > 1240 ? [-14, -6, -4, 46, 66] : [-14, -6, -4, 56, 56];
   for (const s of S) { const e = s.line[80], tx = Math.round(X(e[0])), ty = Math.round(Y(e[1])), x = Math.round(tx-w/2+away[s.n]*(small ? W/390 : 1)/K); s.tip = [tx, ty]; s.win = [x, ty-h, w, h]; s.pad = pad; s.ink = writing(s.n, w-2*pad, h-2*pad); s.sum = s.ink.reduce((a, b) => a+b[2]+1, 0); s.from = undefined;
     const lh = parseFloat(getComputedStyle(list).lineHeight); const by = s.line.filter(l => Y(l[1])*K > ty*K-4 && Y(l[1])*K < ty*K+30+lh*1.6).map(l => X(l[0])*K+(s.n ? 1 : -1)*l[2]*sc/2); s.place = small ? [42, ry+26+s.n*28] : s.n ? [Math.max(...by)+13, ty*K+12] : [Math.min(...by)-13-lh*.39*20-lh*1.13, ty*K+14]; s.tag.style.transform = px(...s.place); s.lh = lh; }
@@ -138,8 +142,8 @@ function scrolled() { let y = Math.max(0, scrollY); /* an iPhone goes below 0 wh
   S.forEach((s, i) => { const R = T.rows[i], [x, y, k] = p < .5 ? [...s.place, 1] : [T.x+(R.sx-.18*R.size)*P.z, P.y+R.sy*P.z, R.size*P.z/T.fs]; s.tag.style.transform = `translate(${x}px,${y}px) scale(${k})`; s.shown = s.hung = hangs = undefined; if (p) s.tag.style.translate = ''; s.tag.style.opacity = p < .5 ? clamp(1-p*9)*seen(s) : soft((p-.65)/.12); s.tag.lastElementChild.style.display = p < .5 ? '' : 'none'; });
   // the lines go, the frame comes, the names stay; each name is there once, first the diagram's, then mallee's own
   const swapped = P.shown === 1; list.style.visibility = swapped ? 'hidden' : ''; list.style.setProperty('--lit', 100*soft((P.shown-.42)/.1)+'%'); app.classList.toggle('early', !swapped); stage.style.zIndex = q > 0 ? 4 : ''; cv.style.opacity = 1-soft((q-.14)/.16); cv.style.visibility = swapped ? 'hidden' : '';
-  $('#dusk').style.opacity = 1-soft(p/.65);
-  $('#dusk').style.transform = cv.style.transform = stage.style.transform = lift; cv.style.zIndex = p > 0 ? 4 : '';
+  sky.style.opacity = 1-soft(p/.65);
+  sky.style.transform = cv.style.transform = stage.style.transform = lift; cv.style.zIndex = p > 0 ? 4 : '';
   words.style.transform = small && !over ? '' : px(0, Math.max(0, y-over)); words.style.opacity = shop.style.opacity = clamp(1-p*7); words.style.visibility = p > .15 ? 'hidden' : ''; ask.style.opacity = p ? clamp(1-p*9) : ''; ask.style.display = p > .11 ? 'none' : '';
   app.style.transform = q < 1 ? `translate(0,${P.y-over-T.y}px) scale(${P.z})` : 'none'; app.style.visibility = P.shown ? '' : 'hidden'; app.style.opacity = P.shown; app.style.clipPath = q < 1 ? `inset(${(edgeOf(P)-P.y)/P.z}px 0 0 0)` : '';
   app.parentElement.classList.toggle('ready', q === 1); pause.classList.toggle('up', q === 1); pause.style.visibility = y > leaves || q > 0 && (small || q < 1) || p > 0 && small && over > 0 ? 'hidden' : ''; stage.classList.toggle('off', p > 0); if (p && focus !== undefined) focus = undefined; ride(P); if (paused && !p) tags(); draw(); }
