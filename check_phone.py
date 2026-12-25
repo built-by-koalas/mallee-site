@@ -19,6 +19,29 @@ LOOK = """() => { const a = document.querySelector('#app'), r = a.getBoundingCli
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 
+def docs(web, address):
+    page = web.new_page(viewport={"width": 360, "height": 640})
+    page.goto(address + "/docs/")
+    page.set_default_timeout(5000)
+    menu, topics = page.locator(".docs-nav nav"), page.locator(".topics")
+    assert not menu.is_visible()
+    topics.click()
+    assert menu.is_visible()
+    topics.click()
+    page.keyboard.press("/")
+    search = page.locator(".docs-search")
+    page.route("**/search.json", lambda route: route.abort(), times=1)
+    search.fill("install")
+    page.locator(".docs-results .none").wait_for()
+    search.fill("worktrees")
+    page.locator(".docs-results a").first.wait_for()
+    search.fill("")
+    search.press("Enter")
+    assert page.url == address + "/docs/"
+    page.set_viewport_size({"width": 1200, "height": 800})
+    assert menu.is_visible() and not topics.is_visible()
+    page.close()
+
 def copy_command(web, address):
     page = web.new_page(viewport={"width": 390, "height": 844})
     page.goto(address)
@@ -106,12 +129,16 @@ def stands(web, address, name):
         q.context.close()
     print(f"{name}, a game with double taps:", "good" if not bad else f"{len(bad)} faults", *("\n  " + b for b in bad)); return bad
 
-server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=ROOT))
+class TestServer(http.server.ThreadingHTTPServer):
+    request_queue_size = 64  # Four phone pages load their scripts and icons together.
+
+server = TestServer(("127.0.0.1", 0), functools.partial(Quiet, directory=ROOT))
 threading.Thread(target=server.serve_forever, daemon=True).start()
 faults, asked = [], sys.argv[2:] or ["webkit", "chromium"]
 with sync_playwright() as p:
     for name in asked:
         web = getattr(p, name).launch(); address = f"http://127.0.0.1:{server.server_port}/"
+        docs(web, address)
         copy_command(web, address)
         if name == "webkit": faults += [play(web, address, *phone) for phone in PHONES]
         faults.append(stands(web, address, name)); web.close()

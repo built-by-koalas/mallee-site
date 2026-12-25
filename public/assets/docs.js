@@ -1,13 +1,38 @@
 // The docs: search over every section, a copy button on each code block, and "on this page" following the reader.
 const box = document.querySelector(".docs-search"), list = document.querySelector(".docs-results");
+// Leave all topics visible without JavaScript and on wider screens.
+const nav = document.querySelector(".docs-nav nav");
+const topics = document.createElement("button");
+topics.type = "button";
+topics.className = "topics";
+topics.textContent = "All topics";
+nav.id = "topics";
+topics.setAttribute("aria-controls", nav.id);
+topics.setAttribute("aria-expanded", "false");
+topics.onclick = () => topics.setAttribute("aria-expanded", String(topics.getAttribute("aria-expanded") !== "true"));
+nav.before(topics);
+
 let entries;
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 box.addEventListener("input", async () => {
-  entries ??= await (await fetch("/docs/search.json")).json();
-  const words = box.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const query = box.value;
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   if (!words.length) { list.hidden = true; return; }
+  list.hidden = true;
+  entries ??= fetch("/docs/search.json").then(response => response.json());
+  let index;
+  try { index = await entries; }
+  catch {
+    entries = undefined;
+    if (query === box.value) {
+      list.innerHTML = '<li class="none">Search unavailable. Browse the topics below.</li>';
+      list.hidden = false;
+    }
+    return;
+  }
+  if (query !== box.value) return;
   // every word must appear; a word in the heading counts more than in the text
-  const hits = entries
+  const hits = index
     .map((e) => {
       const t = e.title.toLowerCase(), x = e.text.toLowerCase();
       return words.every((w) => t.includes(w) || x.includes(w)) ? [words.filter((w) => t.includes(w)).length, e] : null;
@@ -19,7 +44,7 @@ box.addEventListener("input", async () => {
   list.hidden = false;
 });
 box.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") list.querySelector("a")?.click();
+  if (e.key === "Enter" && !list.hidden) list.querySelector("a")?.click();
   if (e.key === "Escape") { box.value = ""; list.hidden = true; box.blur(); }
 });
 document.addEventListener("keydown", (e) => {
