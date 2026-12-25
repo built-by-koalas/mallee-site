@@ -11,7 +11,7 @@ const times = (n, f) => Array.from({length:n}, (_, i) => f(i));
 const pic = new Image(); pic.src = SHEET;
 
 // ---- a small pencil for the climb: 0 nothing, 1 fur, 2 nose, 3 line, 4 fur in the shade
-const INK = [0, 0xffe6eff4, 0xff466ad6, 0xff161913, 0xffb6c7cf], CODE = {k:1, n:2, d:3, s:4}, NEXT = [1, -1, N, -N];
+const INK = [0, 0xffe6eff4, 0xff466ad6, 0xff161913, 0xffb6c7cf, 0xff889efa, 0xff4153e6], CODE = {k:1, n:2, d:3, s:4}, NEXT = [1, -1, N, -N];
 const blob = (set, cx, cy, r) => { for (let y = Math.max(0, Math.ceil(cy-r)); y <= Math.min(N-1, cy+r); y++) for (let x = Math.max(0, Math.ceil(cx-r)); x <= Math.min(N-1, cx+r); x++) if ((x-cx)**2+(y-cy)**2 <= r*r) set.add(y*N+x); return set; };
 const limb = (...pts) => { const set = new Set(); for (let j = 1; j < pts.length; j++) { const [a, b] = pts[j-1], [c, d] = pts[j], n = Math.max(1, Math.ceil(Math.hypot(c-a, d-b)*2)); for (let i = 0; i <= n; i++) blob(set, Math.round(a+(c-a)*i/n), Math.round(b+(d-b)*i/n), 2.55); } return set; };
 const lay = (g, set, c, ink = true) => { if (ink) for (const i of set) for (const d of NEXT) if (g[i+d] && !set.has(i+d)) g[i+d] = 3; for (const i of set) g[i] = c; };   // over the rest, with a line where they meet
@@ -129,6 +129,18 @@ class Koala {
     leg(paws[3]);
     const [hx, hy] = R(head), x0 = hx-(art[0].length >> 1), y0 = hy-(art.length >> 1)+y1, set = new Map();
     art.forEach((row, j) => { for (let i = 0; i < row.length; i++) if (row[i] !== '.' && x0+i >= 0 && x0+i < N && y0+j >= 0 && y0+j < N) set.set((y0+j)*N+x0+i, CODE[row[i]]); });
+    // A red neckerchief follows the shoulders as the koala climbs.
+    if (this.el.id === 'koala') {
+      const [x, y] = C.map(Math.round);
+      for (let j = 0; j < 3; j++) for (let i = -6; i <= 6; i++) {
+        const at = (y+j)*N+x+i;
+        if (g[at] === 1) g[at] = j ? 6 : 5;
+      }
+      if (look) for (const x of [7, 21]) for (let i = 0; i < 3; i++) {
+        const at = (y0+13)*N+x0+x+i;
+        if (set.get(at) === 1) set.set(at, 5);
+      }
+    }
     lay(g, new Set(set.keys()), 1); for (const [i, v] of set) g[i] = v;
     { const [a, e, z] = bent([C[0], C[1]+1], paws[0].at, -4); lay(g, limb([a[0]+7*turn, a[1]], mix(e, L(sat(...(fork ? [15, -16] : [9, -9]))), turn), z), 1); }                           // the near arm, under its chin and over the stem
     rim(g); const im = this.sheet ||= this.g.createImageData(N, N), px = new Uint32Array(im.data.buffer);

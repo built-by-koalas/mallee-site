@@ -31,7 +31,8 @@ function size() { words.style.transform = ''; W = document.documentElement.clien
   cv.width = Math.ceil(W/K); over = Math.max(0, first.offsetHeight-H); cv.height = Math.ceil((H+over)/K); cv.style.width = cv.width*K+'px'; cv.style.height = cv.height*K+'px'; sheet = Grow.sheet(cv); { const s = $('#turn'), pin = $('.pin'); leaves = s.offsetTop+s.offsetHeight-pin.offsetHeight; }   /* where mallee's screen scrolls on: from the layout, as 100vh is more than innerHeight under a phone's toolbar */
   pause.style.position = small && over > 0 ? 'absolute' : '';
   dead = small ? 90 : 0; document.documentElement.classList.toggle('fits', small && !over);
-  ry = small ? parseFloat(getComputedStyle(first).paddingTop) : words.offsetTop-32; sc = (ry-(small ? 52 : 66))/812; wide = Math.min(1.75, Grow.fit(S, (W-(small ? 16 : 48))/K)*K/sc);   /* the whole crown stands inside the page */ rx = W/2;
+  ry = small ? parseFloat(getComputedStyle(first).paddingTop) : words.offsetTop-32; sc = (ry-(small ? 52 : 66))/812; wide = Math.min(1.6, Grow.fit(S, (W*(small ? .94 : .87))/K)*K/sc);   /* the whole crown stands inside the page */ rx = W/2;
+  paintDusk($("#dusk"), W, ry);
   const f = small ? W/390*62/K : Math.min(208*sc/.766, W*(W > 1240 ? .145 : .12))/K, w = Math.round(f), h = Math.round(f*(small ? .72 : .64)), pad = small ? 4 : 5, away = small ? [-30, -20, -1, 18, 30] : W > 1240 ? [-14, -6, -4, 46, 66] : [-14, -6, -4, 56, 56];
   for (const s of S) { const e = s.line[80], tx = Math.round(X(e[0])), ty = Math.round(Y(e[1])), x = Math.round(tx-w/2+away[s.n]*(small ? W/390 : 1)/K); s.tip = [tx, ty]; s.win = [x, ty-h, w, h]; s.pad = pad; s.ink = writing(s.n, w-2*pad, h-2*pad); s.sum = s.ink.reduce((a, b) => a+b[2]+1, 0); s.from = undefined;
     const lh = parseFloat(getComputedStyle(list).lineHeight); const by = s.line.filter(l => Y(l[1])*K > ty*K-4 && Y(l[1])*K < ty*K+30+lh*1.6).map(l => X(l[0])*K+(s.n ? 1 : -1)*l[2]*sc/2); s.place = small ? [42, ry+26+s.n*28] : s.n ? [Math.max(...by)+13, ty*K+12] : [Math.min(...by)-13-lh*.39*20-lh*1.13, ty*K+14]; s.tag.style.transform = px(...s.place); s.lh = lh; }
@@ -62,7 +63,37 @@ function frameOf([x, y, w, h], tip, u, c) { if (u <= 0) return; g.fillStyle = c;
 const rowsOf = s => { let n = s.wrote*s.sum; const o = []; for (const b of s.ink) { const l = Math.min(b[2], Math.floor(n)); if (n <= 0) break; if (l > 0) o.push([b[0], b[1], l, b[3], b[4]]); n -= b[2]+1; } return o; };
 // an open window with the keyboard on it has a double frame
 const ring = (s, [x, y, w, h], u, tip, c) => { if (s.button.matches(':focus-visible')) frameOf([x+1, y+1, w-2, h-2], tip, u, c); };
+// A cut gem at the calling branch. The bar below it counts down.
+function gem(x, y, left) {
+  const radius = Math.max(6, Math.round(Math.min(W/25, 18)/K));
+  for (let j = -radius; j <= radius; j++) {
+    const d = radius-Math.abs(j);
+    g.fillStyle = '#332040';
+    g.fillRect(x-d-1, y+j, 2*d+3, 1);
+    g.fillStyle = j < 0 ? '#fff4af' : '#ffb045';
+    g.fillRect(x-d, y+j, d+1, 1);
+    g.fillStyle = j < 0 ? '#ffbf52' : '#f46a46';
+    g.fillRect(x+1, y+j, d, 1);
+  }
+  g.fillStyle = '#ffffff';
+  g.fillRect(x-3, y-2, 5, 1);
+  g.fillRect(x-1, y-4, 1, 5);
+  if (left === undefined) return;
+  g.fillStyle = col.ground;
+  g.fillRect(x-radius-2, y+radius+2, radius*2+4, 4);
+  g.fillStyle = left < .25 ? '#ff685e' : '#ffe58e';
+  g.fillRect(x-radius-1, y+radius+3, Math.ceil((radius*2+2)*left), 2);
+}
 function windowOf(s) { const back = small && s.un > 0 && age(s) > 0, fold = turn.p > 0 ? clamp(1-turn.p*9) : 1, a = back ? 0 : age(s), big = small || focus === undefined ? 0 : ease(s.un), R = big ? hung(s, s.win.map((v, i) => Math.round(lerp(v, s.big[i], big)))) : hung(s, s.win), tip = R.tip, red = game ? s.left !== undefined : !s.n && wipe > .02, c = red ? col.ask : col.ink, [x, y, w, h] = R, P = s.pad;
+  if (red && !big && fold > 0 && (game || state === 'ask')) {
+    gem(tip, y+h-Math.round(28/K), s.left);
+    return;
+  }
+  if (game) {
+    if (s.open > 0 && fold > 0) game.bud(g, s, tip, y+h, col);
+    return;
+  }
+  if (red && !big && !fold) return;
   if (a >= .42 || a && big) { if (big) { g.fillStyle = col.ground; if (big > .5) g.fillRect(...R); frameOf(R, tip, big*fold, c); ring(s, R, big, tip, c); } return; } if (s.open <= 0) return; if (!a && s.open >= 1 && (!back || s.un > .5)) { g.fillStyle = col.ground; g.fillRect(x, y, w, h); }
   frameOf(R, tip, a ? 1-ease((a-.08)/.3) : (back ? s.un : out(s.open))*fold*(s.left ?? 1), c); if (s.open < 1 || back && s.un < 1 || fold < 1) return;
   if (!big && (hover === s.n || small && focus === s.n)) frameOf([x+1, y+1, w-2, h-2], tip, a ? 0 : 1, c);
@@ -71,15 +102,14 @@ function windowOf(s) { const back = small && s.un > 0 && age(s) > 0, fold = turn
   if (s.n === 4 && !a) { g.fillStyle = col.quiet; for (const b of s.ink) g.fillRect(x+P+b[0]+1, y+P+b[1]+1, 1, 1); }
   for (const b of bars) { const t = b[1]-want; if (t < 0 || a && a > lift(b[1]-want, room)) continue; g.fillStyle = red ? col.ask : col[b[4]]; g.fillRect(x+P+b[0], y+P+t, b[2], b[3]); }
   if (!a && end && s.n !== 4 && s.n !== 2) { g.fillStyle = c; if (s.state === 'work' || now%1 < .5) g.fillRect(x+P+Math.min(end[0]+end[2]+1, w-2*P-2), y+P+end[1]-want-1, 2, 4); }
-  if (game) return game.sign(g, s, x, y, w, h, col);
-  if (!s.n && state === 'ask' && wipe === 1 && !big) { g.fillStyle = col.ground; g.fillRect(x+1, y+1, w-1, h-1); const cx = x+(w >> 1), cy = y+(h >> 1); g.fillStyle = col.ask; for (let d = -5; d <= 5; d++) g.fillRect(cx-5+Math.abs(d), cy+d, 11-2*Math.abs(d), 1); } }
+}
 // a line leaves the window, the upper ones first
 const lift = (y, room) => .1+.24*clamp(y/room);
 function sources(s) { const [x, y, w, h] = hung(s, s.win), P = s.pad, room = h-2*P, bars = rowsOf(s).map(b => [b[0], b[1]-s.roll, b[2], b[3], b[4]]).filter(b => b[1] >= 0), r = rnd(40+s.n), all = bars.reduce((n, b) => n+b[2], 0);
   s.from = s.leaves.map(() => { let n = r()*all, b = bars[0] || [0, 0, 1, 1, 'ink']; for (const q of bars) { if (n < q[2]) { b = q; break; } n -= q[2]; } return [x+P+b[0]+n%b[2], y+P+b[1], lift(b[1], room)+r()*.12, r()*2-1, col[b[4]]]; }); }
 function draw() { if (turn.p > 0) return bend(); const top = Math.max(0, Y(830)), high = Y(0)+4-top, h = Math.round(high*wipe), y = state === 'ask' ? top : top+high-h; S[0].red = h > 0 ? [Math.round(y), Math.round(y+h)] : undefined; if (game) for (const s of S) s.red = s.left === undefined ? undefined : [0, sheet.H]; g.clear();
-  const view = {x:X(0), y:Y(0), sx:sc*wide/K, sy:sc/K, now, ink:col.ink, green:col.leaf, ask:col.ask, wind:calm ? 0 : 1}; for (const part of ['leaves', 'wood']) for (const n of [4, 1, 3, 2, 0]) Grow.paint(sheet, S[n], view, part);
-  g.fillStyle = col.ink; root(g, X(0), Y(0), sc/K); for (const s of [...S].sort((a, b) => a.un-b.un)) windowOf(s); if (game) game.over(g, col); g.put(); }
+  const view = {x:X(0), y:Y(0), sx:sc*wide/K, sy:sc/K, now, ink:'#19132e', green:col.leaf, ask:col.ask, wind:calm ? 0 : 1}; for (const part of ['leaves', 'wood']) for (const n of [4, 1, 3, 2, 0]) Grow.paint(sheet, S[n], view, part);
+  g.fillStyle = view.ink; root(g, X(0), Y(0), sc/K); for (const s of [...S].sort((a, b) => a.un-b.un)) windowOf(s); if (game) game.over(g, col); g.put(); }
 
 const thick = (l, j) => l[2]*(j < 9 ? 1.45-j*.05 : 1), leafLong = len => Math.max(4, len*sc/K*1.25);
 const between = (p, v) => { const j = Math.min(p.length-2, Math.floor(v)), a = p[j], b = p[j+1]; return [lerp(a[0], b[0], v-j), lerp(a[1], b[1], v-j)]; };
@@ -108,7 +138,8 @@ function scrolled() { let y = Math.max(0, scrollY); /* an iPhone goes below 0 wh
   S.forEach((s, i) => { const R = T.rows[i], [x, y, k] = p < .5 ? [...s.place, 1] : [T.x+(R.sx-.18*R.size)*P.z, P.y+R.sy*P.z, R.size*P.z/T.fs]; s.tag.style.transform = `translate(${x}px,${y}px) scale(${k})`; s.shown = s.hung = hangs = undefined; if (p) s.tag.style.translate = ''; s.tag.style.opacity = p < .5 ? clamp(1-p*9)*seen(s) : soft((p-.65)/.12); s.tag.lastElementChild.style.display = p < .5 ? '' : 'none'; });
   // the lines go, the frame comes, the names stay; each name is there once, first the diagram's, then mallee's own
   const swapped = P.shown === 1; list.style.visibility = swapped ? 'hidden' : ''; list.style.setProperty('--lit', 100*soft((P.shown-.42)/.1)+'%'); app.classList.toggle('early', !swapped); stage.style.zIndex = q > 0 ? 4 : ''; cv.style.opacity = 1-soft((q-.14)/.16); cv.style.visibility = swapped ? 'hidden' : '';
-  cv.style.transform = stage.style.transform = lift; cv.style.zIndex = p > 0 ? 4 : '';
+  $('#dusk').style.opacity = 1-soft(p/.65);
+  $('#dusk').style.transform = cv.style.transform = stage.style.transform = lift; cv.style.zIndex = p > 0 ? 4 : '';
   words.style.transform = small && !over ? '' : px(0, Math.max(0, y-over)); words.style.opacity = shop.style.opacity = clamp(1-p*7); words.style.visibility = p > .15 ? 'hidden' : ''; ask.style.opacity = p ? clamp(1-p*9) : ''; ask.style.display = p > .11 ? 'none' : '';
   app.style.transform = q < 1 ? `translate(0,${P.y-over-T.y}px) scale(${P.z})` : 'none'; app.style.visibility = P.shown ? '' : 'hidden'; app.style.opacity = P.shown; app.style.clipPath = q < 1 ? `inset(${(edgeOf(P)-P.y)/P.z}px 0 0 0)` : '';
   app.parentElement.classList.toggle('ready', q === 1); pause.classList.toggle('up', q === 1); pause.style.visibility = y > leaves || q > 0 && (small || q < 1) || p > 0 && small && over > 0 ? 'hidden' : ''; stage.classList.toggle('off', p > 0); if (p && focus !== undefined) focus = undefined; ride(P); if (paused && !p) tags(); draw(); }
@@ -188,7 +219,7 @@ function send() { if (picked < 0) return; again = true; answer(picked); pick(-1)
 opts.forEach((o, i) => { o.tabIndex = -1; o.onclick = () => { if (picked === i) return send(); card.focus({preventScroll:true}); pick(i); }; });
 card.onkeydown = e => { const k = e.key; if (k === 'Enter') send(); else if (k === 'ArrowDown') pick(Math.min(picked+1, 3)); else if (k === 'ArrowUp') pick(Math.max(picked-1, 0)); else if (/^[1-4]$/.test(k)) pick(k-1); else if (k === 'Escape') { pick(-1); card.blur(); } else return; e.preventDefault(); };
 $('#once').onclick = () => { asks(); card.focus({preventScroll:true}); };
-addEventListener('keydown', e => { if (!turn.p && /^[1-4]$/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) answer(e.key-1); });
+addEventListener('keydown', e => { if (!game && focus === 0 && !turn.p && /^[1-4]$/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) answer(e.key-1); });
 $('#copy').onclick = async e => {
   const button = e.currentTarget, cmd = $('#cmd');
   try {

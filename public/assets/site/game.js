@@ -82,9 +82,19 @@ return {
       if (r.ask) { const s = S[r.ask.n], u = r.ask.left/r.ask.long; s.left = calm ? Math.ceil(u*8)/8 : Math.max(0, u); } }
     if (calm) for (const s of S) if (s.g.sag !== +s.waits) { s.g.sag = +s.waits; s.g.v = 0; s.g.dirty = true; }
     for (const p of pops) p.t += dt/.3; if (pops.some(p => p.t >= 1 && !p.i)) glad = 1; pops = pops.filter(p => p.t < 1); for (const f of falls) f.t += dt; falls = falls.filter(f => f.t < 1.5); for (const p of sparks) p.t += dt; sparks = sparks.filter(p => p.t < .5); for (const p of trail) p.t += dt; trail = trail.filter(p => p.t < .13); moves(dt); },
-  // what stands in a window: the sign of a question, or a cross when the agent gave up
-  sign(g, s, x, y, w, h, col) { if (s.left === undefined && !(s.lost > 0)) return; g.fillStyle = col.ground; g.fillRect(x+1, y+1, w-1, h-1); const cx = x+(w >> 1), cy = y+(h >> 1); g.fillStyle = s.lost > 0 ? col.quiet : col.ask;
-    for (let d = -5; d <= 5; d++) if (s.lost > 0) { g.fillRect(cx+d, cy+d, 2, 1); g.fillRect(cx-d, cy+d, 2, 1); } else g.fillRect(cx-5+Math.abs(d), cy+d, 11-2*Math.abs(d), 1); },
+  bud(g, s, x, y, col) {
+    if (s.lost > 0) {
+      g.fillStyle = '#ff705f';
+      for (let d = -4; d <= 4; d++) { g.fillRect(x+d, y-6+d, 2, 1); g.fillRect(x-d, y-6+d, 2, 1); }
+      return;
+    }
+    g.fillStyle = !r.over && r.done < BLIND && s.n === r.soon ? '#ffe5a5' : col.leaf;
+    for (let j = 0; j < 6; j++) {
+      const width = j < 3 ? j+1 : 6-j;
+      g.fillRect(x+j, y-j-width, width, width);
+      g.fillRect(x-j-width, y-j-width-2, width, width);
+    }
+  },
   // over the tree: the leaf that pops from the window to the koala, and the leaves that were lost
   over(g, col) { g.fillStyle = col.quiet; for (const p of trail) { const n = Math.round(9*(1-p.t/.13)); for (const d of [-15, -8, -1]) g.fillRect(Math.round(p.x-n/2), Math.round(p.y+d), n, 1); }
     g.fillStyle = col.leaf; for (const p of sparks) { const e = 1-Math.pow(1-p.t/.5, 2); Tree.leaf(g, p.x+p.vx*e*.5, p.y-8+p.vy*e*.5+70*p.t*p.t, Math.sin(p.t*14+p.odd)*.8, 6*(1-p.t)); } const low = home.Y(0); for (const f of falls) { const t = Math.max(0, f.t), y = f.y+t*t*95+t*14; if (y < low) Tree.leaf(g, f.x+Math.sin(t*7+f.odd)*4*Math.min(1, t*3), y, Math.sin(t*9+f.odd)*.8, 6); }

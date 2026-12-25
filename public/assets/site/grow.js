@@ -82,8 +82,9 @@ function paint(sh, s, v, part) { const g = s.g, {px, W, H} = sh, ink = tone(v.in
   if (part !== 'wood') for (const [i, l] of g.leaves.entries()) { const tip = g.tips[l.t]; let open = 1;
     if (g.fly) { const u = flown(g, i); if (u < 1) { if (u > 0) flies(sh, s, v, l, g.fly.from[i], u, green); continue; } }
     else { if (!tip || !(tip.open > 0)) continue; open = tip.done ? 1 : clamp((tip.open-l.far*.55)/.4); if (!open) continue; }
+    const leaf = i%7 < 2 ? tone('#26858a') : i%7 === 2 ? tone('#abedb3') : green;
     const [bx, by] = bent(s, l.x, l.y), n = Math.max(2, Math.round(Math.max(4, l.len*v.sy*1.25)*soft(open))), lean = l.lean+(sway ? sway*.55*gust(v.now, l.x)*Math.sin(v.now*(1.7+l.odd*.12)+l.odd-l.x*.004) : 0), x = v.x+bx*v.sx, y = v.y-by*v.sy, fall = 1-Math.min(.6, Math.abs(lean)*.45);
-    for (let i = 0; i < n; i++) { const u = i/(n-1), a = Math.round(x+lean*i), b = Math.round(y+i*fall); if (b < 0 || b >= H) continue; const c = b >= r0 && b < r1 ? ask : green; if (a >= 0 && a < W) px[b*W+a] = c; if (n > 4 && u > .18 && u < .72 && a >= -1 && a < W-1) px[b*W+a+1] = c; } }
+    for (let i = 0; i < n; i++) { const u = i/(n-1), a = Math.round(x+lean*i), b = Math.round(y+i*fall); if (b < 0 || b >= H) continue; const c = b >= r0 && b < r1 ? (i%3 ? ask : tone('#ffe28c')) : leaf; if (a >= 0 && a < W) px[b*W+a] = c; if (n > 4 && u > .18 && u < .72 && a >= -1 && a < W-1) px[b*W+a+1] = c; } }
   if (part === 'leaves') return;
   const key = [v.x, v.y, v.sx, v.sy].join(); if (g.dirty || g.key !== key || g.sheet !== sh.id) { g.list = woods(sh, s, v); g.key = key; g.sheet = sh.id; g.dirty = false; }
   const a = r0*W, b = r1*W; for (const o of g.list) px[o] = o >= a && o < b ? ask : ink; }
